@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防止生鏽與保存食物</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #f5f1e8;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    user-select: none;
+  }
+
+  /* 主舞台 */
+  .stage {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px;
+  }
+  .slide {
+    position: absolute;
+    max-width: calc(100vw - 60px);
+    max-height: calc(100vh - 60px);
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity .35s ease, transform .35s ease;
+    pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .slide.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+  .slide img {
+    max-width: 100%;
+    max-height: calc(100vh - 60px);
+    width: auto; height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(30, 41, 90, 0.18);
+    cursor: zoom-in;
+  }
+
+  /* 頁碼 */
+  .pager {
+    position: fixed;
+    right: 20px; bottom: 16px;
+    background: rgba(30, 41, 90, 0.85);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    z-index: 10;
+  }
+
+  /* 進度條 */
+  .progress {
+    position: fixed;
+    left: 0; top: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #2d5fa8, #5b9bd5);
+    transition: width .35s ease;
+    z-index: 20;
+  }
+
+  /* 左右翻頁鈕 */
+  .nav-btn {
+    position: fixed;
+    top: 50%; transform: translateY(-50%);
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    border: none;
+    color: #1e295a;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, transform .2s;
+    z-index: 10;
+  }
+  .nav-btn:hover {
+    background: #fff;
+    transform: translateY(-50%) scale(1.06);
+  }
+  .nav-btn.prev { left: 18px; }
+  .nav-btn.next { right: 18px; }
+  .nav-btn:disabled { opacity: .25; cursor: not-allowed; }
+
+  /* 操作提示（底部） */
+  .hint {
+    position: fixed;
+    left: 20px; bottom: 16px;
+    color: #1e295a;
+    font-size: 13px;
+    opacity: .55;
+    z-index: 10;
+  }
+  .hint kbd {
+    background: #1e295a;
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin: 0 2px;
+  }
+
+  /* 縮圖總覽 */
+  .overview {
+    position: fixed; inset: 0;
+    background: rgba(20, 28, 60, 0.96);
+    display: none;
+    z-index: 100;
+    overflow-y: auto;
+    padding: 60px 40px;
+  }
+  .overview.show { display: block; }
+  .overview-title {
+    color: #fff;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+  }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .overview-item {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+    aspect-ratio: 1 / 1;
+  }
+  .overview-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+  }
+  .overview-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .overview-item .num {
+    position: absolute;
+    left: 8px; top: 8px;
+    background: rgba(30, 41, 90, 0.9);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* 點圖放大模式 */
+  .zoom {
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    display: none;
+    z-index: 200;
+    cursor: zoom-out;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .zoom.show { display: flex; }
+  .zoom img {
+    max-width: 95vw;
+    max-height: 95vh;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+
+  /* 行動裝置調整 */
+  @media (max-width: 768px) {
+    .nav-btn { width: 40px; height: 40px; font-size: 18px; }
+    .hint { display: none; }
+    .pager { font-size: 13px; padding: 6px 12px; }
+    .stage { padding: 15px; }
+    .slide img { max-height: calc(100vh - 30px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" style="width: 0%"></div>
+
+<div class="stage" id="stage"></div>
+
+<button class="nav-btn prev" id="prevBtn" aria-label="上一頁">‹</button>
+<button class="nav-btn next" id="nextBtn" aria-label="下一頁">›</button>
+
+<div class="pager" id="pager">1 / 9</div>
+<div class="hint">
+  <kbd>←</kbd><kbd>→</kbd> 翻頁　
+  <kbd>ESC</kbd> 總覽　
+  <kbd>F</kbd> 全螢幕　
+  點圖放大
+</div>
+
+<div class="overview" id="overview">
+  <div class="overview-title">投影片總覽</div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<div class="zoom" id="zoom">
+  <img id="zoomImg" src="" alt="">
+</div>
+
+<script>
+  const TOTAL = 9;
+  const stage = document.getElementById('stage');
+  const pager = document.getElementById('pager');
+  const progress = document.getElementById('progress');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const overview = document.getElementById('overview');
+  const overviewGrid = document.getElementById('overviewGrid');
+  const zoom = document.getElementById('zoom');
+  const zoomImg = document.getElementById('zoomImg');
+
+  let current = 0;
+
+  // 建立投影片
+  for (let i = 1; i <= TOTAL; i++) {
+    const idx = String(i).padStart(2, '0');
+    const slide = document.createElement('div');
+    slide.className = 'slide';
+    slide.dataset.index = i - 1;
+    const img = document.createElement('img');
+    img.src = `images/${idx}.png`;
+    img.alt = `第 ${i} 頁`;
+    img.loading = i <= 2 ? 'eager' : 'lazy';
+    img.addEventListener('click', () => openZoom(img.src));
+    slide.appendChild(img);
+    stage.appendChild(slide);
+
+    // 同步建立縮圖
+    const thumb = document.createElement('div');
+    thumb.className = 'overview-item';
+    thumb.innerHTML = `<div class="num">${idx}</div><img src="images/${idx}.png" alt="第 ${i} 頁">`;
+    thumb.addEventListener('click', () => {
+      goTo(i - 1);
+      closeOverview();
+    });
+    overviewGrid.appendChild(thumb);
+  }
+
+  function goTo(n) {
+    n = Math.max(0, Math.min(TOTAL - 1, n));
+    document.querySelectorAll('.slide').forEach((s, i) => {
+      s.classList.toggle('active', i === n);
+    });
+    current = n;
+    pager.textContent = `${n + 1} / ${TOTAL}`;
+    progress.style.width = `${((n + 1) / TOTAL) * 100}%`;
+    prevBtn.disabled = (n === 0);
+    nextBtn.disabled = (n === TOTAL - 1);
+  }
+
+  function next() { if (current < TOTAL - 1) goTo(current + 1); }
+  function prev() { if (current > 0) goTo(current - 1); }
+
+  function openOverview() { overview.classList.add('show'); }
+  function closeOverview() { overview.classList.remove('show'); }
+
+  function openZoom(src) {
+    zoomImg.src = src;
+    zoom.classList.add('show');
+  }
+  function closeZoom() {
+    zoom.classList.remove('show');
+    zoomImg.src = '';
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen();
+    }
+  }
+
+  // 鍵盤操作
+  document.addEventListener('keydown', (e) => {
+    if (zoom.classList.contains('show')) {
+      if (e.key === 'Escape') closeZoom();
+      return;
+    }
+    if (overview.classList.contains('show')) {
+      if (e.key === 'Escape') closeOverview();
+      return;
+    }
+    switch (e.key) {
+      case 'ArrowRight':
+      case ' ':
+      case 'PageDown':
+        e.preventDefault(); next(); break;
+      case 'ArrowLeft':
+      case 'PageUp':
+        e.preventDefault(); prev(); break;
+      case 'Home':
+        e.preventDefault(); goTo(0); break;
+      case 'End':
+        e.preventDefault(); goTo(TOTAL - 1); break;
+      case 'Escape':
+        openOverview(); break;
+      case 'f':
+      case 'F':
+        toggleFullscreen(); break;
+    }
+  });
+
+  // 按鈕
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+  zoom.addEventListener('click', closeZoom);
+
+  // 觸控滑動
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (overview.classList.contains('show') || zoom.classList.contains('show')) return;
+    const diff = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diff) > 50) {
+      diff > 0 ? prev() : next();
+    }
+  }, { passive: true });
+
+  // 初始化
+  goTo(0);
+</script>
+
+</body>
+</html>
