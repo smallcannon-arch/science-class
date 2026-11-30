@@ -145,6 +145,40 @@
   .card-form{border:2px solid var(--ink); border-radius:10px; overflow:hidden; font-size:1rem; margin:.3rem 0 .5rem}
   .card-form div{display:flex; border-top:1px solid var(--rule)} .card-form div:first-child{border-top:0}
   .card-form b{flex:0 0 8rem; background:#F1EEE6; padding:.15rem .5rem} .card-form span{padding:.15rem .5rem; color:var(--ink2)}
+
+  /* 手機與小螢幕：改成上下捲動的單欄版面 */
+  @media (max-width: 760px), (max-height: 520px){
+    :root{font-size:16px}
+    html,body{height:auto; overflow:auto}
+    header{position:sticky; top:0; z-index:20; height:auto; flex-direction:column; gap:0; padding:.4rem .5rem 0}
+    .brand{font-size:.9rem}
+    nav{overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+    nav::-webkit-scrollbar{display:none}
+    nav button{flex:0 0 auto; padding:.55rem .55rem; font-size:.95rem}
+    main{height:auto; overflow:visible; padding:.6rem .6rem 2rem}
+    .page,.page.on{height:auto}
+    h2{font-size:1.35rem}
+    .row{flex-direction:column}
+    .row > *{flex:none !important; width:100%}
+    .page svg{flex:none !important; height:auto !important; width:100%}
+    #map{height:auto !important}
+    .cards{grid-template-columns:1fr; height:auto}
+    .flip{height:7.5rem}
+    .baskets{grid-template-columns:1fr; min-height:0}
+    .baskets .drop{min-height:3.2rem}
+    .facts{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .step{opacity:1}
+    .step svg{height:9rem !important}
+    .lv{grid-template-columns:repeat(5,1fr)}
+    .pack{grid-template-columns:1fr 1fr}
+    .plan{grid-template-columns:1fr}
+    .head{flex-wrap:wrap}
+    #lvName{font-size:1.7rem !important}
+    #termDef{font-size:1.2rem !important}
+    #p4 .row > .panel{order:-1; padding:0}
+    #p4 .slip{order:1}
+  }
 </style>
 </head>
 <body>
@@ -288,7 +322,7 @@
       <p style="font-weight:800">發現了嗎？靠近<span class="key">震央</span>的地區，通常<span class="key">震度</span>也比較大。</p>
     </div>
     <div class="panel" style="flex:1.25; display:flex; padding:.3rem">
-      <svg id="map" viewBox="0 0 680 650" style="width:100%; height:100%" aria-label="課本範例地震報告各地震度地圖"></svg>
+      <svg id="map" viewBox="0 0 700 650" style="width:100%; height:100%" aria-label="課本範例地震報告各地震度地圖"></svg>
     </div>
   </div>
 </section>
@@ -473,7 +507,7 @@ const P=(lon,lat)=>[(lon-119.3)*150+60,(25.5-lat)*165+20];
 const coast=[[121.54,25.30],[121.75,25.18],[122.00,25.01],[121.87,24.75],[121.86,24.60],[121.80,24.40],[121.62,23.98],[121.50,23.55],[121.38,23.10],[121.15,22.75],[120.90,22.33],[120.85,21.90],[120.73,21.93],[120.60,22.30],[120.27,22.62],[120.10,23.00],[120.15,23.45],[120.35,24.10],[120.50,24.27],[120.70,24.60],[120.92,24.83],[121.05,25.05],[121.40,25.18]];
 const svgNS='http://www.w3.org/2000/svg', map=document.getElementById('map');
 const mk=(tag,attrs,txt)=>{const e=document.createElementNS(svgNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e;};
-map.appendChild(mk('rect',{x:0,y:0,width:680,height:650,fill:'#E6EEF8'}));
+map.appendChild(mk('rect',{x:0,y:0,width:700,height:650,fill:'#E6EEF8'}));
 map.appendChild(mk('path',{d:'M'+coast.map(c=>P(...c).join(',')).join(' L')+' Z',fill:'#F4F1E8',stroke:'#7D7668','stroke-width':3,'stroke-linejoin':'round'}));
 const [px,py]=P(119.58,23.57); map.appendChild(mk('ellipse',{cx:px,cy:py,rx:10,ry:14,fill:'#F4F1E8',stroke:'#7D7668','stroke-width':2}));
 // 離島示意框
@@ -485,7 +519,7 @@ const cities=[
   {n:'花蓮縣和平',lv:'6強',ll:[121.74,24.30],lab:[520,205]},
   {n:'花蓮市',lv:'6弱',ll:[121.60,23.99],lab:[520,262]},
   {n:'臺東市',lv:'3級',ll:[121.14,22.76],lab:[520,460]},
-  {n:'新竹市（我們學校）',lv:'4級',ll:[120.97,24.80],lab:[250,95],end:true},
+  {n:'新竹市（本校）',lv:'4級',ll:[120.97,24.80],lab:[262,92],end:true},
   {n:'高雄市',lv:'3級',ll:[120.31,22.63],lab:[150,535],end:true},
   {n:'澎湖馬公',lv:'3級',ll:[119.58,23.57],lab:[30,400]},
   {n:'連江馬祖',lv:'2級',xy:[645,547],lab:null},
