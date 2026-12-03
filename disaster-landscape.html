@@ -671,20 +671,20 @@ C('text',{x:490,y:270,'text-anchor':'middle','font-size':20,'font-weight':800,fi
 // 東棟、南棟外框
 C('rect',{x:200,y:40,width:640,height:84,fill:'#fff',stroke:'#46525E','stroke-width':3}); C('text',{x:178,y:90,'text-anchor':'end','font-size':20,'font-weight':900,fill:'#1F2933'},'東棟');
 C('rect',{x:740,y:200,width:96,height:330,fill:'#fff',stroke:'#46525E','stroke-width':3}); C('text',{x:870,y:370,'text-anchor':'middle','font-size':20,'font-weight':900,fill:'#1F2933','writing-mode':'tb'},'南棟');
-// 樓梯（id 與座標）：東棟左、東棟前、東棟右、南棟北、南棟南
-const stairs={EL:{x:297,y:82,ex:[297,140]},EF:{x:449,y:140,ex:[449,165]},ER:{x:760,y:82,ex:[760,140]},SN:{x:788,y:218,ex:[720,218]},SS:{x:788,y:512,ex:[720,512]}};
+// 樓梯（依 115 校園防災地圖 115.08.24 建築內路線）：東棟左側、右側樓梯，東棟前方兩處出口（樓梯、樓梯／無障礙坡道），南棟北側、南側樓梯
+const stairs={EL:{x:297,n:'左側樓梯',out:'FL'},ER:{x:760,n:'右側樓梯',out:'FR'},FL:{x:449,n:'前方的「樓梯」出口'},FR:{x:650,n:'前方的「樓梯／無障礙坡道」出口'},SN:{x:788,y:218,ex:[720,218],n:'北側樓梯'},SS:{x:788,y:512,ex:[720,512],n:'南側樓梯'}};
 const stairBox=(x,y,w,h)=>{const g=mk('g',{}); g.appendChild(mk('rect',{x,y,width:w,height:h,fill:'#D9D4C7',stroke:'#7D7668','stroke-width':2})); for(let i=1;i<5;i++)g.appendChild(mk('line',{x1:x+i*w/5,y1:y,x2:x+i*w/5,y2:y+h,stroke:'#9E978A','stroke-width':1.5})); campus.appendChild(g);};
-stairBox(284,42,26,80); stairBox(746,42,28,80); stairBox(431,124,36,26); stairBox(742,202,92,32); stairBox(742,496,92,32);
-C('text',{x:449,y:172,'text-anchor':'middle','font-size':14,fill:'#46525E'},'樓梯');
+stairBox(284,42,26,80); stairBox(746,42,28,80); stairBox(431,124,36,26); stairBox(620,124,60,26); stairBox(742,202,92,32); stairBox(742,496,92,32);
+C('text',{x:449,y:172,'text-anchor':'middle','font-size':14,fill:'#46525E'},'樓梯'); C('text',{x:650,y:172,'text-anchor':'middle','font-size':14,fill:'#46525E'},'樓梯／坡道');
 // 走廊（面向操場）
 C('line',{x1:200,y1:116,x2:840,y2:116,stroke:'#D9D4C7','stroke-width':3,'stroke-dasharray':'6 6'});
 C('line',{x1:748,y1:234,x2:748,y2:496,stroke:'#D9D4C7','stroke-width':3,'stroke-dasharray':'6 6'});
-// 各樓層房間（依 115.08.28 教室配置）；st＝依最近樓梯推定
+// 各樓層房間（依 115.08.28 教室配置）；st＝依 115 校園防災地圖建築內路線（1F 地圖未畫，依最近出口）
 const floorsData={
- '1F':{E:[['體育器材室',0],['一甲','EL',1],['一乙','EF',1],['校長室','EF'],['健康中心‧總務處','ER']],S:[['特教班','SN',1],['資源班','SS',1],['知動教室‧資源班','SS',1]]},
- '2F':{E:[['檔案室‧諮商室',0],['二甲','EL',1],['二乙','EF',1],['二丙','EF',1],['學務處‧教務處','ER']],S:[['多功能教室','SN',1],['四乙','SS',1],['四甲','SS',1]]},
- '3F':{E:[['人事室‧會計室',0],['六甲','EL',1],['六乙','EF',1],['六丙','EF',1],['微型圖書館','ER']],S:[['自然教室','SN',1],['三乙','SS',1],['三甲','SS',1]]},
- '4F':{E:[['輔導室‧科任辦公室',0],['五甲','EL',1],['五乙','EF',1],['五丙','EF',1],['電腦教室','ER',1]],S:[]}
+ '1F':{E:[['體育器材室','FL'],['一甲','FL',1],['一乙','FL',1],['校長室','FR'],['健康中心‧總務處','FR']],S:[['特教班','SN',1],['資源班','SS',1],['知動教室‧資源班','SS',1]]},
+ '2F':{E:[['檔案室‧諮商室','EL'],['二甲','EL',1],['二乙','EL',1],['二丙','ER',1],['學務處‧教務處','ER']],S:[['多功能教室','SN',1],['四乙','SN',1],['四甲','SS',1]]},
+ '3F':{E:[['人事室‧會計室','EL'],['六甲','EL',1],['六乙','EL',1],['六丙','ER',1],['微型圖書館','ER']],S:[['自然教室','SN',1],['三乙','SN',1],['三甲','SS',1]]},
+ '4F':{E:[['輔導室‧科任辦公室','EL'],['五甲','EL',1],['五乙','EL',1],['五丙','ER',1],['電腦教室','ER',1]],S:[]}
 };
 // 東棟房間格位（x 範圍），南棟房間格位（y 範圍）
 const eSlots=[[202,282],[312,402],[404,494],[496,586],[588,744]], sSlots=[[236,322],[324,410],[412,494]];
@@ -709,11 +709,15 @@ const goal=[490,340];
 function pickRoom(g,n,st,bld,pos){
   roomLayer.querySelectorAll('.room').forEach(r=>r.classList.toggle('sel',r===g));
   const s=stairs[st]; let pts;
-  if(bld==='E'){ pts=[[pos,116],[s.x,116]]; if(st==='EF') pts.push([s.x,152],[goal[0]-10,goal[1]-60]); else pts.push([s.x,140],[s.x,170],[goal[0]+(st==='EL'?-60:60),goal[1]-50]); }
-  else { pts=[[748,pos],[748,s.y],[s.ex[0],s.ex[1]],[goal[0]+90,goal[1]+(st==='SN'?-30:30)]]; }
+  let steps;
+  if(bld==='E'){ const o=stairs[s.out||st];
+    pts=[[pos,116],[s.x,116]]; if(s.out) pts.push([s.x,138],[o.x,138]); pts.push([o.x,160],[goal[0]+(o===stairs.FL?-40:40),goal[1]-60]);
+    steps=s.out?[`出教室，沿走廊走到${s.n}`,`下樓到 1 樓，走到${o.n}`]:[`出教室，沿走廊走到${o.n}`]; }
+  else { pts=[[748,pos],[748,s.y],[s.ex[0],s.ex[1]],[goal[0]+90,goal[1]+(st==='SN'?-30:30)]];
+    steps=[`出教室，沿走廊走到${s.n}`]; if(curFloor!=='1F') steps.push('從樓梯走到 1 樓'); }
   route.setAttribute('d','M'+pts.map(p=>p.join(',')).join(' L'));
-  const down=curFloor==='1F'?'':`<li>從樓梯走到 1 樓</li>`;
-  routeBox.innerHTML=`<div style="font-size:1.25rem; font-weight:900; color:var(--accent)">${bld==='E'?'東棟':'南棟'} ${curFloor}　${n}</div><ol><li>出教室，沿走廊走到最近的樓梯</li>${down}<li>離開大樓，到操場的避難集合地點</li></ol>`;
+  steps.push('離開大樓，到操場的避難集合地點');
+  routeBox.innerHTML=`<div style="font-size:1.25rem; font-weight:900; color:var(--accent)">${bld==='E'?'東棟':'南棟'} ${curFloor}　${n}</div><ol>${steps.map(t=>'<li>'+t+'</li>').join('')}</ol>`;
 }
 ['1F','2F','3F','4F'].forEach(f=>{const b=document.createElement('button'); b.textContent=f; b.addEventListener('click',()=>drawFloor(f)); flBox.appendChild(b);});
 drawFloor('3F');
