@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>磁力影響指北針（翰林六上自然 4-1）</title>
+<style>
+  :root{
+    --paper:#FBFAF6; --surface:#FFFFFF; --ink:#1F2933; --ink2:#46525E; --rule:#D9D4C7;
+    --accent:#1D4F91; --accent-soft:#E6EEF8; --key:#9A4A0B; --key-soft:#FBF0E1;
+    --ok:#1E6B3A; --ok-soft:#E3F1E7; --bad:#A3231B; --bad-soft:#FBE5E2;
+    --npole:#C8372D; --spole:#2B5FA8;
+    font-size:max(22px, 2.9vh);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  ::selection{background:#F6D38A; color:var(--ink)}
+  html,body{margin:0; height:100%; background:var(--paper); color:var(--ink); overflow:hidden;
+    font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif; line-height:1.45;
+    user-select:none; font-variant-numeric:tabular-nums}
+  button{font-family:inherit; font-size:1rem; cursor:pointer; color:inherit}
+  button:focus-visible,[tabindex]:focus-visible{outline:3px solid #E0A526; outline-offset:2px}
+  h2{font-size:1.55rem; margin:0 0 .35rem; line-height:1.2}
+  h3{font-size:1.1rem; margin:0 0 .35rem}
+  p{margin:0 0 .35rem}
+  .key{color:var(--key); font-weight:800}
+  .n{color:var(--npole); font-weight:900} .s{color:var(--spole); font-weight:900}
+
+  header{height:2.7rem; display:flex; align-items:stretch; gap:.8rem; padding:0 .6rem; background:var(--ink); color:#fff}
+  .brand{display:flex; align-items:center; font-weight:800; font-size:.9rem; white-space:nowrap; color:#E9E4D6}
+  nav{display:flex; flex:1; gap:.1rem}
+  nav button{flex:1; background:none; border:0; color:#C9D2DC; font-weight:700; font-size:.82rem; padding:0 .2rem; white-space:nowrap;
+    border-bottom:.22rem solid transparent}
+  nav button:hover{color:#fff}
+  nav button.on{color:#fff; border-bottom-color:#E0A526}
+  main{height:calc(100% - 2.7rem); overflow:auto; padding:.7rem 1rem .8rem}
+  .page{display:none; height:100%}
+  .page.on{display:flex; flex-direction:column}
+  .lead{font-size:1rem; color:var(--ink2); margin-bottom:.5rem}
+
+  .panel{background:var(--surface); border:2px solid var(--rule); border-radius:14px; padding:.6rem .8rem}
+  .row{display:flex; gap:.8rem; min-height:0; flex:1}
+  .grow{flex:1; min-width:0; min-height:0}
+  .col{display:flex; flex-direction:column; gap:.5rem; min-height:0}
+  .btn{border:2px solid var(--accent); background:var(--accent); color:#fff; font-weight:800; border-radius:10px; padding:.25rem .8rem}
+  .btn.ghost{background:#fff; color:var(--accent)}
+  .btn:active{transform:translateY(1px)}
+  .msg{border-radius:10px; padding:.35rem .7rem; font-weight:700; background:#F1EEE6; color:var(--ink); min-height:2rem}
+  .msg.ok{background:var(--ok-soft); color:var(--ok)}
+  .msg.bad{background:var(--bad-soft); color:var(--bad)}
+  .seg{display:flex; gap:.4rem; flex-wrap:wrap}
+  .seg button{border:2px solid var(--rule); background:#fff; color:var(--ink); font-weight:800; border-radius:10px; padding:.15rem .7rem}
+  .seg button.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .note{font-size:.8rem; color:var(--ink2)}
+  svg{display:block; width:100%; height:100%}
+  svg text{font-family:inherit}
+  .stage{flex:1; min-height:0; display:flex; align-items:center; justify-content:center}
+  .stage svg{max-height:100%}
+
+  /* ① 猜一猜 */
+  .qs{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.6rem}
+  .qs li{display:flex; gap:.6rem; align-items:baseline; font-size:1.15rem; font-weight:700}
+  .qs b{flex:none; width:1.7rem; height:1.7rem; border-radius:50%; background:var(--ink); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:.9rem}
+
+  /* ② 同極異極 */
+  #poleSvg .mag{transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+  .verdict{font-size:1.4rem; font-weight:900; text-align:center}
+
+  /* ③ 實驗 */
+  #expSvg .magG{cursor:grab; touch-action:none}
+  #expSvg .magG.dragging{cursor:grabbing}
+  .rec{width:100%; border-collapse:collapse; font-size:.92rem}
+  .rec th,.rec td{border:2px solid var(--rule); padding:.25rem .4rem; text-align:center; vertical-align:middle}
+  .rec th{background:#F1EEE6; font-size:.82rem}
+  .rec td:first-child{text-align:left; font-weight:800}
+  .rec .go,.rec .pick button{white-space:nowrap}
+  .rec .go{border:2px solid var(--accent); background:#fff; color:var(--accent); border-radius:8px; font-weight:800; font-size:.8rem; padding:.05rem .45rem}
+  .rec .pick{display:flex; gap:.3rem; justify-content:center}
+  .rec .pick button{border:2px solid var(--rule); background:#fff; border-radius:8px; font-weight:800; font-size:.85rem; padding:.05rem .45rem}
+  .rec .pick button.right{background:var(--ok-soft); border-color:var(--ok); color:var(--ok)}
+  .rec .pick button.wrong{background:var(--bad-soft); border-color:var(--bad); color:var(--bad)}
+  .rec tr.now td{background:var(--key-soft)}
+
+  /* ④ 結論 */
+  .chain{display:flex; align-items:stretch; gap:.6rem; flex:1; min-height:0}
+  .chain .panel{flex:1; display:flex; flex-direction:column; justify-content:center}
+  .chain .big{font-size:1.6rem}
+  .chain .arrow{align-self:center; font-size:1.6rem; font-weight:900; color:var(--key)}
+  .big{font-size:1.35rem; font-weight:900; line-height:1.35}
+  .hide{visibility:hidden}
+
+  /* ⑤ 磁力線 */
+  #fieldSvg{cursor:crosshair}
+
+  /* ⑦ 筆記 */
+  .notes{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr; gap:.6rem; flex:1; min-height:0}
+  .notes .panel{display:flex; flex-direction:column; gap:.3rem}
+  .notes .wide{grid-column:1 / 3}
+  .notes .tag{display:inline-block; font-size:.8rem; font-weight:900; color:#fff; background:var(--ink); border-radius:6px; padding:0 .45rem; margin-bottom:.15rem; align-self:flex-start}
+  .notes p{font-size:1.3rem; margin:0; line-height:1.75}
+  .notes .tag{font-size:.9rem}
+  .blank{display:inline-block; min-width:3.2em; border-bottom:3px solid var(--key); text-align:center; color:transparent; cursor:pointer; padding:0 .15em; border-radius:4px 4px 0 0}
+  .blank:hover{background:var(--key-soft)}
+  .blank.show{color:var(--key); font-weight:900; background:var(--key-soft)}
+
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0s !important; transition-duration:0s !important} }
+
+  /* 手機、直式 */
+  @media (max-width:820px){
+    :root{font-size:17px}
+    html,body{overflow:auto; height:auto}
+    header{height:auto; flex-direction:column; gap:0; padding:.3rem .4rem 0}
+    .brand{padding:.1rem 0}
+    nav{overflow-x:auto}
+    nav button{flex:none; padding:.4rem .5rem; font-size:.95rem}
+    main{height:auto; overflow:visible}
+    .page{height:auto}
+    .row,.chain{flex-direction:column}
+    .chain .big{font-size:1.6rem}
+  .chain .arrow{transform:rotate(90deg)}
+    .stage{min-height:300px}
+    .notes{grid-template-columns:1fr}
+    .notes .wide{grid-column:auto}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">4-1 磁力影響指北針</div>
+  <nav id="tabs" role="tablist">
+    <button class="on" data-p="p1">① 猜一猜</button>
+    <button data-p="p2">② 先回想</button>
+    <button data-p="p3">③ 實驗</button>
+    <button data-p="p4">④ 結論</button>
+    <button data-p="p5">⑤ 磁力線</button>
+    <button data-p="p6">⑥ 下一節</button>
+    <button data-p="p7">⑦ 本節筆記</button>
+  </nav>
+</header>
+<main>
+
+<!-- ① -->
+<section class="page on" id="p1">
+  <h2>指北針的指針，也是一塊磁鐵？</h2>
+  <div class="row">
+    <div class="panel grow col" style="justify-content:center">
+      <ol class="qs">
+        <li><b>1</b><span>轉一轉指北針，停下來總是指南北，為什麼？</span></li>
+        <li><b>2</b><span>指針可能是被什麼吸引？</span></li>
+        <li><b>3</b><span>你猜指針是用什麼做的？</span></li>
+      </ol>
+      <p class="note" style="margin-top:.6rem">先把猜測寫在學習單第一格。</p>
+    </div>
+    <div class="panel grow col">
+      <div class="stage"><svg id="spinSvg" viewBox="0 0 400 400" aria-label="指北針"></svg></div>
+      <div style="display:flex; gap:.6rem; align-items:center; justify-content:center">
+        <button class="btn" id="spinBtn">轉一轉</button>
+        <span class="note" id="spinMsg">紅色那端是指北端</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ② -->
+<section class="page" id="p2">
+  <h2>先回想：同極互相推開，不同極互相吸引</h2>
+  <div class="panel col" style="flex:1">
+    <div class="stage"><svg id="poleSvg" viewBox="0 0 800 260" aria-label="兩根磁鐵"></svg></div>
+    <div class="verdict" id="poleVerdict"></div>
+    <div style="display:flex; gap:.6rem; justify-content:center; align-items:center">
+      <button class="btn" id="flipBtn">把右邊磁鐵轉過來</button>
+      <span class="note">等一下拿磁鐵靠近指北針，跟這裡對照。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ③ -->
+<section class="page" id="p3">
+  <h2>實驗：拿磁鐵的兩極，分別靠近指針的兩端</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.05">
+      <div class="stage"><svg id="expSvg" viewBox="0 0 600 600" aria-label="指北針與磁鐵，可拖曳磁鐵"></svg></div>
+      <div style="display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; justify-content:center">
+        <span class="note">靠近指針的是：</span>
+        <div class="seg" id="nearSeg"><button class="on" data-v="N">N 極</button><button data-v="S">S 極</button></div>
+        <button class="btn ghost" id="awayBtn">磁鐵拿遠</button>
+      </div>
+    </div>
+    <div class="panel grow col">
+      <h3>記錄：指針那一端被吸過來，還是被推開？</h3>
+      <table class="rec" id="rec">
+        <thead><tr><th>步驟</th><th>示範</th><th>指針那一端</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="msg" id="recMsg">按「靠近」，看指針怎麼動，再選答案。也可以直接拖曳磁鐵。</div>
+      <p class="note">實際操作：指北針放平、等指針靜止再開始；其他磁鐵、鐵製鉛筆盒移遠一點；磁鐵從旁邊慢慢靠近。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ④ -->
+<section class="page" id="p4">
+  <h2>指針會被吸，也會被推開，所以指針是一塊小磁鐵</h2>
+  <div class="chain">
+    <div class="panel">
+      <h3>實驗看到</h3>
+      <p class="big"><span class="n">N</span> 極靠近指北端 → 推開<br><span class="s">S</span> 極靠近指北端 → 吸過來</p>
+      <p class="note">指南端剛好相反。</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="panel">
+      <h3>為什麼可以這樣說？</h3>
+      <p class="big">磁鐵靠近指針時，<br>有<span class="key">吸引</span>的現象，<br>也有<span class="key">排斥</span>的現象</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="panel" id="conclPanel">
+      <h3>所以</h3>
+      <div id="concl" class="hide">
+        <p class="big">指針是<span class="key">磁鐵</span>製成的</p>
+        <p class="big" style="margin-top:.4rem">指北端＝<span class="n">N 極</span><br>指南端＝<span class="s">S 極</span></p>
+      </div>
+      <button class="btn" id="conclBtn" style="align-self:flex-start; margin-top:.5rem">說出結論</button>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ -->
+<section class="page" id="p5">
+  <h2>看不見的磁場，用鐵粉排出來就看得到</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.6">
+      <div class="stage"><svg id="fieldSvg" viewBox="0 0 640 400" aria-label="長條磁鐵的磁場，點一下可放小指北針"></svg></div>
+      <div style="display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; justify-content:center">
+        <div class="seg" id="fieldSeg"><button class="on" data-v="iron">鐵粉</button><button data-v="line">磁力線</button></div>
+        <button class="btn ghost" id="clearCmp">清掉小指北針</button>
+        <span class="note">點磁鐵旁邊，放一個小指北針</span>
+      </div>
+    </div>
+    <div class="panel grow col" style="justify-content:center">
+      <p class="big" style="font-size:1.1rem">磁場</p>
+      <p style="font-size:1.15rem">磁鐵周圍有<span class="key">磁力作用</span>的空間。</p>
+      <p class="big" style="font-size:1.1rem; margin-top:.4rem">磁力線</p>
+      <p style="font-size:1.15rem">表示<span class="key">磁場分布</span>的假想線。</p>
+      <hr style="border:0; border-top:2px solid var(--rule); width:100%; margin:.5rem 0">
+      <p class="note">影片｜磁力線動畫（0:00～0:34，全片）</p>
+      <a class="btn" href="https://www.youtube.com/watch?v=B6mhH2SnUSc" target="_blank" rel="noopener" style="text-decoration:none; align-self:flex-start">在 YouTube 播放</a>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ -->
+<section class="page" id="p6">
+  <h2>下一節：指針是小磁鐵，那是誰在吸它？</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <div class="stage"><svg id="hangSvg" viewBox="0 0 400 360" aria-label="吊起來的磁鐵"></svg></div>
+    </div>
+    <div class="panel grow col" style="justify-content:center">
+      <p class="big">把一根磁鐵吊起來，<br>或讓它浮在水面上，<br>讓它可以自由轉動……</p>
+      <p class="big" style="margin-top:.6rem">它停下來，會指向哪裡？</p>
+      <p class="note" style="margin-top:.6rem">把你的猜測寫在學習單最後一格。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ -->
+<section class="page" id="p7">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:.6rem">
+    <h2>本節筆記</h2>
+    <div class="seg"><button class="btn ghost" id="hideAll">全部遮住</button><button class="btn" id="showAll">全部顯示</button></div>
+  </div>
+  <p class="lead">點底線，看答案。先自己說說看再點。</p>
+  <div class="notes">
+    <div class="panel">
+      <span class="tag">指北針</span>
+      <p>指北針靜止時，指針會朝向<span class="blank">南北</span>方向。</p>
+    </div>
+    <div class="panel">
+      <span class="tag">磁鐵的兩極</span>
+      <p>同極互相<span class="blank">推開</span>，不同極互相<span class="blank">吸引</span>。</p>
+    </div>
+    <div class="panel wide">
+      <span class="tag">實驗</span>
+      <p>磁鐵的 <span class="n">N</span> 極靠近指北端，指北端被<span class="blank">排斥</span>；<span class="s">S</span> 極靠近指北端，指北端被<span class="blank">吸引</span>。</p>
+      <p>有吸引又有排斥的現象，證明指北針的指針是<span class="blank">磁鐵</span>製成。</p>
+      <p>指北端是<span class="blank">N 極</span>，指南端是<span class="blank">S 極</span>。</p>
+      <span class="tag" style="margin-top:.5rem">磁力線</span>
+      <p>磁場：磁鐵周圍有<span class="blank">磁力</span>作用的空間。</p>
+      <p>磁力線：表示磁場分布的<span class="blank">假想線</span>。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,s,attrs){const t=el('text',Object.assign({x,y,'text-anchor':'middle','dominant-baseline':'central'},attrs||{}),parent);t.textContent=s;return t}
+const loops=[];
+const C_N=getComputedStyle(document.documentElement).getPropertyValue('--npole').trim();
+const C_S=getComputedStyle(document.documentElement).getPropertyValue('--spole').trim();
+
+/* 分頁 */
+$$('#tabs button').forEach(b=>b.onclick=()=>{
+  $$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  const bs=$$('#tabs button'), i=bs.findIndex(b=>b.classList.contains('on'));
+  if(e.key==='PageDown'||(e.key==='ArrowRight'&&e.altKey)) bs[Math.min(i+1,bs.length-1)].click();
+  if(e.key==='PageUp'||(e.key==='ArrowLeft'&&e.altKey)) bs[Math.max(i-1,0)].click();
+});
+
+/* 畫指北針：回傳指針群組 */
+function drawCompass(svg,cx,cy,r){
+  el('circle',{cx,cy,r:r+10,fill:'#E9E4D6',stroke:'#8C8472','stroke-width':3},svg);
+  el('circle',{cx,cy,r,fill:'#fff',stroke:'#B9B19E','stroke-width':2},svg);
+  for(let a=0;a<360;a+=30){const t=a*Math.PI/180,l=a%90?8:14;
+    el('line',{x1:cx+Math.sin(t)*(r-l),y1:cy-Math.cos(t)*(r-l),x2:cx+Math.sin(t)*r,y2:cy-Math.cos(t)*r,stroke:'#8C8472','stroke-width':a%90?2:3},svg)}
+  const f=r*.22;
+  [['北',0],['東',90],['南',180],['西',270]].forEach(([s,a])=>{const t=a*Math.PI/180;
+    txt(svg,cx+Math.sin(t)*(r-30),cy-Math.cos(t)*(r-30),s,{'font-size':f,'font-weight':800,fill:'#46525E'})});
+  const g=el('g',{},svg), L=r*.78, W=r*.11;
+  el('polygon',{points:`${cx},${cy-L} ${cx+W},${cy} ${cx-W},${cy}`,fill:C_N},g);
+  el('polygon',{points:`${cx},${cy+L} ${cx+W},${cy} ${cx-W},${cy}`,fill:'#C9CED6',stroke:'#8D96A3','stroke-width':1.5},g);
+  el('circle',{cx,cy,r:W*.75,fill:'#46525E'},g);
+  return g;
+}
+/* 指針轉動（阻尼彈簧），angle 以「北」為 0、順時針為正 */
+function Needle(g,cx,cy){this.g=g;this.cx=cx;this.cy=cy;this.a=0;this.w=0;this.target=()=>0;this.k=38;this.c=3.2}
+Needle.prototype.step=function(dt){
+  const t=this.target(); let d=Math.sin(t-this.a);
+  this.w+=(this.k*d-this.c*this.w)*dt; this.a+=this.w*dt;
+  this.g.setAttribute('transform',`rotate(${this.a*180/Math.PI} ${this.cx} ${this.cy})`);
+};
+
+/* ① 轉一轉 */
+(function(){
+  const svg=$('#spinSvg'); const g=drawCompass(svg,200,200,165);
+  const nd=new Needle(g,200,200); nd.k=14; nd.c=1.1; nd.a=0;
+  $('#spinBtn').onclick=()=>{nd.w=(Math.random()<.5?-1:1)*(16+Math.random()*8); $('#spinMsg').textContent='看它停在哪裡……'; setTimeout(()=>$('#spinMsg').textContent='又停回南北方向了',3800)};
+  loops.push(dt=>nd.step(dt));
+})();
+
+/* ② 同極異極 */
+(function(){
+  const svg=$('#poleSvg');
+  function magnet(parent,left,right){const g=el('g',{class:'mag'},parent);
+    el('rect',{x:-130,y:-40,width:130,height:80,fill:left==='N'?C_N:C_S,rx:6},g);
+    el('rect',{x:0,y:-40,width:130,height:80,fill:right==='N'?C_N:C_S,rx:6},g);
+    txt(g,-65,0,left,{'font-size':44,'font-weight':900,fill:'#fff'});
+    txt(g,65,0,right,{'font-size':44,'font-weight':900,fill:'#fff'});return g}
+  const A=el('g',{transform:'translate(0,120)'},svg), B=el('g',{transform:'translate(0,120)'},svg);
+  const mA=magnet(A,'S','N'); let flipped=false, mB;
+  const arrow=el('g',{},svg);
+  function draw(){
+    if(mB)mB.remove(); mB=magnet(B,flipped?'S':'N',flipped?'N':'S');
+    const same=!flipped; // 左磁鐵右端 N，右磁鐵左端 N → 同極
+    // 同極：分開；異極：貼近
+    requestAnimationFrame(()=>{
+      mA.style.transform=`translate(${same?235:268}px,0)`;
+      mB.style.transform=`translate(${same?565:532}px,0)`;
+    });
+    arrow.innerHTML='';
+    const s=same?'←  推開      推開  →':'→  吸過來  ←';
+    txt(arrow,400,215,s,{'font-size':30,'font-weight':900,fill:same?'#A3231B':'#1E6B3A'});
+    $('#poleVerdict').innerHTML=same?'<span class="n">N</span> 對 <span class="n">N</span>：同極相斥，會互相推開'
+      :'<span class="n">N</span> 對 <span class="s">S</span>：異極相吸，會互相吸引';
+  }
+  mA.style.transform='translate(235px,0)';
+  draw();
+  $('#flipBtn').onclick=()=>{flipped=!flipped; mB.style.transform=`translate(${flipped?532:565}px,0)`; draw()};
+})();
+
+/* ③ 實驗：磁鐵＋指北針模擬（地磁＋磁鐵兩極的點磁極場） */
+const rows=[
+  {t:'① N 極靠近指北端',near:'N',side:-1,ans:'推開'},
+  {t:'② S 極靠近指北端',near:'S',side:-1,ans:'吸過來'},
+  {t:'③ N 極靠近指南端',near:'N',side:1,ans:'吸過來'},
+  {t:'④ S 極靠近指南端',near:'S',side:1,ans:'推開'},
+];
+(function(){
+  const svg=$('#expSvg'), CX=300, CY=300, R=118;
+  const g=drawCompass(svg,CX,CY,R); const nd=new Needle(g,CX,CY);
+  const HALF=95, POLE=78, MIND=232, E=0.9e-5;
+  let near="N", M={x:555,y:555};
+  const mg=el('g',{class:'magG',tabindex:0},svg);
+  function place(){
+    let dx=M.x-CX, dy=M.y-CY, d=Math.hypot(dx,dy)||1;
+    if(d<MIND){M.x=CX+dx/d*MIND; M.y=CY+dy/d*MIND; d=MIND}
+    const ang=Math.atan2(dy,dx)*180/Math.PI;
+    mg.innerHTML='';
+    const body=el('g',{transform:`translate(${M.x},${M.y}) rotate(${ang})`},mg);
+    const far=near==='N'?'S':'N';
+    el('rect',{x:-HALF,y:-26,width:HALF,height:52,fill:near==='N'?C_N:C_S,rx:5},body);
+    el('rect',{x:0,y:-26,width:HALF,height:52,fill:far==='N'?C_N:C_S,rx:5},body);
+    const lab=(x,s)=>{const gg=el('g',{transform:`translate(${x},0) rotate(${-ang})`},body);txt(gg,0,0,s,{'font-size':34,'font-weight':900,fill:'#fff'})};
+    lab(-HALF/2,near); lab(HALF/2,far);
+  }
+  function field(px,py){
+    let dx=M.x-CX, dy=M.y-CY, d=Math.hypot(dx,dy)||1, ux=dx/d, uy=dy/d;
+    const poles=[[M.x-ux*POLE,M.y-uy*POLE,near==='N'?1:-1],[M.x+ux*POLE,M.y+uy*POLE,near==='N'?-1:1]];
+    let bx=0,by=0;
+    for(const [qx,qy,q] of poles){const rx=px-qx,ry=py-qy,r=Math.hypot(rx,ry);bx+=q*rx/r**3;by+=q*ry/r**3}
+    // 磁鐵拿遠時影響很快變小（課堂上的指北針只在靠近時才明顯偏轉）
+    const fall=1/(1+Math.pow(d/250,8));
+    return [bx*fall,by*fall-E];
+  }
+  nd.target=()=>{const [bx,by]=field(CX,CY);return Math.atan2(bx,-by)};
+  place();
+  loops.push(dt=>{nd.w+=(Math.random()-.5)*.15; nd.step(dt)});
+
+  // 拖曳
+  function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+  let drag=null;
+  mg.addEventListener('pointerdown',e=>{anim=null;const p=pt(e);drag={dx:M.x-p.x,dy:M.y-p.y};mg.classList.add('dragging');mg.setPointerCapture(e.pointerId)});
+  mg.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);M.x=Math.max(40,Math.min(560,p.x+drag.dx));M.y=Math.max(40,Math.min(560,p.y+drag.dy));place()});
+  mg.addEventListener('pointerup',()=>{drag=null;mg.classList.remove('dragging')});
+  mg.addEventListener('keydown',e=>{const s=12,k={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(k){e.preventDefault();anim=null;M.x+=k[0];M.y+=k[1];place()}});
+
+  // 慢慢靠近的動畫
+  let anim=null;
+  loops.push(dt=>{if(!anim)return;anim.t=Math.min(1,anim.t+dt/1.6);const s=1-Math.pow(1-anim.t,3);
+    M.x=anim.x0+(anim.x1-anim.x0)*s; M.y=anim.y0+(anim.y1-anim.y0)*s; place(); if(anim.t>=1)anim=null});
+  function setNear(v){near=v;$$('#nearSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));place()}
+  $$('#nearSeg button').forEach(b=>b.onclick=()=>setNear(b.dataset.v));
+  function moveTo(x,y,fx,fy){M.x=fx;M.y=fy;place();anim={t:0,x0:fx,y0:fy,x1:x,y1:y}}
+  $('#awayBtn').onclick=()=>moveTo(555,555,M.x,M.y);
+
+  // 記錄表
+  const tb=$('#rec tbody');
+  rows.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${r.t.replace(/N 極/,'<span class="n">N 極</span>').replace(/S 極/,'<span class="s">S 極</span>')}</td>
+      <td><button class="go">靠近</button></td>
+      <td><div class="pick"><button>吸過來</button><button>推開</button></div></td>`;
+    tb.appendChild(tr);
+    tr.querySelector('.go').onclick=()=>{
+      $$('#rec tr').forEach(x=>x.classList.remove('now'));tr.classList.add('now');
+      nd.a=0; nd.w=0; setNear(r.near);
+      // 先回到遠處讓指針指北，再從斜上方／斜下方慢慢靠近（從旁邊靠近，吸、推都看得出來）
+      const sx=Math.sin(.7),cy=Math.cos(.7); moveTo(CX+sx*MIND,CY+r.side*cy*MIND,CX+sx*(MIND+90),CY+r.side*cy*(MIND+90));
+      $('#recMsg').className='msg';$('#recMsg').textContent=`看指針的${r.side<0?'指北端（紅色）':'指南端（灰色）'}：被吸過來，還是被推開？`;
+    };
+    tr.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{
+      tr.querySelectorAll('.pick button').forEach(x=>x.classList.remove('right','wrong'));
+      const ok=b.textContent===r.ans; b.classList.add(ok?'right':'wrong');
+      const m=$('#recMsg'); m.className='msg '+(ok?'ok':'bad');
+      m.textContent=ok?`對！${r.t}，那一端被${r.ans}。`:'再按一次「靠近」，盯著那一端看。';
+    });
+  });
+})();
+
+/* ④ 結論 */
+$('#conclBtn').onclick=()=>{$('#concl').classList.remove('hide');$('#conclBtn').style.display='none'};
+
+/* ⑤ 磁力線與鐵粉 */
+(function(){
+  const svg=$('#fieldSvg'), W=640, H=400, cx=320, cy=200, HALF=110, POLE=92;
+  const P=[[cx+POLE,cy,1],[cx-POLE,cy,-1]]; // 右 N、左 S
+  const B=(x,y)=>{let bx=0,by=0;for(const [qx,qy,q] of P){const rx=x-qx,ry=y-qy,r=Math.max(Math.hypot(rx,ry),6);bx+=q*rx/r**3;by+=q*ry/r**3}return [bx,by]};
+  const layer=el('g',{},svg), cmpL=el('g',{},svg);
+  function drawMagnet(){
+    const g=el('g',{},svg);
+    el('rect',{x:cx-HALF,y:cy-24,width:HALF,height:48,fill:C_S,rx:5},g);
+    el('rect',{x:cx,y:cy-24,width:HALF,height:48,fill:C_N,rx:5},g);
+    txt(g,cx-HALF/2,cy,'S',{'font-size':30,'font-weight':900,fill:'#fff'});
+    txt(g,cx+HALF/2,cy,'N',{'font-size':30,'font-weight':900,fill:'#fff'});
+  }
+  function inMag(x,y){return Math.abs(x-cx)<HALF+2&&Math.abs(y-cy)<26}
+  function iron(){
+    layer.innerHTML='';
+    // 固定亂數，畫面每次一樣
+    let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+    for(let i=0;i<2600;i++){
+      const x=rnd()*W, y=rnd()*H; if(inMag(x,y)||Math.hypot(x-cx,y-cy)<0)continue;
+      const [bx,by]=B(x,y), m=Math.hypot(bx,by), a=Math.atan2(by,bx);
+      const str=Math.min(1,m*9000); if(rnd()>str*1.6+.08)continue;
+      const l=5+rnd()*4;
+      el('line',{x1:x-Math.cos(a)*l/2,y1:y-Math.sin(a)*l/2,x2:x+Math.cos(a)*l/2,y2:y+Math.sin(a)*l/2,stroke:'#3A3F46','stroke-width':1.6,'stroke-linecap':'round',opacity:.35+.55*str},layer);
+    }
+  }
+  function trace(x,y,dir){ // dir=1 順磁場（往 S），-1 逆磁場（往 N）
+    const pts=[[x,y]];
+    for(let k=0;k<3000;k++){
+      const [bx,by]=B(x,y), m=Math.hypot(bx,by); x+=dir*bx/m*2.5; y+=dir*by/m*2.5; pts.push([x,y]);
+      if(inMag(x,y)||x<-300||x>W+300||y<-300||y>H+300)break;
+    }
+    return pts;
+  }
+  function lines(){
+    layer.innerHTML='';
+    const path=pts=>el('path',{d:'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),fill:'none',stroke:'#1D4F91','stroke-width':2.2},layer);
+    const arrow=(x,y,a)=>el('polygon',{points:'-8,-6.5 8,0 -8,6.5',fill:'#1D4F91',transform:`translate(${x},${y}) rotate(${a})`},layer);
+    // 從磁鐵中線上下各取幾點，往兩邊描線，左右對稱
+    for(const off of [42,62,88,122,168]) for(const sg of [-1,1]){
+      const y=cy+sg*off, f=trace(cx,y,1), r=trace(cx,y,-1);
+      path(r.reverse().concat(f.slice(1)));
+      const [bx,by]=B(cx,y); arrow(cx,y,Math.atan2(by,bx)*180/Math.PI);
+    }
+    // 兩端軸線
+    path([[cx+HALF,cy],[W+5,cy]]); arrow(cx+HALF+60,cy,0);
+    path([[-5,cy],[cx-HALF,cy]]); arrow(cx-HALF-60,cy,0);
+  }
+  let mode='iron'; iron(); drawMagnet(); svg.appendChild(cmpL);
+  $$('#fieldSeg button').forEach(b=>b.onclick=()=>{mode=b.dataset.v;$$('#fieldSeg button').forEach(x=>x.classList.toggle('on',x===b));mode==='iron'?iron():lines()});
+  svg.addEventListener('click',e=>{
+    const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+    if(inMag(q.x,q.y))return;
+    if(cmpL.childNodes.length>=8)cmpL.firstChild.remove();
+    const [bx,by]=B(q.x,q.y), a=Math.atan2(by,bx)*180/Math.PI, g=el('g',{transform:`translate(${q.x},${q.y})`},cmpL);
+    el('circle',{r:17,fill:'#fff',stroke:'#46525E','stroke-width':2},g);
+    const n=el('g',{transform:`rotate(${a})`},g);
+    el('polygon',{points:'13,0 0,-4 0,4',fill:C_N},n); el('polygon',{points:'-13,0 0,-4 0,4',fill:'#C9CED6',stroke:'#8D96A3'},n);
+  });
+  $('#clearCmp').onclick=()=>cmpL.innerHTML='';
+})();
+
+/* ⑥ 吊起來的磁鐵 */
+(function(){
+  const svg=$('#hangSvg');
+  el('rect',{x:60,y:20,width:280,height:14,fill:'#8C8472',rx:4},svg);
+  el('line',{x1:200,y1:34,x2:200,y2:170,stroke:'#46525E','stroke-width':2},svg);
+  el('ellipse',{cx:200,cy:290,rx:150,ry:34,fill:'none',stroke:'#D9D4C7','stroke-width':2,'stroke-dasharray':'6 6'},svg);
+  const g=el('g',{},svg);
+  // 俯視轉動以水平縮放模擬
+  const m=el('g',{},g);
+  el('rect',{x:80,y:170,width:120,height:40,fill:C_S,rx:5},m); el('rect',{x:200,y:170,width:120,height:40,fill:C_N,rx:5},m);
+  txt(m,140,190,'S',{'font-size':28,'font-weight':900,fill:'#fff'}); txt(m,260,190,'N',{'font-size':28,'font-weight':900,fill:'#fff'});
+  txt(svg,200,275,'？',{'font-size':54,'font-weight':900,fill:'#9A4A0B'});
+  let t=0; loops.push(dt=>{t+=dt; const u=t%12, ang=Math.PI*1.2*Math.exp(-u/2.6)*Math.cos(u*2.2), sc=Math.cos(ang); m.setAttribute('transform',`translate(200 0) scale(${(Math.abs(sc)<.06?.06*Math.sign(sc||1):sc).toFixed(3)} 1) translate(-200 0)`)});
+})();
+
+/* ⑦ 筆記 */
+$$('.blank').forEach(b=>{b.tabIndex=0;b.onclick=()=>b.classList.toggle('show');b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}}});
+$('#showAll').onclick=()=>$$('.blank').forEach(b=>b.classList.add('show'));
+$('#hideAll').onclick=()=>$$('.blank').forEach(b=>b.classList.remove('show'));
+let last=performance.now();
+function frame(now){const dt=Math.min(.04,(now-last)/1000);last=now;loops.forEach(f=>f(dt));requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
