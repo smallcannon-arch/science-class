@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>認識地磁（翰林六上自然 4-1）</title>
+<style>
+  :root{
+    --paper:#FBFAF6; --surface:#FFFFFF; --ink:#1F2933; --ink2:#46525E; --rule:#D9D4C7;
+    --accent:#1D4F91; --accent-soft:#E6EEF8; --key:#9A4A0B; --key-soft:#FBF0E1;
+    --ok:#1E6B3A; --ok-soft:#E3F1E7; --bad:#A3231B; --bad-soft:#FBE5E2;
+    --npole:#C8372D; --spole:#2B5FA8;
+    font-size:max(22px, 2.9vh);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  ::selection{background:#F6D38A; color:var(--ink)}
+  html,body{margin:0; height:100%; background:var(--paper); color:var(--ink); overflow:hidden;
+    font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif; line-height:1.45;
+    user-select:none; font-variant-numeric:tabular-nums}
+  button{font-family:inherit; font-size:1rem; cursor:pointer; color:inherit}
+  button:focus-visible,[tabindex]:focus-visible{outline:3px solid #E0A526; outline-offset:2px}
+  h2{font-size:1.55rem; margin:0 0 .35rem; line-height:1.2}
+  h3{font-size:1.1rem; margin:0 0 .35rem}
+  p{margin:0 0 .35rem}
+  .key{color:var(--key); font-weight:800}
+  .n{color:var(--npole); font-weight:900} .s{color:var(--spole); font-weight:900}
+
+  header{height:2.7rem; display:flex; align-items:stretch; gap:.8rem; padding:0 .6rem; background:var(--ink); color:#fff}
+  .brand{display:flex; align-items:center; font-weight:800; font-size:.9rem; white-space:nowrap; color:#E9E4D6}
+  nav{display:flex; flex:1; gap:.1rem}
+  nav button{flex:1; background:none; border:0; color:#C9D2DC; font-weight:700; font-size:.82rem; padding:0 .2rem; white-space:nowrap;
+    border-bottom:.22rem solid transparent}
+  nav button:hover{color:#fff}
+  nav button.on{color:#fff; border-bottom-color:#E0A526}
+  main{height:calc(100% - 2.7rem); overflow:auto; padding:.7rem 1rem .8rem}
+  .page{display:none; height:100%}
+  .page.on{display:flex; flex-direction:column}
+  .lead{font-size:1rem; color:var(--ink2); margin-bottom:.5rem}
+
+  .panel{background:var(--surface); border:2px solid var(--rule); border-radius:14px; padding:.6rem .8rem}
+  .row{display:flex; gap:.8rem; min-height:0; flex:1}
+  .grow{flex:1; min-width:0; min-height:0}
+  .col{display:flex; flex-direction:column; gap:.5rem; min-height:0}
+  .btn{border:2px solid var(--accent); background:var(--accent); color:#fff; font-weight:800; border-radius:10px; padding:.25rem .8rem}
+  .btn.ghost{background:#fff; color:var(--accent)}
+  .btn:active{transform:translateY(1px)}
+  .msg{border-radius:10px; padding:.35rem .7rem; font-weight:700; background:#F1EEE6; color:var(--ink); min-height:2rem}
+  .msg.ok{background:var(--ok-soft); color:var(--ok)}
+  .msg.bad{background:var(--bad-soft); color:var(--bad)}
+  .seg{display:flex; gap:.4rem; flex-wrap:wrap}
+  .seg button{border:2px solid var(--rule); background:#fff; color:var(--ink); font-weight:800; border-radius:10px; padding:.15rem .7rem}
+  .seg button.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .note{font-size:.8rem; color:var(--ink2)}
+  svg{display:block; width:100%; height:100%}
+  svg text{font-family:inherit}
+  .stage{flex:1; min-height:0; display:flex; align-items:center; justify-content:center}
+  .stage svg{max-height:100%}
+
+  /* ⑦ 筆記 */
+  .notes{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr; gap:.6rem; flex:1; min-height:0}
+  .notes .panel{display:flex; flex-direction:column; gap:.3rem}
+  .notes .wide{grid-column:1 / 3}
+  .notes .tag{display:inline-block; font-size:.8rem; font-weight:900; color:#fff; background:var(--ink); border-radius:6px; padding:0 .45rem; margin-bottom:.15rem; align-self:flex-start}
+  .notes p{font-size:1.3rem; margin:0; line-height:1.75}
+  .notes .tag{font-size:.9rem}
+  .blank{display:inline-block; min-width:3.2em; border-bottom:3px solid var(--key); text-align:center; color:transparent; cursor:pointer; padding:0 .15em; border-radius:4px 4px 0 0}
+  .blank:hover{background:var(--key-soft)}
+  .blank.show{color:var(--key); font-weight:900; background:var(--key-soft)}
+
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0s !important; transition-duration:0s !important} }
+
+  /* 手機、直式 */
+  @media (max-width:820px){
+    :root{font-size:17px}
+    html,body{overflow:auto; height:auto}
+    header{height:auto; flex-direction:column; gap:0; padding:.3rem .4rem 0}
+    .brand{padding:.1rem 0}
+    nav{overflow-x:auto}
+    nav button{flex:none; padding:.4rem .5rem; font-size:.95rem}
+    main{height:auto; overflow:visible}
+    .page{height:auto}
+    .row,.chain{flex-direction:column}
+    .chain .big{font-size:1.6rem}
+  .chain .arrow{transform:rotate(90deg)}
+    .stage{min-height:300px}
+    .notes{grid-template-columns:1fr}
+    .notes .wide{grid-column:auto}
+  }
+  .big{font-size:1.35rem; font-weight:900; line-height:1.35}
+  .tag2{display:inline-block; font-size:.8rem; font-weight:900; color:#fff; background:var(--accent); border-radius:6px; padding:0 .45rem}
+  #p2 .endbtn{cursor:pointer}
+  #p2 .endbtn:hover rect{stroke:#E0A526; stroke-width:5}
+  #hideSvg,#earthSvg{cursor:crosshair}
+  .score{font-weight:900; color:var(--ok)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">4-1 認識地磁</div>
+  <nav id="tabs" role="tablist">
+    <button class="on" data-p="p1">① 三種方法</button>
+    <button data-p="p2">② 判斷 N／S 極</button>
+    <button data-p="p3">③ 看不見也能推論</button>
+    <button data-p="p4">④ 地磁</button>
+    <button data-p="p5">⑤ 本節筆記</button>
+  </nav>
+</header>
+<main>
+
+<!-- ① -->
+<section class="page on" id="p1">
+  <h2>讓磁鐵可以自由轉動，看它停在哪裡</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.4">
+      <div class="seg" id="mSeg"><button class="on" data-v="hang">懸吊起來</button><button data-v="float">浮在水面</button><button data-v="stand">豎立在桌面</button></div>
+      <div class="stage"><svg id="freeSvg" viewBox="0 0 760 420" aria-label="自由轉動的磁鐵與指北針"></svg></div>
+      <div style="display:flex; gap:.6rem; align-items:center; justify-content:center">
+        <button class="btn" id="releaseBtn">轉一下再放手</button>
+        <span class="note">右邊是從上面往下看</span>
+      </div>
+    </div>
+    <div class="panel grow col" style="justify-content:center">
+      <div class="msg" id="freeMsg">按「轉一下再放手」，等它停下來。</div>
+      <p style="margin-top:.6rem">停下來後，比一比：</p>
+      <p class="big">磁鐵的 <span class="n">N 極</span> 指向哪裡？<br>跟指北針的指北端一樣嗎？</p>
+      <p class="note" style="margin-top:.6rem">課本 p102：磁鐵和指北針一樣具有磁性，N 極會指向北方、S 極會指向南方。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ② -->
+<section class="page" id="p2">
+  <h2>看指北針，判斷磁鐵的 N 極、S 極</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.6">
+      <div class="stage"><svg id="judgeSvg" viewBox="0 0 760 420" aria-label="判斷磁鐵的磁極"></svg></div>
+      <div style="display:flex; gap:.6rem; align-items:center; justify-content:center">
+        <span class="note">點磁鐵的一端：這端是 N 極</span>
+        <button class="btn ghost" id="nextQ">換一題</button>
+      </div>
+    </div>
+    <div class="panel grow col" style="justify-content:center">
+      <p class="tag2" style="align-self:flex-start">判斷方法</p>
+      <p class="big" style="margin-top:.3rem">1 先看指北針：北在哪一邊？</p>
+      <p class="big">2 磁鐵靠北的那端是 <span class="n">N 極</span></p>
+      <p class="big">3 另一端是 <span class="s">S 極</span></p>
+      <div class="msg" id="judgeMsg" style="margin-top:.6rem">指北針轉了方向，看清楚「北」在哪裡。</div>
+      <p class="note">答對 <span class="score" id="score">0</span> 題　（習作 p43 第 2 題就是這樣判斷）</p>
+    </div>
+  </div>
+</section>
+
+<!-- ③ -->
+<section class="page" id="p3">
+  <h2>看不見的磁鐵，也能用指北針推論出來</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.6">
+      <div class="stage"><svg id="hideSvg" viewBox="0 0 760 420" aria-label="紙下藏著磁鐵，點紙放指北針"></svg></div>
+      <div style="display:flex; gap:.5rem; align-items:center; justify-content:center; flex-wrap:wrap">
+        <button class="btn" id="revealBtn">掀開紙</button>
+        <button class="btn ghost" id="newHide">再藏一次</button>
+        <span class="note">點紙上任何地方，放一個指北針</span>
+      </div>
+    </div>
+    <div class="panel grow col" style="justify-content:center">
+      <p class="big">紙下面藏了一根磁鐵。</p>
+      <p style="margin-top:.4rem">在紙上放幾個指北針，看紅色指北端都朝哪裡轉。</p>
+      <p style="margin-top:.4rem">推論：<span class="n">N 極</span>在哪一邊？<span class="s">S 極</span>在哪一邊？說出理由再掀開。</p>
+      <p class="note" style="margin-top:.6rem">提示：指北端是 N 極，會被 S 極吸過去、被 N 極推開。</p>
+      <p class="note" style="margin-top:.6rem; color:var(--key); font-weight:800">科學家也是這樣，從指北針推論出地球的磁性。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ④ -->
+<section class="page" id="p4">
+  <h2>地球本身就像一個大磁鐵，稱為「地磁」</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.3">
+      <div class="stage"><svg id="earthSvg" viewBox="0 0 640 460" aria-label="地球與地磁，點地球周圍放指北針"></svg></div>
+      <div style="display:flex; gap:.5rem; align-items:center; justify-content:center; flex-wrap:wrap">
+        <button class="btn" id="magToggle">顯示假想的磁鐵</button>
+        <button class="btn ghost" id="lineToggle">顯示磁力線</button>
+        <button class="btn ghost" id="clearEarth">清掉指北針</button>
+      </div>
+    </div>
+    <div class="panel grow col" style="justify-content:center">
+      <p class="note">點地球周圍，在那裡的地面放一個指北針：它們都指向哪裡？</p>
+      <p class="big" style="margin-top:.4rem">地磁的 <span class="n">N 極</span>靠近地球的<b>南極</b>，<br><span class="s">S 極</span>靠近地球的<b>北極</b>。</p>
+      <p style="margin-top:.5rem">指針 <span class="n">N 極</span>被地磁的 <span class="s">S 極</span>吸引而指向北方；<br>指針 <span class="s">S 極</span>被地磁的 <span class="n">N 極</span>吸引而指向南方。</p>
+      <p class="note" style="margin-top:.5rem">（課本 p103）「地球裡有一根大磁鐵」是科學家用來解釋現象的比喻。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ -->
+<section class="page" id="p5">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:.6rem">
+    <h2>本節筆記</h2>
+    <div class="seg"><button class="btn ghost" id="hideAll">全部遮住</button><button class="btn" id="showAll">全部顯示</button></div>
+  </div>
+  <p class="lead">點底線，看答案。先自己說說看再點。</p>
+  <div class="notes">
+    <div class="panel">
+      <span class="tag">第一節　磁鐵也會指南北</span>
+      <p>把磁鐵懸吊起來、浮在水面上，或把強力磁鐵豎立在桌面上，讓它可以<span class="blank">自由轉動</span>。</p>
+      <p>磁鐵和指北針一樣具有<span class="blank">磁性</span>，N 極會指向<span class="blank">北方</span>、S 極會指向<span class="blank">南方</span>。</p>
+    </div>
+    <div class="panel">
+      <span class="tag">判斷磁極</span>
+      <p>先看指北針的北在哪邊，磁鐵靠北的那端是<span class="blank">N 極</span>，另一端是<span class="blank">S 極</span>。</p>
+    </div>
+    <div class="panel wide">
+      <span class="tag">第二節　地磁</span>
+      <p>地球本身就像一個大磁鐵，具有磁性，稱為<span class="blank">地磁</span>。</p>
+      <p>地磁的 N 極靠近地球的<span class="blank">南極</span>，S 極靠近地球的<span class="blank">北極</span>。</p>
+      <p>指針 N 極被地磁的<span class="blank">S 極</span>吸引而指向北方；指針 S 極被地磁的<span class="blank">N 極</span>吸引而指向南方。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,s,attrs){const t=el('text',Object.assign({x,y,'text-anchor':'middle','dominant-baseline':'central'},attrs||{}),parent);t.textContent=s;return t}
+const loops=[];
+const C_N=getComputedStyle(document.documentElement).getPropertyValue('--npole').trim();
+const C_S=getComputedStyle(document.documentElement).getPropertyValue('--spole').trim();
+const D=Math.PI/180;
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+
+/* 分頁 */
+$$('#tabs button').forEach(b=>b.onclick=()=>{
+  $$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  $$('.page').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+});
+document.addEventListener('keydown',e=>{
+  const bs=$$('#tabs button'), i=bs.findIndex(b=>b.classList.contains('on'));
+  if(e.key==='PageDown') bs[Math.min(i+1,bs.length-1)].click();
+  if(e.key==='PageUp') bs[Math.max(i-1,0)].click();
+});
+
+/* 長條磁鐵（水平，中心在 0,0）；a 左半、b 右半 */
+function bar(parent,w,h,a,b,fs){
+  const g=el('g',{},parent);
+  const fill=p=>p==='N'?C_N:p==='S'?C_S:'#fff';
+  el('rect',{x:-w/2,y:-h/2,width:w/2,height:h,fill:fill(a),stroke:'#1F2933','stroke-width':2},g);
+  el('rect',{x:0,y:-h/2,width:w/2,height:h,fill:fill(b),stroke:'#1F2933','stroke-width':2},g);
+  if(a)txt(g,-w/4,0,a,{'font-size':fs,'font-weight':900,fill:a==='N'||a==='S'?'#fff':'#1F2933'});
+  if(b)txt(g,w/4,0,b,{'font-size':fs,'font-weight':900,fill:b==='N'||b==='S'?'#fff':'#1F2933'});
+  return g;
+}
+/* 俯視指北針；dialRot：方位盤轉幾度（北的方向）；回傳指針群組 */
+function compass(parent,cx,cy,r,dialRot,labels=true){
+  const g=el('g',{transform:`translate(${cx},${cy})`},parent);
+  el('circle',{r:r+8,fill:'#E9E4D6',stroke:'#8C8472','stroke-width':3},g);
+  el('circle',{r,fill:'#fff',stroke:'#B9B19E','stroke-width':2},g);
+  if(labels)[['北',0],['東',90],['南',180],['西',270]].forEach(([s,a])=>{const t=(a+dialRot)*D;
+    txt(g,Math.sin(t)*(r-r*.3),-Math.cos(t)*(r-r*.3),s,{'font-size':r*.26,'font-weight':800,fill:s==='北'?'#A3231B':'#46525E'})});
+  const n=el('g',{},g), L=r*.72, W=r*.12;
+  el('polygon',{points:`0,${-L} ${W},0 ${-W},0`,fill:C_N},n);
+  el('polygon',{points:`0,${L} ${W},0 ${-W},0`,fill:'#C9CED6',stroke:'#8D96A3','stroke-width':1.5},n);
+  el('circle',{r:W*.7,fill:'#46525E'},n);
+  return n;
+}
+function spring(o,target,dt,k=10,c=1.1){o.w+=(k*Math.sin(target-o.a)-c*o.w)*dt;o.a+=o.w*dt}
+
+/* ① 三種方法 */
+(function(){
+  const svg=$('#freeSvg');
+  // 左：側視示意
+  const side=el('g',{},svg);
+  // 右：俯視
+  const top=el('g',{transform:'translate(540,215)'},svg);
+  el('circle',{r:170,fill:'#FFFDF6',stroke:'#D9D4C7','stroke-width':2,'stroke-dasharray':'6 6'},top);
+  txt(top,0,-188,'北',{'font-size':26,'font-weight':900,fill:'#A3231B'});
+  txt(top,0,190,'南',{'font-size':22,'font-weight':800,fill:'#46525E'});
+  const mg=el('g',{},top); bar(mg,230,46,'S','N',30);
+  const cn=compass(top,0,120,34,0,false);
+  const st={a:2.2,w:0};
+  function drawSide(m){
+    side.innerHTML='';
+    txt(side,180,30,{hang:'懸吊起來',float:'浮在水面',stand:'豎立在桌面'}[m],{'font-size':26,'font-weight':900,fill:'#1D4F91'});
+    if(m==='hang'){
+      el('rect',{x:60,y:80,width:240,height:12,fill:'#B99B6B',rx:3},side);
+      el('line',{x1:180,y1:92,x2:180,y2:200,stroke:'#46525E','stroke-width':2},side);
+      const g=el('g',{transform:'translate(180,220)'},side); bar(g,200,40,'S','N',26);
+      txt(side,180,300,'棉線綁在磁鐵中間',{'font-size':18,fill:'#46525E'});
+    }else if(m==='float'){
+      el('path',{d:'M40 200 L320 200 L290 320 L70 320 Z',fill:'#D6E8F5',stroke:'#46525E','stroke-width':2},side);
+      el('ellipse',{cx:180,cy:205,rx:95,ry:12,fill:'#fff',stroke:'#46525E','stroke-width':1.5},side);
+      const g=el('g',{transform:'translate(180,185)'},side); bar(g,160,32,'S','N',22);
+      txt(side,180,350,'放在塑膠圓盤上，浮在水面',{'font-size':18,fill:'#46525E'});
+    }else{
+      el('line',{x1:40,y1:270,x2:320,y2:270,stroke:'#46525E','stroke-width':3},side);
+      const g=el('g',{transform:'translate(180,215)'},side); bar(g,90,110,'S','N',30);
+      txt(side,180,310,'強力磁鐵豎立在平整的桌面',{'font-size':18,fill:'#46525E'});
+    }
+  }
+  let mode='hang'; drawSide(mode);
+  $$('#mSeg button').forEach(b=>b.onclick=()=>{mode=b.dataset.v;$$('#mSeg button').forEach(x=>x.classList.toggle('on',x===b));drawSide(mode);st.w=(Math.random()<.5?-1:1)*7;$('#freeMsg').className='msg';$('#freeMsg').textContent='轉起來了……等它停下來。'});
+  let settled=0;
+  $('#releaseBtn').onclick=()=>{st.w=(Math.random()<.5?-1:1)*(8+Math.random()*5);settled=0;$('#freeMsg').className='msg';$('#freeMsg').textContent='轉起來了……等它停下來。'};
+  const cs={a:0,w:0};
+  loops.push(dt=>{
+    // 磁鐵 N 極（右端，局部 +x）要指向北（-y）：目標角度使右端朝上 → 旋轉 -90°
+    spring(st,-Math.PI/2,dt,9,2.2);
+    mg.setAttribute('transform',`rotate(${st.a/D})`);
+    spring(cs,0,dt,14,1.3); cn.setAttribute('transform',`rotate(${cs.a/D})`);
+    if(Math.abs(st.w)<.12&&Math.abs(Math.sin(st.a+Math.PI/2))<.06){if(!settled){settled=1;const m=$('#freeMsg');m.className='msg ok';m.textContent='停下來了：N 極指向北方，跟指北針的指北端一樣。'}}
+  });
+})();
+
+/* ② 判斷 N／S 極 */
+(function(){
+  const svg=$('#judgeSvg'); let score=0, q=null, answered=false;
+  function newQ(){
+    svg.innerHTML=''; answered=false;
+    const dirs=[0,45,90,135,180,225,270,315]; let north=dirs[Math.floor(Math.random()*8)];
+    if(q&&north===q.north)north=(north+90)%360;
+    q={north};
+    const cn=compass(svg,150,210,120,north); cn.setAttribute('transform',`rotate(${north})`);
+    txt(svg,150,370,'指北針',{'font-size':20,fill:'#46525E'});
+    // 磁鐵沿南北方向擺，兩端不標
+    const g=el('g',{transform:`translate(500,210) rotate(${north-90})`},svg);
+    // 局部 +x 端（右半）朝北
+    const ends=[['N',60],['S',-60]];
+    ends.forEach(([p,x])=>{
+      const b=el('g',{class:'endbtn',tabindex:0},g);
+      el('rect',{x:x>0?0:-120,y:-28,width:120,height:56,fill:'#fff',stroke:'#1F2933','stroke-width':2},b);
+      const t=txt(b,x,0,'',{'font-size':30,'font-weight':900,fill:'#fff',transform:`rotate(${-(north-90)} ${x} 0)`});
+      const go=()=>{
+        if(answered)return; answered=true;
+        g.querySelectorAll('g.endbtn').forEach((bb,i)=>{const pp=ends[i][0];bb.querySelector('rect').setAttribute('fill',pp==='N'?C_N:C_S);bb.querySelector('text').textContent=pp});
+        const m=$('#judgeMsg');
+        if(p==='N'){score++;$('#score').textContent=score;m.className='msg ok';m.textContent='對！靠北的那端是 N 極。按「換一題」再試。'}
+        else{m.className='msg bad';m.textContent='這端靠南，是 S 極。先找指北針的「北」在哪邊。'}
+      };
+      b.addEventListener('click',go); b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+    });
+    txt(svg,500,370,'停下來的磁鐵（點一端）',{'font-size':20,fill:'#46525E'});
+    $('#judgeMsg').className='msg'; $('#judgeMsg').textContent='指北針轉了方向，看清楚「北」在哪裡。';
+  }
+  $('#nextQ').onclick=newQ; newQ();
+})();
+
+/* 兩極磁鐵的磁場（點磁極模型） */
+function poleField(x,y,poles){let bx=0,by=0;for(const [qx,qy,q] of poles){const rx=x-qx,ry=y-qy,r=Math.max(Math.hypot(rx,ry),8);bx+=q*rx/r**3;by+=q*ry/r**3}return [bx,by]}
+function miniCompass(parent,x,y,ang){
+  const g=el('g',{transform:`translate(${x},${y})`},parent);
+  el('circle',{r:19,fill:'#fff',stroke:'#46525E','stroke-width':2},g);
+  const n=el('g',{transform:`rotate(${ang/D})`},g);
+  el('polygon',{points:'15,0 0,-4.5 0,4.5',fill:C_N},n); el('polygon',{points:'-15,0 0,-4.5 0,4.5',fill:'#C9CED6',stroke:'#8D96A3'},n);
+  el('circle',{r:2.5,fill:'#46525E'},g);
+  return g;
+}
+
+/* ③ 看不見也能推論 */
+(function(){
+  const svg=$('#hideSvg'); let mag, poles, shown=false;
+  const magL=el('g',{},svg);
+  const paper=el('rect',{x:40,y:30,width:680,height:360,rx:10,fill:'#FFFDF6',stroke:'#D9D4C7','stroke-width':2},svg);
+  const hint=txt(svg,380,60,'紙的下面藏了一根磁鐵',{'font-size':20,fill:'#8C8472'});
+  const cmp=el('g',{},svg);
+  function hide(){
+    shown=false; magL.innerHTML=''; cmp.innerHTML=''; paper.setAttribute('opacity',1); hint.setAttribute('opacity',1);
+    const cx=260+Math.random()*240, cy=170+Math.random()*80, ang=[0,90,180,270,45,135,225,315][Math.floor(Math.random()*8)]*D;
+    const ux=Math.cos(ang), uy=Math.sin(ang);
+    poles=[[cx+ux*80,cy+uy*80,1],[cx-ux*80,cy-uy*80,-1]]; // +x 端是 N
+    const g=el('g',{transform:`translate(${cx},${cy}) rotate(${ang/D})`},magL); bar(g,200,44,'S','N',28);
+    g.querySelectorAll('text').forEach(t=>t.setAttribute('transform',`rotate(${-ang/D} ${t.getAttribute('x')} 0)`));
+    $('#revealBtn').textContent='掀開紙';
+  }
+  svg.addEventListener('click',e=>{
+    const p=svgPt(svg,e); if(p.x<50||p.x>710||p.y<40||p.y>380)return;
+    if(cmp.childNodes.length>=10)cmp.firstChild.remove();
+    const [bx,by]=poleField(p.x,p.y,poles); miniCompass(cmp,p.x,p.y,Math.atan2(by,bx));
+  });
+  $('#revealBtn').onclick=()=>{shown=!shown; paper.setAttribute('opacity',shown?.35:1); hint.setAttribute('opacity',shown?0:1); svg.appendChild(magL); svg.appendChild(cmp); if(!shown){svg.insertBefore(magL,paper)} $('#revealBtn').textContent=shown?'蓋回去':'掀開紙'};
+  $('#newHide').onclick=()=>{svg.insertBefore(magL,paper);hide()};
+  svg.insertBefore(magL,paper); hide();
+})();
+
+/* ④ 地磁：地球內部假想磁鐵（略為傾斜），磁偶極場 */
+(function(){
+  const svg=$('#earthSvg'), cx=320, cy=230, R=150, tilt=11*D;
+  // 磁矩方向：由 S 指向 N；S 在上（靠北極），N 在下 → 朝下並略傾斜
+  const m=[-Math.sin(tilt), Math.cos(tilt)]; // 單位向量，與下方畫的磁鐵同方向
+  function B(x,y){const rx=x-cx,ry=y-cy,r=Math.hypot(rx,ry),ux=rx/r,uy=ry/r,d=m[0]*ux+m[1]*uy;return [(3*d*ux-m[0])/r**3,(3*d*uy-m[1])/r**3]}
+  const lineL=el('g',{},svg);
+  el('circle',{cx,cy,r:R,fill:'#DCEBF7',stroke:'#0A2F8F','stroke-width':3},svg);
+  // 陸地示意（簡單色塊，不畫真實地圖）
+  el('line',{x1:cx,y1:cy-R-16,x2:cx,y2:cy+R+16,stroke:'#0A2F8F','stroke-width':1.5,'stroke-dasharray':'5 5'},svg);
+  el('circle',{cx,cy:cy-R,r:6,fill:'#0A2F8F'},svg); el('circle',{cx,cy:cy+R,r:6,fill:'#0A2F8F'},svg);
+  txt(svg,cx,cy-R-34,'地理北極',{'font-size':22,'font-weight':900,fill:'#0A2F8F'});
+  txt(svg,cx,cy+R+34,'地理南極',{'font-size':22,'font-weight':900,fill:'#0A2F8F'});
+  const magG=el('g',{transform:`translate(${cx},${cy}) rotate(${tilt/D+90})`,opacity:0},svg);
+  bar(magG,190,54,'S','N',30);
+  magG.querySelectorAll('text').forEach(t=>t.setAttribute('transform',`rotate(${-(tilt/D+90)} ${t.getAttribute('x')} 0)`));
+  const cmp=el('g',{},svg);
+  function drawLines(){
+    lineL.innerHTML='';
+    for(const r0 of [1.08,1.3,1.65,2.2]) for(const sd of [-1,1]){ // 從赤道兩側出發，往兩個方向描到地表
+      for(const dir of [1,-1]){
+        let x=cx+sd*R*r0,y=cy; const pts=[[x,y]];
+        for(let k=0;k<4000;k++){const [bx,by]=B(x,y),mm=Math.hypot(bx,by);x+=dir*bx/mm*2;y+=dir*by/mm*2;pts.push([x,y]);if(Math.hypot(x-cx,y-cy)<R*.98||x<-80||x>720||y<-80||y>540)break}
+        el('path',{d:'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),fill:'none',stroke:'#1D4F91','stroke-width':1.8,opacity:.75},lineL);
+      }
+    }
+  }
+  let magOn=false, lineOn=false;
+  $('#magToggle').onclick=()=>{magOn=!magOn;magG.setAttribute('opacity',magOn?1:0);$('#magToggle').textContent=magOn?'藏起假想的磁鐵':'顯示假想的磁鐵'};
+  $('#lineToggle').onclick=()=>{lineOn=!lineOn;if(lineOn)drawLines();else lineL.innerHTML='';$('#lineToggle').textContent=lineOn?'藏起磁力線':'顯示磁力線'};
+  function place(x,y){
+    const r=Math.hypot(x-cx,y-cy); if(r<R+8){const k=(R+24)/r;x=cx+(x-cx)*k;y=cy+(y-cy)*k}
+    if(cmp.childNodes.length>=12)cmp.firstChild.remove();
+    // 地表上的指北針只能水平轉動：取地表那一點磁場沿地面（切線）的分量
+    const rr=Math.hypot(x-cx,y-cy), ux=(x-cx)/rr, uy=(y-cy)/rr, sx=cx+ux*R, sy=cy+uy*R;
+    let [bx,by]=B(sx,sy); const d=bx*ux+by*uy; bx-=d*ux; by-=d*uy;
+    miniCompass(cmp,x,y,Math.atan2(by,bx));
+  }
+  svg.addEventListener('click',e=>{const p=svgPt(svg,e);place(p.x,p.y)});
+  $('#clearEarth').onclick=()=>cmp.innerHTML='';
+  // 先放三個示範
+  [180,0,215,325,145,35].forEach(a=>place(cx+Math.cos(a*D)*(R+24),cy+Math.sin(a*D)*(R+24)));
+})();
+
+/* ⑤ 筆記 */
+$$('.blank').forEach(b=>{b.tabIndex=0;b.onclick=()=>b.classList.toggle('show');b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}}});
+$('#showAll').onclick=()=>$$('.blank').forEach(b=>b.classList.add('show'));
+$('#hideAll').onclick=()=>$$('.blank').forEach(b=>b.classList.remove('show'));
+
+let last=performance.now();
+function frame(now){let t=Math.min(.5,(now-last)/1000);last=now;while(t>0){const dt=Math.min(.016,t);loops.forEach(f=>f(dt));t-=dt}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
