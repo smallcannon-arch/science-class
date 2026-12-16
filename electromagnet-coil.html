@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>製作通電的線圈（翰林六上自然 4-2）</title>
+<style>
+  :root{
+    --paper:#FBFAF6; --surface:#FFFFFF; --ink:#1F2933; --ink2:#46525E; --rule:#D9D4C7;
+    --accent:#1D4F91; --accent-soft:#E6EEF8; --key:#9A4A0B; --key-soft:#FBF0E1;
+    --ok:#1E6B3A; --ok-soft:#E3F1E7; --bad:#A3231B; --bad-soft:#FBE5E2;
+    --npole:#C8372D; --spole:#2B5FA8;
+    font-size:max(22px, 2.9vh);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  ::selection{background:#F6D38A; color:var(--ink)}
+  html,body{margin:0; height:100%; background:var(--paper); color:var(--ink); overflow:hidden;
+    font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif; line-height:1.45;
+    user-select:none; font-variant-numeric:tabular-nums}
+  button{font-family:inherit; font-size:1rem; cursor:pointer; color:inherit}
+  button:focus-visible,[tabindex]:focus-visible{outline:3px solid #E0A526; outline-offset:2px}
+  h2{font-size:1.55rem; margin:0 0 .35rem; line-height:1.2}
+  h3{font-size:1.1rem; margin:0 0 .35rem}
+  p{margin:0 0 .35rem}
+  .key{color:var(--key); font-weight:800}
+  .n{color:var(--npole); font-weight:900} .s{color:var(--spole); font-weight:900}
+
+  header{height:2.7rem; display:flex; align-items:stretch; gap:.8rem; padding:0 .6rem; background:var(--ink); color:#fff}
+  .brand{display:flex; align-items:center; font-weight:800; font-size:.9rem; white-space:nowrap; color:#E9E4D6}
+  nav{display:flex; flex:1; gap:.1rem}
+  nav button{flex:1; background:none; border:0; color:#C9D2DC; font-weight:700; font-size:.82rem; padding:0 .2rem; white-space:nowrap;
+    border-bottom:.22rem solid transparent}
+  nav button:hover{color:#fff}
+  nav button.on{color:#fff; border-bottom-color:#E0A526}
+  main{height:calc(100% - 2.7rem); overflow:auto; padding:.7rem 1rem .8rem}
+  .page{display:none; height:100%}
+  .page.on{display:flex; flex-direction:column}
+  .lead{font-size:1rem; color:var(--ink2); margin-bottom:.5rem}
+
+  .panel{background:var(--surface); border:2px solid var(--rule); border-radius:14px; padding:.6rem .8rem}
+  .row{display:flex; gap:.8rem; min-height:0; flex:1}
+  .grow{flex:1; min-width:0; min-height:0}
+  .col{display:flex; flex-direction:column; gap:.5rem; min-height:0}
+  .btn{border:2px solid var(--accent); background:var(--accent); color:#fff; font-weight:800; border-radius:10px; padding:.25rem .8rem}
+  .btn.ghost{background:#fff; color:var(--accent)}
+  .btn:active{transform:translateY(1px)}
+  .msg{border-radius:10px; padding:.35rem .7rem; font-weight:700; background:#F1EEE6; color:var(--ink); min-height:2rem}
+  .msg.ok{background:var(--ok-soft); color:var(--ok)}
+  .msg.bad{background:var(--bad-soft); color:var(--bad)}
+  .seg{display:flex; gap:.4rem; flex-wrap:wrap}
+  .seg button{border:2px solid var(--rule); background:#fff; color:var(--ink); font-weight:800; border-radius:10px; padding:.15rem .7rem}
+  .seg button.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .note{font-size:.8rem; color:var(--ink2)}
+  svg{display:block; width:100%; height:100%}
+  svg text{font-family:inherit}
+  .stage{flex:1; min-height:0; display:flex; align-items:center; justify-content:center}
+  .stage svg{max-height:100%}
+
+  /* ⑦ 筆記 */
+  .notes{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr; gap:.6rem; flex:1; min-height:0}
+  .notes .panel{display:flex; flex-direction:column; gap:.3rem}
+  .notes .wide{grid-column:1 / 3}
+  .notes .tag{display:inline-block; font-size:.8rem; font-weight:900; color:#fff; background:var(--ink); border-radius:6px; padding:0 .45rem; margin-bottom:.15rem; align-self:flex-start}
+  .notes p{font-size:1.3rem; margin:0; line-height:1.75}
+  .notes .tag{font-size:.9rem}
+  .blank{display:inline-block; min-width:3.2em; border-bottom:3px solid var(--key); text-align:center; color:transparent; cursor:pointer; padding:0 .15em; border-radius:4px 4px 0 0}
+  .blank:hover{background:var(--key-soft)}
+  .blank.show{color:var(--key); font-weight:900; background:var(--key-soft)}
+
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0s !important; transition-duration:0s !important} }
+
+  /* 手機、直式 */
+  @media (max-width:820px){
+    :root{font-size:17px}
+    html,body{overflow:auto; height:auto}
+    header{height:auto; flex-direction:column; gap:0; padding:.3rem .4rem 0}
+    .brand{padding:.1rem 0}
+    nav{overflow-x:auto}
+    nav button{flex:none; padding:.4rem .5rem; font-size:.95rem}
+    main{height:auto; overflow:visible}
+    .page{height:auto}
+    .row,.chain{flex-direction:column}
+    .chain .big{font-size:1.6rem}
+  .chain .arrow{transform:rotate(90deg)}
+    .stage{min-height:300px}
+    .notes{grid-template-columns:1fr}
+    .notes .wide{grid-column:auto}
+  }
+
+  .big{font-size:1.3rem; font-weight:900; line-height:1.4}
+  .lbl{font-size:.8rem; font-weight:800; color:var(--ink2); margin-bottom:.1rem}
+  .list{margin:0; padding-left:1.3em} .list li{margin:.12rem 0}
+  .tl{width:100%; border-collapse:collapse; font-size:.82rem}
+  .tl td{border-bottom:1px solid var(--rule); padding:.12rem .3rem; vertical-align:top}
+  .tl td:first-child{white-space:nowrap; font-weight:800; color:var(--accent); width:5.2em}
+  .warn{background:var(--bad-soft); color:var(--bad); border-radius:10px; padding:.3rem .6rem; font-weight:800; font-size:.9rem}
+  .stepnav{display:flex; gap:.4rem; align-items:center}
+  .stepnav .seg button{min-width:2.6rem; font-size:1.1rem}
+  .steptext .big{font-size:1.45rem}
+  .steptext p{font-size:1.05rem}
+  .tip{background:var(--accent-soft); border-radius:10px; padding:.3rem .6rem; font-size:.9rem}
+  .q{font-size:1.2rem; font-weight:800; margin:.2rem 0 .1rem}
+  .ans p{font-size:1.25rem; line-height:1.8}
+  .fix{width:100%; border-collapse:collapse; font-size:1rem}
+  .fix th,.fix td{border:2px solid var(--rule); padding:.3rem .45rem; text-align:left; vertical-align:top}
+  .fix th{background:#F1EEE6}
+  .fix td:first-child{font-weight:800; white-space:nowrap}
+  .timer{font-size:1.2rem; padding:.4rem .8rem; border-radius:12px; border:0; background:var(--key); color:#fff; font-weight:900}
+  .timer:disabled{background:#B9AE9C; cursor:default}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:.6rem; flex:1; min-height:0}
+  @media (max-width:820px){ .grid2{grid-template-columns:1fr} .fix td:first-child{white-space:normal} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">4-2 製作通電的線圈</div>
+  <nav id="tabs" role="tablist">
+    <button class="on" data-p="p1">① 今天做什麼</button>
+    <button data-p="p2">② 繞線圈</button>
+    <button data-p="p3">③ 通電試試看</button>
+    <button data-p="p4">④ 卡住了</button>
+    <button data-p="p5">⑤ 收拾</button>
+  </nav>
+</header>
+<main>
+
+<!-- ① -->
+<section class="page on" id="p1">
+  <h2>通電的電線繞成很多圈，也有磁性嗎？</h2>
+  <p class="lead">今天每組用漆包線在吸管上繞一個線圈，下節課拿它來做電磁鐵。線圈要留著，不要拆。</p>
+  <div class="row">
+    <div class="panel grow col">
+      <div class="lbl">每組材料</div>
+      <ul class="list">
+        <li>吸管 1 段（約 8 公分）</li>
+        <li>黃色、藍色膠帶（標示吸管兩端）</li>
+        <li>漆包線 1 段</li>
+        <li>砂紙 1 小張</li>
+        <li>電池盒（附紅、黑導線）和電池</li>
+        <li>透明膠帶、剪刀</li>
+        <li>指北針 1 個、迴紋針一把</li>
+        <li>收納袋 1 個（寫班級、組別）</li>
+      </ul>
+    </div>
+    <div class="panel grow col">
+      <div class="lbl">漆包線是什麼？</div>
+      <p>裡面是會導電的金屬（銅），外面包一層<b class="key">不導電的漆</b>。</p>
+      <p>要接電池的地方，得先把漆<b class="key">磨掉</b>才通得了電。</p>
+      <div class="lbl" style="margin-top:.4rem">一定要記得</div>
+      <ul class="list">
+        <li>全部朝<b class="key">同一個方向</b>繞，不可以反繞</li>
+        <li>電池<b class="key">最後才裝</b>，通電 2～3 秒就拿出來</li>
+        <li>通電時線圈會<b class="key">發燙</b>，不要用手握</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ② -->
+<section class="page" id="p2">
+  <div class="stepnav" style="margin-bottom:.4rem">
+    <h2 style="margin:0 .6rem 0 0">繞線圈</h2>
+    <div class="seg" id="stepSeg">
+      <button class="on" data-s="0">1</button><button data-s="1">2</button><button data-s="2">3</button><button data-s="3">4</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="panel grow stage" id="stepFig"></div>
+    <div class="panel col steptext" style="flex:0 0 38%" id="stepText"></div>
+  </div>
+</section>
+
+<!-- ③ -->
+<section class="page" id="p3">
+  <h2>通電試試看</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <div class="lbl">試驗 1</div>
+      <p class="q">把線圈放在指北針旁邊，裝上電池通電。指針會偏轉嗎？</p>
+      <div class="lbl" style="margin-top:.4rem">試驗 2</div>
+      <p class="q">通電的線圈靠近迴紋針，吸得起來嗎？</p>
+      <div style="display:flex; gap:.6rem; align-items:center; margin-top:auto; flex-wrap:wrap">
+        <button class="timer" id="timer">通電計時 3 秒</button>
+        <span class="note" id="timerMsg">時間到就把電池拿出來。</span>
+      </div>
+    </div>
+    <div class="panel grow col ans">
+      <div class="lbl">看到什麼？（點底線看答案）</div>
+      <p>指針<span class="blank">會偏轉</span>。</p>
+      <p>迴紋針<span class="blank">吸不起來</span>。</p>
+      <p>通電的線圈有<span class="blank">磁性</span>，但是磁力<span class="blank">很弱</span>。</p>
+      <div class="tip" style="margin-top:auto">下節課：在線圈裡放進木棒、鋁棒、鐵棒，哪一種能吸起迴紋針？</div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ -->
+<section class="page" id="p4">
+  <h2>卡住了？先查這裡</h2>
+  <div class="row">
+    <div class="panel grow" style="overflow:auto">
+      <table class="fix">
+        <tr><th>狀況</th><th>可能原因</th><th>怎麼辦</th></tr>
+        <tr><td>通電了，指針不動</td><td>線頭的漆沒磨乾淨</td><td>線頭四周都要磨，磨到整段發亮的銅色</td></tr>
+        <tr><td></td><td>線頭和導線沒接好</td><td>扭緊 3～4 圈，再用膠帶包住</td></tr>
+        <tr><td></td><td>指北針離太遠、電池沒電</td><td>指北針貼近線圈；換一顆電池試試</td></tr>
+        <tr><td>指針只動一點點</td><td>中間有一段反繞</td><td>拆掉反繞的那一段，照同一個方向重繞</td></tr>
+        <tr><td></td><td>圈數不夠、繞太鬆</td><td>補足 80 圈，一圈一圈靠緊</td></tr>
+        <tr><td>線圈散開</td><td>兩端沒固定</td><td>繞完馬上用透明膠帶纏住兩端</td></tr>
+        <tr><td>線斷了</td><td>來回折、用力扯</td><td>兩邊斷口各磨掉漆，扭在一起再包膠帶</td></tr>
+        <tr><td>線很燙</td><td>通電太久</td><td>立刻拿出電池，等它涼了再碰</td></tr>
+      </table>
+    </div>
+    <div class="panel col" style="flex:0 0 32%">
+      <div class="lbl">安全</div>
+      <ul class="list">
+        <li>沒有接燈泡，等於把電池<b class="key">短路</b>：通電越久越燙、電池越快沒電</li>
+        <li>通電只要 2～3 秒，看完就拿出電池</li>
+        <li>漆包線頭很尖，不要甩、不要對著人</li>
+        <li>剪下的線頭放進回收盒</li>
+        <li>磨下來的漆屑不要用嘴吹，做完洗手</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ -->
+<section class="page" id="p5">
+  <h2>收拾：線圈留到下節課</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <ol class="list" style="font-size:1.1rem">
+        <li>把<b class="key">電池拿出來</b>，電池盒和導線另外收</li>
+        <li>線圈兩端的線頭<b class="key">輕輕繞成小圈</b>，不要對折</li>
+        <li>線圈放進收納袋，袋子寫<b class="key">「六甲 第○組」</b></li>
+        <li>點清砂紙、剪刀、指北針、迴紋針，放回籃子</li>
+        <li>桌上的線頭、漆屑清乾淨</li>
+      </ol>
+    </div>
+    <div class="panel grow col">
+      <div class="lbl">下節課要做</div>
+      <p class="big">把木棒、鋁棒、鐵棒分別放進線圈，通電後比一比哪一種吸起最多迴紋針。</p>
+      <p class="note" style="margin-top:auto">吸管兩端的黃、藍膠帶不要撕掉，之後判斷電磁鐵的 N 極、S 極會用到。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const C={wire:'#B5651D',bright:'#E8A25A',ink:'#1F2933',y:'#F2C230',b:'#2B5FA8',red:'#C8372D'};
+function straw(x1,x2,y){return `<rect x="${x1}" y="${y-18}" width="${x2-x1}" height="36" rx="6" fill="#fff" stroke="${C.ink}" stroke-width="3"/>
+<rect x="${x1}" y="${y-18}" width="50" height="36" rx="6" fill="${C.y}" stroke="${C.ink}" stroke-width="3"/>
+<rect x="${x2-50}" y="${y-18}" width="50" height="36" rx="6" fill="${C.b}" stroke="${C.ink}" stroke-width="3"/>`}
+function coil(x1,x2,y){let s='';for(let x=x1;x<=x2;x+=9)s+=`<line x1="${x}" y1="${y-22}" x2="${x+5}" y2="${y+22}" stroke="${C.wire}" stroke-width="4" stroke-linecap="round"/>`;return s}
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="26" font-weight="800" fill="${C.ink}" text-anchor="middle" ${o}>${t}</text>`;
+const STEPS=[
+ {svg:`${straw(80,520,170)}
+   <line x1="80" y1="105" x2="520" y2="105" stroke="${C.ink}" stroke-width="2"/><line x1="80" y1="95" x2="80" y2="115" stroke="${C.ink}" stroke-width="2"/><line x1="520" y1="95" x2="520" y2="115" stroke="${C.ink}" stroke-width="2"/>
+   ${T(300,92,'約 8 公分')}${T(105,240,'黃')}${T(495,240,'藍')}`,
+  t:`<div class="lbl">步驟 1</div><p class="big">剪一段約 8 公分的吸管，兩端貼上黃色和藍色膠帶。</p>
+   <p class="tip">各組都一樣：左邊黃、右邊藍，比較好對照。</p>`},
+ {svg:`${straw(80,520,180)}${coil(140,455,180)}
+   <path d="M140 158 Q118 120 112 60" stroke="${C.wire}" stroke-width="4" fill="none"/>
+   <path d="M460 202 Q485 240 490 300" stroke="${C.wire}" stroke-width="4" fill="none"/>
+   ${T(110,45,'留 10 公分')}${T(490,330,'留 10 公分')}
+   <path d="M250 110 A50 22 0 1 1 350 110" fill="none" stroke="${C.red}" stroke-width="4" marker-end="url(#ar)"/>
+   ${T(300,75,'同一個方向',`fill="${C.red}"`)}`,
+  t:`<div class="lbl">步驟 2</div><p class="big">從黃色端開始，先留 10 公分線頭，再朝同一個方向繞 80 圈。</p>
+   <p>繞完另一端也留 10 公分，兩端用透明膠帶纏住固定。</p>
+   <p class="tip">一人繞、一人數，每 10 圈在紙上畫一筆。</p>
+   <p class="warn">中途不可以換方向反繞！</p>`},
+ {svg:`<path d="M40 190 L360 190" stroke="${C.wire}" stroke-width="8" stroke-linecap="round"/>
+   <path d="M360 190 L540 190" stroke="${C.bright}" stroke-width="8" stroke-linecap="round"/>
+   <rect x="380" y="140" width="110" height="100" rx="6" fill="#D9B98C" stroke="${C.ink}" stroke-width="3" opacity=".85"/>
+   <line x1="360" y1="270" x2="540" y2="270" stroke="${C.ink}" stroke-width="2"/><line x1="360" y1="260" x2="360" y2="280" stroke="${C.ink}" stroke-width="2"/><line x1="540" y1="260" x2="540" y2="280" stroke="${C.ink}" stroke-width="2"/>
+   ${T(450,310,'約 2 公分')}${T(200,160,'有漆（暗）')}${T(435,120,'砂紙')}`,
+  t:`<div class="lbl">步驟 3</div><p class="big">用砂紙把兩端線頭的漆磨掉約 2 公分。</p>
+   <p>砂紙對折夾住線頭，邊轉邊拉，四周都要磨到。</p>
+   <p class="tip">磨好的樣子：整段變成發亮的銅色。</p>`},
+ {svg:`<rect x="190" y="40" width="220" height="70" rx="8" fill="#333" stroke="${C.ink}" stroke-width="3"/>
+   <text x="225" y="88" font-size="40" font-weight="900" fill="#fff" text-anchor="middle">+</text><rect x="362" y="71" width="26" height="7" fill="#fff"/>
+   <path d="M190 75 Q120 80 115 175" stroke="${C.red}" stroke-width="5" fill="none"/>
+   <path d="M410 75 Q480 80 485 175" stroke="${C.ink}" stroke-width="5" fill="none"/>
+   <path d="M115 175 L118 215" stroke="${C.wire}" stroke-width="4"/><path d="M485 175 L482 215" stroke="${C.wire}" stroke-width="4"/>
+   <circle cx="116" cy="180" r="10" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="484" cy="180" r="10" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="4 3"/>
+   ${straw(60,540,240)}${coil(120,475,240)}
+   ${T(70,165,'扭緊')}${T(530,165,'扭緊')}${T(300,140,'電池最後才裝',`fill="${C.red}"`)}`,
+  t:`<div class="lbl">步驟 4</div><p class="big">黃色端的線頭接紅色導線（正極），藍色端接黑色導線（負極）。</p>
+   <p>扭緊後用膠帶包住，線圈就完成了。</p>
+   <p class="warn">先不要放電池，等老師說「通電」再裝。</p>`}
+];
+const DEFS=`<defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.red}"/></marker></defs>`;
+function showStep(i){
+  $('stepFig').innerHTML=`<svg viewBox="0 0 600 350" role="img" aria-label="步驟${i+1}示意圖">${DEFS}${STEPS[i].svg}</svg>`;
+  $('stepText').innerHTML=STEPS[i].t;
+  $('stepSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.s===i));
+}
+$('stepSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showStep(+b.dataset.s)});
+showStep(0);
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+});
+document.querySelectorAll('.blank').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('show')));
+let tm=null;
+$('timer').addEventListener('click',()=>{
+  let n=3;$('timer').disabled=true;$('timer').textContent='通電中… '+n;$('timerMsg').textContent='觀察指針和迴紋針！';
+  tm=setInterval(()=>{n--; if(n>0){$('timer').textContent='通電中… '+n;return}
+    clearInterval(tm);$('timer').disabled=false;$('timer').textContent='通電計時 3 秒';$('timerMsg').textContent='時間到！把電池拿出來。';},1000);
+});
+</script>
+</body>
+</html>
