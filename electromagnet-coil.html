@@ -135,7 +135,7 @@
       <div class="lbl">每組材料</div>
       <ul class="list">
         <li>吸管 2 段（每段約 8 公分）</li>
-        <li>黃色、藍色膠帶（標示吸管兩端）</li>
+        <li>紅色、黑色奇異筆（標示吸管兩端）</li>
         <li>漆包線 2 段</li>
         <li>砂紙 1 小張</li>
         <li>電池盒（附紅、黑導線）和電池</li>
@@ -179,10 +179,10 @@
     </div>
     <div class="panel col" style="flex:1; min-width:0">
       <div class="lbl">40 圈怎麼繞</div>
-      <p>做法和 80 圈一樣（③ 的步驟 1～4）：吸管一樣長、一樣從黃色端開始、朝同一個方向繞，只是數到 <b class="key">40</b> 就停。</p>
+      <p>做法和 80 圈一樣（③ 的步驟 1～4）：吸管一樣長、一樣從紅色端開始、朝同一個方向繞，只是數到 <b class="key">40</b> 就停。</p>
       <div class="lbl" style="margin-top:.4rem">繞好怎麼標示</div>
       <ul class="list">
-        <li>在藍色膠帶旁貼一小段紙膠帶，寫<b class="key">「第○組 80」</b>或<b class="key">「第○組 40」</b></li>
+        <li>在黑色端旁貼一小段紙膠帶，寫<b class="key">「第○組 80」</b>或<b class="key">「第○組 40」</b></li>
         <li>兩個線圈放進同一個收納袋，袋子寫<b class="key">「六甲 第○組」</b></li>
       </ul>
       <p class="warn" style="margin-top:auto">兩個各繞各的，繞好不要拆掉或加繞。</p>
@@ -274,7 +274,7 @@
     <div class="panel grow col">
       <div class="lbl">下節課要做</div>
       <p class="big">把木棒、鋁棒、鐵棒分別放進線圈，通電後比一比哪一種吸起最多迴紋針。</p>
-      <p class="note" style="margin-top:auto">吸管兩端的黃、藍膠帶不要撕掉，之後判斷電磁鐵的 N 極、S 極會用到。</p>
+      <p class="note" style="margin-top:auto">吸管兩端的紅、黑記號不要擦掉，之後判斷電磁鐵的 N 極、S 極會用到。</p>
     </div>
   </div>
 </section>
@@ -284,23 +284,23 @@
 const $=id=>document.getElementById(id);
 const C={wire:'#B5651D',bright:'#E8A25A',ink:'#1F2933',y:'#F2C230',b:'#2B5FA8',red:'#C8372D'};
 function straw(x1,x2,y){return `<rect x="${x1}" y="${y-18}" width="${x2-x1}" height="36" rx="6" fill="#fff" stroke="${C.ink}" stroke-width="3"/>
-<rect x="${x1}" y="${y-18}" width="50" height="36" rx="6" fill="${C.y}" stroke="${C.ink}" stroke-width="3"/>
-<rect x="${x2-50}" y="${y-18}" width="50" height="36" rx="6" fill="${C.b}" stroke="${C.ink}" stroke-width="3"/>`}
+<rect x="${x1}" y="${y-18}" width="50" height="36" rx="6" fill="${C.red}" stroke="${C.ink}" stroke-width="3"/>
+<rect x="${x2-50}" y="${y-18}" width="50" height="36" rx="6" fill="${C.ink}" stroke="${C.ink}" stroke-width="3"/>`}
 function coil(x1,x2,y){let s='';for(let x=x1;x<=x2;x+=9)s+=`<line x1="${x}" y1="${y-22}" x2="${x+5}" y2="${y+22}" stroke="${C.wire}" stroke-width="4" stroke-linecap="round"/>`;return s}
 const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="26" font-weight="800" fill="${C.ink}" text-anchor="middle" ${o}>${t}</text>`;
 const STEPS=[
  {svg:`${straw(80,520,170)}
    <line x1="80" y1="105" x2="520" y2="105" stroke="${C.ink}" stroke-width="2"/><line x1="80" y1="95" x2="80" y2="115" stroke="${C.ink}" stroke-width="2"/><line x1="520" y1="95" x2="520" y2="115" stroke="${C.ink}" stroke-width="2"/>
-   ${T(300,92,'約 8 公分')}${T(105,240,'黃')}${T(495,240,'藍')}`,
-  t:`<div class="lbl">步驟 1</div><p class="big">剪一段約 8 公分的吸管，兩端貼上黃色和藍色膠帶。</p>
-   <p class="tip">各組都一樣：左邊黃、右邊藍，比較好對照。</p>`},
+   ${T(300,92,'約 8 公分')}${T(105,240,'紅')}${T(495,240,'黑')}`,
+  t:`<div class="lbl">步驟 1</div><p class="big">剪一段約 8 公分的吸管，兩端用奇異筆各塗一圈：一端紅色、一端黑色。</p>
+   <p class="tip">各組都一樣：從紅色端開始繞，紅端接紅線、黑端接黑線。</p>`},
  {svg:`${straw(80,520,180)}${coil(140,455,180)}
    <path d="M140 158 Q118 120 112 60" stroke="${C.wire}" stroke-width="4" fill="none"/>
    <path d="M460 202 Q485 240 490 300" stroke="${C.wire}" stroke-width="4" fill="none"/>
    ${T(110,45,'留 10 公分')}${T(490,330,'留 10 公分')}
    <path d="M250 110 A50 22 0 1 1 350 110" fill="none" stroke="${C.red}" stroke-width="4" marker-end="url(#ar)"/>
    ${T(300,75,'同一個方向',`fill="${C.red}"`)}`,
-  t:`<div class="lbl">步驟 2</div><p class="big">從黃色端開始，先留 10 公分線頭，再朝同一個方向繞 80 圈。</p>
+  t:`<div class="lbl">步驟 2</div><p class="big">從紅色端開始，先留 10 公分線頭，再朝同一個方向繞 80 圈。</p>
    <p>繞完另一端也留 10 公分，兩端用透明膠帶纏住固定。</p>
    <p class="tip">一人繞、一人數，每 10 圈在紙上畫一筆。第二個線圈數到 40 就停。</p>
    <p class="warn">中途不可以換方向反繞！</p>`},
@@ -320,7 +320,7 @@ const STEPS=[
    <circle cx="116" cy="180" r="10" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="484" cy="180" r="10" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="4 3"/>
    ${straw(60,540,240)}${coil(120,475,240)}
    ${T(70,165,'扭緊')}${T(530,165,'扭緊')}${T(300,140,'電池最後才裝',`fill="${C.red}"`)}`,
-  t:`<div class="lbl">步驟 4</div><p class="big">黃色端的線頭接紅色導線（正極），藍色端接黑色導線（負極）。</p>
+  t:`<div class="lbl">步驟 4</div><p class="big">紅色端的線頭接紅色導線（正極），黑色端接黑色導線（負極）。</p>
    <p>扭緊後用膠帶包住，線圈就完成了。</p>
    <p class="warn">先不要放電池，等老師說「通電」再裝。</p>`}
 ];
