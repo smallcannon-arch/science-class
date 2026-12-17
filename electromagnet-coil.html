@@ -109,6 +109,7 @@
   .timer:disabled{background:#B9AE9C; cursor:default}
   #p6 .fix{font-size:.9rem} #p6 .fix td:last-child,#p6 .fix td:nth-child(2){white-space:nowrap} #p6 .fix th,#p6 .fix td{padding:.2rem .4rem} #p6 .tip .big{font-size:1.15rem}
   .nw{white-space:nowrap}
+  .po{margin:0 -.3em 0 -.12em} .pc{margin:0 -.12em 0 -.3em}
   @media (max-width:400px){ :root{font-size:15.5px} .steptext .big{font-size:1.3rem} }
   main{word-break:keep-all; overflow-wrap:break-word; line-break:strict}
   @media (max-width:820px){ .fix thead,.fix tr.hd{display:none} .fix,.fix tbody,.fix tr,.fix td{display:block; width:auto} .fix tr{border:2px solid var(--rule); border-radius:10px; margin-bottom:.4rem; padding:.2rem .4rem} .fix td{border:0; padding:.1rem 0} .fix td[data-label]::before{content:attr(data-label) "："; color:var(--ink2); font-weight:700} .fix td:empty::before{content:"（同上）"; color:var(--ink2)} }
@@ -326,7 +327,7 @@ const STEPS=[
    <circle cx="116" cy="180" r="10" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="484" cy="180" r="10" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="4 3"/>
    ${straw(60,540,240)}${coil(120,475,240)}
    ${T(70,165,'扭緊')}${T(530,165,'扭緊')}${T(300,140,'電池最後才裝',`fill="${C.red}"`)}`,
-  t:`<div class="lbl">步驟 4</div><p class="big"><span class="nw">紅色端接紅色導線（正極）</span><br><span class="nw">黑色端接黑色導線（負極）</span></p>
+  t:`<div class="lbl">步驟 4</div><p class="big"><span class="nw">紅色端接紅色導線<span class="po">（</span>正極<span class="pc">）</span></span><br><span class="nw">黑色端接黑色導線<span class="po">（</span>負極<span class="pc">）</span></span></p>
    <p>扭緊後用膠帶包住，線圈就完成了。</p>
    <p class="warn">先不要放電池，等老師說「通電」再裝。</p>`}
 ];
