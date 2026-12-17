@@ -155,7 +155,7 @@
       <p>要接電池的地方，得先把漆<b class="key">磨掉</b>才通得了電。</p>
       <div class="lbl" style="margin-top:.4rem">一定要記得</div>
       <ul class="list">
-        <li>全班照<b class="key">同一個方向</b>繞<span class="nw">（看 ③ 步驟 2）</span>，不可以反繞</li>
+        <li>全班照<b class="key">同一個方向</b>繞<span class="nw">（看 ③ 步驟 3）</span>，不可以反繞</li>
         <li>電池<b class="key">最後才裝</b>，通電 <span class="nw">2～3</span>&nbsp;秒就拿出來</li>
         <li>通電時線圈會<b class="key">發燙</b>，不要用手握</li>
         <li><b class="key">40&nbsp;圈和 80&nbsp;圈今天一起繞好</b>，40&nbsp;圈的先收起來，到第&nbsp;4&nbsp;步「比圈數」才用</li>
@@ -184,7 +184,7 @@
     </div>
     <div class="panel col" style="flex:1; min-width:0">
       <div class="lbl">40&nbsp;圈怎麼繞</div>
-      <p>做法和 80&nbsp;圈一樣（③ 的步驟 <span class="nw">1～4</span>）：吸管一樣長、一樣從紅色端開始、朝同一個方向繞，只是數到 <b class="key">40</b> 就停。</p>
+      <p>做法和 80&nbsp;圈一樣（③ 的步驟 <span class="nw">1～7</span>）：吸管一樣長、一樣從紅色端開始、朝同一個方向繞，只是數到 <b class="key">40</b> 就停。</p>
       <div class="lbl" style="margin-top:.4rem">繞好怎麼標示</div>
       <ul class="list">
         <li>在黑色端旁貼一小段紙膠帶，寫<b class="key"><span class="nw">「第○組&nbsp;80」</span></b>或<b class="key"><span class="nw">「第○組&nbsp;40」</span></b></li>
@@ -200,7 +200,7 @@
   <div class="stepnav" style="margin-bottom:.4rem">
     <h2 style="margin:0 .6rem 0 0">繞線圈</h2>
     <div class="seg" id="stepSeg">
-      <button class="on" data-s="0">1</button><button data-s="1">2</button><button data-s="2">3</button><button data-s="3">4</button>
+      <button class="on" data-s="0">1</button><button data-s="1">2</button><button data-s="2">3</button><button data-s="3">4</button><button data-s="4">5</button><button data-s="5">6</button><button data-s="6">7</button>
     </div>
   </div>
   <div class="row">
@@ -292,6 +292,7 @@ const C={wire:'#B5651D',bright:'#E8A25A',ink:'#1F2933',y:'#F2C230',b:'#2B5FA8',r
 function straw(x1,x2,y){return `<rect x="${x1}" y="${y-18}" width="${x2-x1}" height="36" rx="6" fill="#fff" stroke="${C.ink}" stroke-width="3"/>
 <rect x="${x1}" y="${y-18}" width="50" height="36" rx="6" fill="${C.red}" stroke="${C.ink}" stroke-width="3"/>
 <rect x="${x2-50}" y="${y-18}" width="50" height="36" rx="6" fill="${C.ink}" stroke="${C.ink}" stroke-width="3"/>`}
+function coilS(x1,x2,y,g){let s='';for(let x=x1;x<=x2;x+=g)s+=`<line x1="${x}" y1="${y-22}" x2="${x+5}" y2="${y+22}" stroke="${C.wire}" stroke-width="4" stroke-linecap="round"/>`;return `<rect x="${x1-12}" y="${y-18}" width="${x2-x1+30}" height="36" rx="6" fill="#fff" stroke="${C.ink}" stroke-width="3"/>`+s}
 function coil(x1,x2,y){let s='';for(let x=x1;x<=x2;x+=9)s+=`<line x1="${x}" y1="${y-22}" x2="${x+5}" y2="${y+22}" stroke="${C.wire}" stroke-width="4" stroke-linecap="round"/>`;return s}
 const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="26" font-weight="800" fill="${C.ink}" text-anchor="middle" ${o}>${t}</text>`;
 const STEPS=[
@@ -300,23 +301,51 @@ const STEPS=[
    ${T(300,92,'約&nbsp;8&nbsp;公分')}${T(105,240,'紅')}${T(495,240,'黑')}`,
   t:`<div class="lbl">步驟 1</div><p class="big">剪一段約&nbsp;8&nbsp;公分的吸管，兩端用奇異筆各塗一圈：一端紅色、一端黑色。</p>
    <p class="tip">各組都一樣：從紅色端開始繞，紅端接紅線、黑端接黑線。</p>`},
- {svg:`${straw(80,520,180)}${coil(140,455,180)}
-   <path d="M140 158 Q118 120 112 60" stroke="${C.wire}" stroke-width="4" fill="none"/>
-   <path d="M460 202 Q485 240 490 300" stroke="${C.wire}" stroke-width="4" fill="none"/>
-   ${T(110,45,'留&nbsp;10&nbsp;公分')}${T(490,330,'留&nbsp;10&nbsp;公分')}
-   <path d="M250 110 A50 22 0 1 1 350 110" fill="none" stroke="${C.red}" stroke-width="4" marker-end="url(#ar)"/>
-   ${T(300,75,'上面往自己這邊繞',`fill="${C.red}"`)}`,
-  t:`<div class="lbl">步驟 2</div><p class="big">從紅色端開始，先留&nbsp;10&nbsp;公分線頭，再朝同一個方向繞&nbsp;80&nbsp;圈。</p>
-   <p class="tip"><b>全班同一個繞法：</b>紅端朝左拿好，線從吸管<b>上面</b>，<b>往自己這邊</b>繞下來，一圈接一圈往黑端前進。</p>
-   <p>繞完另一端也留&nbsp;10&nbsp;公分，兩端用透明膠帶纏住固定。</p>
-   <p class="tip">一人繞、一人數，每&nbsp;10&nbsp;圈在紙上畫一筆。第二個線圈數到&nbsp;40 就停。</p>
+ {svg:`${straw(80,520,200)}${coil(150,172,200)}
+   <path d="M150 178 L104 196 L40 196 Q18 196 18 168" stroke="${C.wire}" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <rect x="82" y="174" width="44" height="52" rx="4" fill="#EDE7D3" opacity=".85" stroke="${C.ink}" stroke-width="2" stroke-dasharray="5 3"/>
+   ${T(104,268,'膠帶貼住')}${T(100,150,'線頭留&nbsp;10&nbsp;公分')}
+   <path d="M290 115 L172 170" stroke="${C.red}" stroke-width="4" marker-end="url(#ar)"/>${T(300,95,'第一圈從這裡開始',`fill="${C.red}"`)}
+   ${T(300,320,'左手拿吸管，紅端朝左')}`,
+  t:`<div class="lbl">步驟 2　起點</div><p class="big">紅端朝左拿好，<span class="nw">線頭留&nbsp;10&nbsp;公分。</span></p>
+   <p>線頭沿著吸管放，用膠帶貼在紅色那一段上，再從膠帶右邊開始繞第一圈。</p>
+   <p class="tip">線頭先貼好，繞到一半才不會鬆掉。</p>`},
+ {svg:`${straw(60,540,200)}${coil(150,262,200)}
+   <line x1="285" y1="176" x2="292" y2="224" stroke="${C.red}" stroke-width="7" stroke-linecap="round" marker-end="url(#ar)"/>
+   <line x1="294" y1="224" x2="300" y2="176" stroke="${C.red}" stroke-width="4" stroke-dasharray="6 5"/>
+   <path d="M215 105 Q270 110 282 160" fill="none" stroke="${C.red}" stroke-width="4" marker-end="url(#ar)"/>
+   ${T(200,90,'從上面',`fill="${C.red}"`)}${T(410,160,'往自己這邊繞下來',`fill="${C.red}"`)}${T(300,268,'再從下面繞回後面（虛線）')}
+   <line x1="200" y1="330" x2="470" y2="330" stroke="${C.ink}" stroke-width="5" marker-end="url(#ak)"/>${T(335,315,'一直往黑端前進')}`,
+  t:`<div class="lbl">步驟 3　方向</div><p class="big">線從吸管上面，往自己這邊繞下來，再從下面繞回後面。</p>
+   <p class="tip"><b>全班都照這個方向</b>，一圈接一圈往黑端前進。</p>
    <p class="warn">中途不可以換方向反繞！</p>`},
+ {svg:`${straw(60,540,140)}${coil(120,300,140)}
+   <line x1="120" y1="190" x2="210" y2="190" stroke="${C.ink}" stroke-width="2"/><line x1="120" y1="182" x2="120" y2="198" stroke="${C.ink}" stroke-width="2"/><line x1="210" y1="182" x2="210" y2="198" stroke="${C.ink}" stroke-width="2"/><line x1="300" y1="182" x2="300" y2="198" stroke="${C.ink}" stroke-width="2"/><line x1="210" y1="190" x2="300" y2="190" stroke="${C.ink}" stroke-width="2"/>
+   ${T(165,222,'10&nbsp;圈')}${T(255,222,'20&nbsp;圈')}
+   <path d="M400 70 Q340 75 316 112" fill="none" stroke="${C.red}" stroke-width="4" marker-end="url(#ar)"/>${T(450,62,'手指往左推緊',`fill="${C.red}"`)}
+   <g transform="translate(70,265)">${coilS(0,90,0,9)}</g>${T(115,335,'○ 一圈貼一圈')}
+   <g transform="translate(250,265)">${coilS(0,90,0,20)}</g>${T(295,335,'✕ 留縫')}
+   <g transform="translate(430,265)">${coilS(0,40,0,9)}${coilS(10,50,0,9)}</g>${T(470,335,'✕ 重疊')}`,
+  t:`<div class="lbl">步驟 4　怎麼繞</div><p class="big">一圈貼著一圈，不重疊、不留縫。</p>
+   <p>邊繞邊數，一人繞、一人數。</p>
+   <p class="tip">每繞&nbsp;10&nbsp;圈，用手指把線圈往左推緊，在紙上畫一筆。</p>`},
+ {svg:`${straw(60,540,95)}${coil(120,440,95)}
+   <path d="M446 117 L500 98 L560 98 Q585 98 585 70" stroke="${C.wire}" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <rect x="474" y="69" width="44" height="52" rx="4" fill="#EDE7D3" opacity=".85" stroke="${C.ink}" stroke-width="2" stroke-dasharray="5 3"/>
+   ${T(250,155,'80&nbsp;圈：數到&nbsp;80&nbsp;就停')}${T(470,45,'線尾留&nbsp;10&nbsp;公分')}
+   ${straw(60,540,245)}${coil(120,280,245)}
+   <path d="M286 267 L500 250 L560 250 Q585 250 585 222" stroke="${C.wire}" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <rect x="474" y="219" width="44" height="52" rx="4" fill="#EDE7D3" opacity=".85" stroke="${C.ink}" stroke-width="2" stroke-dasharray="5 3"/>
+   ${T(250,305,'40&nbsp;圈（另一根吸管）：數到&nbsp;40&nbsp;就停')}`,
+  t:`<div class="lbl">步驟 5　收尾</div><p class="big">數到&nbsp;80&nbsp;就停，<span class="nw">線尾也留&nbsp;10&nbsp;公分，</span>用膠帶貼在黑色那一段上。</p>
+   <p>40&nbsp;圈那一根：做法一樣，數到&nbsp;40&nbsp;就停。</p>
+   <p class="tip">停在哪裡要看線的粗細，不一定剛好到黑端。到了黑端還不到&nbsp;80&nbsp;圈，就照同一個方向繞第二層回來。</p>`},
  {svg:`<path d="M40 190 L360 190" stroke="${C.wire}" stroke-width="8" stroke-linecap="round"/>
    <path d="M360 190 L540 190" stroke="${C.bright}" stroke-width="8" stroke-linecap="round"/>
    <rect x="380" y="140" width="110" height="100" rx="6" fill="#D9B98C" stroke="${C.ink}" stroke-width="3" opacity=".85"/>
    <line x1="360" y1="270" x2="540" y2="270" stroke="${C.ink}" stroke-width="2"/><line x1="360" y1="260" x2="360" y2="280" stroke="${C.ink}" stroke-width="2"/><line x1="540" y1="260" x2="540" y2="280" stroke="${C.ink}" stroke-width="2"/>
    ${T(450,310,'約&nbsp;2&nbsp;公分')}${T(200,160,'有漆（暗）')}${T(435,120,'砂紙')}`,
-  t:`<div class="lbl">步驟 3</div><p class="big">用砂紙把兩端線頭的漆，<span class="nw">磨掉約&nbsp;2&nbsp;公分。</span></p>
+  t:`<div class="lbl">步驟 6</div><p class="big">用砂紙把兩端線頭的漆，<span class="nw">磨掉約&nbsp;2&nbsp;公分。</span></p>
    <p>砂紙對折夾住線頭，邊轉邊拉，四周都要磨到。</p>
    <p class="tip">磨好的樣子：整段變成發亮的銅色。</p>`},
  {svg:`<rect x="190" y="40" width="220" height="70" rx="8" fill="#333" stroke="${C.ink}" stroke-width="3"/>
@@ -327,11 +356,11 @@ const STEPS=[
    <circle cx="116" cy="180" r="10" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="484" cy="180" r="10" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="4 3"/>
    ${straw(60,540,240)}${coil(120,475,240)}
    ${T(70,165,'扭緊')}${T(530,165,'扭緊')}${T(300,140,'電池最後才裝',`fill="${C.red}"`)}`,
-  t:`<div class="lbl">步驟 4</div><p class="big"><span class="nw">紅色端接紅色導線<span class="po">（</span>正極<span class="pc">）</span></span><br><span class="nw">黑色端接黑色導線<span class="po">（</span>負極<span class="pc">）</span></span></p>
+  t:`<div class="lbl">步驟 7</div><p class="big"><span class="nw">紅色端接紅色導線<span class="po">（</span>正極<span class="pc">）</span></span><br><span class="nw">黑色端接黑色導線<span class="po">（</span>負極<span class="pc">）</span></span></p>
    <p>扭緊後用膠帶包住，線圈就完成了。</p>
    <p class="warn">先不要放電池，等老師說「通電」再裝。</p>`}
 ];
-const DEFS=`<defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.red}"/></marker></defs>`;
+const DEFS=`<defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.red}"/></marker><marker id="ak" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.ink}"/></marker></defs>`;
 function showStep(i){
   $('stepFig').innerHTML=`<svg viewBox="0 0 600 350" role="img" aria-label="步驟${i+1}示意圖">${DEFS}${STEPS[i].svg}</svg>`;
   $('stepText').innerHTML=STEPS[i].t;
