@@ -86,16 +86,24 @@ cv.addEventListener('pointermove',e=>{const l=live.get(e.pointerId);if(!l)return
   if(!l.far&&Math.hypot(e.clientX-l.x,e.clientY-l.y)>7){l.far=true;if(l.s){save();cur().push(l.s);seg(l.s,0);l.on=true}}
   const ev=e.getCoalescedEvents?e.getCoalescedEvents():[];
   (ev.length?ev:[e]).forEach(c=>{const p=at(c);if(l.s){l.s.p.push(p);if(l.on)seg(l.s,l.s.p.length-1)}else if(l.far)rub(l,p)})});
-const HIT='button,a,.blank,input,select';
+const HIT='button,a,.blank,input,select,summary,[role=button],[tabindex]:not([tabindex="-1"])';
 function end(e){const l=live.get(e.pointerId);if(!l)return;live.delete(e.pointerId);
   if(e.type==='pointercancel'){if(l.on)paint();return}
   if(!l.far){cv.style.pointerEvents='none';const t=document.elementFromPoint(l.x,l.y);cv.style.pointerEvents='';
-    const h=t&&t.closest(HIT);if(h&&main.contains(h)&&performance.now()-l.t<600){h.click();return}
+    const h=t&&t.closest(HIT);if(h&&main.contains(h)&&performance.now()-l.t<600){/* 拖曳卡片是用「按下」選取的，補送按下與放開 */
+      if(h.matches('.chip'))['pointerdown','pointerup'].forEach(n=>h.dispatchEvent(new PointerEvent(n,{bubbles:true,cancelable:true,pointerId:e.pointerId,clientX:l.x,clientY:l.y})));
+      h.click?h.click():h.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));return}
     if(l.s){save();cur().push(l.s)}else rub(l,l.last)}
   paint()}
 cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('click',e=>{if(e.target.closest('#tabs,[data-ink-sub]'))fit()});
-new ResizeObserver(fit).observe(main);addEventListener('resize',fit);
-fit();
+/* 內容放不下時把該頁稍微縮小（最多縮到 0.8），避免上課要捲動；手機版不縮 */
+const over=p=>main.scrollHeight>main.clientHeight+1||[...p.querySelectorAll('.panel')].some(e=>e.offsetParent&&e.scrollHeight>e.clientHeight+3);
+function squeeze(reset){const p=document.querySelector('.page.on');if(!p)return;const wide=innerWidth>820&&!document.body.classList.contains('bd-off');
+  let z=reset||!wide?1:+p.style.zoom||1;p.style.zoom=z===1?'':z;if(!wide)return;
+  while(z>.8&&over(p)){z=Math.round((z-.02)*100)/100;p.style.zoom=z}}
+document.addEventListener('click',e=>{const t=e.target.closest('#tabs,[data-ink-sub]');if(t)fit();squeeze(!!t)});
+const refit=()=>{fit();squeeze(true)};
+new ResizeObserver(refit).observe(main);addEventListener('resize',refit);addEventListener('load',refit);
+refit();
 })();

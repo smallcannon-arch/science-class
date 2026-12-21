@@ -68,6 +68,7 @@
   /* ③ 實驗 */
   #expSvg .magG{cursor:grab; touch-action:none}
   #expSvg .magG.dragging{cursor:grabbing}
+  @media (min-width:821px){ #expSvg,#expSvg *{touch-action:none} }
   .rec{width:100%; border-collapse:collapse; font-size:.92rem}
   .rec th,.rec td{border:2px solid var(--rule); padding:.25rem .4rem; text-align:center; vertical-align:middle}
   .rec th{background:#F1EEE6; font-size:.82rem}
@@ -416,7 +417,7 @@ const rows=[
   let drag=null;
   mg.addEventListener('pointerdown',e=>{anim=null;const p=pt(e);drag={dx:M.x-p.x,dy:M.y-p.y};mg.classList.add('dragging');mg.setPointerCapture(e.pointerId)});
   mg.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);M.x=Math.max(40,Math.min(560,p.x+drag.dx));M.y=Math.max(40,Math.min(560,p.y+drag.dy));place()});
-  mg.addEventListener('pointerup',()=>{drag=null;mg.classList.remove('dragging')});
+  ['pointerup','pointercancel'].forEach(n=>mg.addEventListener(n,()=>{drag=null;mg.classList.remove('dragging')}));
   mg.addEventListener('keydown',e=>{const s=12,k={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(k){e.preventDefault();anim=null;M.x+=k[0];M.y+=k[1];place()}});
 
   // 慢慢靠近的動畫
@@ -540,5 +541,6 @@ let last=performance.now();
 function frame(now){const dt=Math.min(.04,(now-last)/1000);last=now;loops.forEach(f=>f(dt));requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 </script>
+<script src="board.js"></script>
 </body>
 </html>

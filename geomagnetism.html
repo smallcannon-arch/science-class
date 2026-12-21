@@ -434,5 +434,6 @@ let last=performance.now();
 function frame(now){let t=Math.min(.5,(now-last)/1000);last=now;while(t>0){const dt=Math.min(.016,t);loops.forEach(f=>f(dt));t-=dt}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 </script>
+<script src="board.js"></script>
 </body>
 </html>
