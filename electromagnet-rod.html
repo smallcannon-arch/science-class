@@ -358,5 +358,6 @@ document.querySelectorAll('.timer').forEach(b=>{const m=b.nextElementSibling;b.a
   const t=setInterval(()=>{n--;if(n>0){b.textContent='通電中… '+n;return}
     clearInterval(t);b.disabled=false;b.textContent='通電計時 3\u00a0秒';m.textContent='時間到！把電池拿出來。'},1000)})});
 </script>
+<script src="board.js"></script>
 </body>
 </html>
