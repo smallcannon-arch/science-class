@@ -235,7 +235,7 @@
       <p>指針<span class="blank">會偏轉</span>。</p>
       <p>迴紋針<span class="blank">吸不起來</span>。</p>
       <p>通電的線圈有<span class="blank">磁性</span>，但是磁力<span class="blank">很弱</span>。</p>
-      <div class="tip" style="margin-top:auto">下節課：在線圈裡放進木棒、鋁棒、鐵棒，哪一種能吸起迴紋針？</div>
+      <div class="tip" style="margin-top:auto">下節課：在線圈裡放進木棒、鋁棒、鐵棒，哪一種能吸起迴紋針？<a href="electromagnet-rod.html" target="_top" style="color:var(--accent);font-weight:800" class="nw">打開下節課教材</a></div>
     </div>
   </div>
 </section>
@@ -286,6 +286,7 @@
     <div class="panel grow col">
       <div class="lbl">下節課要做</div>
       <p class="big">把木棒、鋁棒、鐵棒分別放進線圈，通電後比一比，哪一種吸起最多迴紋針。</p>
+      <p><a href="electromagnet-rod.html" target="_top" style="color:var(--accent);font-weight:800" class="nw">打開下節課教材：製作電磁鐵</a></p>
       <p class="note" style="margin-top:auto">吸管兩端的紅、黑記號不要擦掉，之後判斷電磁鐵的 N 極、S 極會用到。</p>
     </div>
   </div>
@@ -400,7 +401,7 @@ let tm=null;
 $('timer').addEventListener('click',()=>{
   let n=3;$('timer').disabled=true;$('timer').textContent='通電中… '+n;$('timerMsg').textContent='觀察指針和迴紋針！';
   tm=setInterval(()=>{n--; if(n>0){$('timer').textContent='通電中… '+n;return}
-    clearInterval(tm);$('timer').disabled=false;$('timer').textContent='通電計時 3&nbsp;秒';$('timerMsg').textContent='時間到！把電池拿出來。';},1000);
+    clearInterval(tm);$('timer').disabled=false;$('timer').textContent='通電計時 3\u00a0秒';$('timerMsg').textContent='時間到！把電池拿出來。';},1000);
 });
 </script>
 </body>

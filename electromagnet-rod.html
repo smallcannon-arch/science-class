@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>製作電磁鐵、電磁鐵的磁極（翰林六上自然 4-2）</title>
+<style>
+  :root{
+    --paper:#FBFAF6; --surface:#FFFFFF; --ink:#1F2933; --ink2:#46525E; --rule:#D9D4C7;
+    --accent:#1D4F91; --accent-soft:#E6EEF8; --key:#9A4A0B; --key-soft:#FBF0E1;
+    --ok:#1E6B3A; --ok-soft:#E3F1E7; --bad:#A3231B; --bad-soft:#FBE5E2;
+    --npole:#C8372D; --spole:#2B5FA8;
+    font-size:max(22px, 2.9vh);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  ::selection{background:#F6D38A; color:var(--ink)}
+  html,body{margin:0; height:100%; background:var(--paper); color:var(--ink); overflow:hidden;
+    font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif; line-height:1.45;
+    user-select:none; font-variant-numeric:tabular-nums}
+  button{font-family:inherit; font-size:1rem; cursor:pointer; color:inherit}
+  button:focus-visible,[tabindex]:focus-visible{outline:3px solid #E0A526; outline-offset:2px}
+  h2{font-size:1.55rem; margin:0 0 .35rem; line-height:1.2}
+  h3{font-size:1.1rem; margin:0 0 .35rem}
+  p{margin:0 0 .35rem}
+  .key{color:var(--key); font-weight:800}
+  .n{color:var(--npole); font-weight:900} .s{color:var(--spole); font-weight:900}
+
+  header{height:2.7rem; display:flex; align-items:stretch; gap:.8rem; padding:0 .6rem; background:var(--ink); color:#fff}
+  .brand{display:flex; align-items:center; font-weight:800; font-size:.9rem; white-space:nowrap; color:#E9E4D6}
+  nav{display:flex; flex:1; gap:.1rem}
+  nav button{flex:1; background:none; border:0; color:#C9D2DC; font-weight:700; font-size:.82rem; padding:0 .2rem; white-space:nowrap;
+    border-bottom:.22rem solid transparent}
+  nav button:hover{color:#fff}
+  nav button.on{color:#fff; border-bottom-color:#E0A526}
+  main{height:calc(100% - 2.7rem); overflow:auto; padding:.7rem 1rem .8rem}
+  .page{display:none; height:100%}
+  .page.on{display:flex; flex-direction:column}
+  .lead{font-size:1rem; color:var(--ink2); margin-bottom:.5rem}
+
+  .panel{background:var(--surface); border:2px solid var(--rule); border-radius:14px; padding:.6rem .8rem}
+  .row{display:flex; gap:.8rem; min-height:0; flex:1}
+  .grow{flex:1; min-width:0; min-height:0}
+  .col{display:flex; flex-direction:column; gap:.5rem; min-height:0}
+  .btn{border:2px solid var(--accent); background:var(--accent); color:#fff; font-weight:800; border-radius:10px; padding:.25rem .8rem}
+  .btn.ghost{background:#fff; color:var(--accent)}
+  .btn:active{transform:translateY(1px)}
+  .msg{border-radius:10px; padding:.35rem .7rem; font-weight:700; background:#F1EEE6; color:var(--ink); min-height:2rem}
+  .msg.ok{background:var(--ok-soft); color:var(--ok)}
+  .msg.bad{background:var(--bad-soft); color:var(--bad)}
+  .seg{display:flex; gap:.4rem; flex-wrap:wrap}
+  .seg button{border:2px solid var(--rule); background:#fff; color:var(--ink); font-weight:800; border-radius:10px; padding:.15rem .7rem}
+  .seg button.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .note{font-size:.8rem; color:var(--ink2)}
+  svg{display:block; width:100%; height:100%}
+  svg text{font-family:inherit}
+  .stage{flex:1; min-height:0; display:flex; align-items:center; justify-content:center}
+  .stage svg{max-height:100%}
+
+  /* ⑦ 筆記 */
+  .notes{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr; gap:.6rem; flex:1; min-height:0}
+  .notes .panel{display:flex; flex-direction:column; gap:.3rem}
+  .notes .wide{grid-column:1 / 3}
+  .notes .tag{display:inline-block; font-size:.8rem; font-weight:900; color:#fff; background:var(--ink); border-radius:6px; padding:0 .45rem; margin-bottom:.15rem; align-self:flex-start}
+  .notes p{font-size:1.3rem; margin:0; line-height:1.75}
+  .notes .tag{font-size:.9rem}
+  .blank{display:inline-block; min-width:3.2em; border-bottom:3px solid var(--key); text-align:center; color:transparent; cursor:pointer; padding:0 .15em; border-radius:4px 4px 0 0}
+  .blank:hover{background:var(--key-soft)}
+  .blank.show{color:var(--key); font-weight:900; background:var(--key-soft)}
+
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0s !important; transition-duration:0s !important} }
+
+  /* 手機、直式 */
+  @media (max-width:820px){
+    :root{font-size:17px}
+    html,body{overflow:auto; height:auto}
+    header{height:auto; flex-direction:column; gap:0; padding:.3rem .4rem 0}
+    .brand{padding:.1rem 0}
+    nav{overflow-x:auto}
+    nav button{flex:none; padding:.4rem .5rem; font-size:.95rem}
+    main{height:auto; overflow:visible}
+    .page{height:auto}
+    .row,.chain{flex-direction:column}
+    .chain .big{font-size:1.6rem}
+  .chain .arrow{transform:rotate(90deg)}
+    .stage{min-height:300px}
+    .notes{grid-template-columns:1fr}
+    .notes .wide{grid-column:auto}
+  }
+
+  .big{font-size:1.3rem; font-weight:900; line-height:1.4}
+  .lbl{font-size:.8rem; font-weight:800; color:var(--ink2); margin-bottom:.1rem}
+  .list{margin:0; padding-left:1.3em} .list li{margin:.12rem 0}
+  .tl{width:100%; border-collapse:collapse; font-size:.82rem}
+  .tl td{border-bottom:1px solid var(--rule); padding:.12rem .3rem; vertical-align:top}
+  .tl td:first-child{white-space:nowrap; font-weight:800; color:var(--accent); width:5.2em}
+  .warn{background:var(--bad-soft); color:var(--bad); border-radius:10px; padding:.3rem .6rem; font-weight:800; font-size:.9rem}
+  .stepnav{display:flex; gap:.4rem; align-items:center}
+  .stepnav .seg button{min-width:2.6rem; font-size:1.1rem}
+  .steptext .big{font-size:1.45rem}
+  .steptext p{font-size:1.05rem}
+  .tip{background:var(--accent-soft); border-radius:10px; padding:.3rem .6rem; font-size:.9rem}
+  .q{font-size:1.2rem; font-weight:800; margin:.2rem 0 .1rem}
+  .ans p{font-size:1.25rem; line-height:1.8}
+  .fix{width:100%; border-collapse:collapse; font-size:1rem}
+  .fix th,.fix td{border:2px solid var(--rule); padding:.3rem .45rem; text-align:left; vertical-align:top}
+  .fix th{background:#F1EEE6}
+  .fix td:first-child{font-weight:800; white-space:nowrap}
+  .timer{font-size:1.2rem; padding:.4rem .8rem; border-radius:12px; border:0; background:var(--key); color:#fff; font-weight:900}
+  .timer:disabled{background:#B9AE9C; cursor:default}
+  #p6 .fix{font-size:.9rem} #p6 .fix td:last-child,#p6 .fix td:nth-child(2){white-space:nowrap} #p6 .fix th,#p6 .fix td{padding:.2rem .4rem} #p6 .tip .big{font-size:1.15rem}
+  .nw{white-space:nowrap}
+  #stepFig{position:relative; overflow:hidden; touch-action:pan-y; user-select:none}
+  #stepFig.zoomed{cursor:grab; touch-action:none}
+  #stepFig svg{will-change:transform}
+  .stepnav{flex-wrap:wrap; row-gap:.3rem} .stepnav .seg{flex:0 0 auto}
+  @media (max-width:820px){ .stepnav .seg{gap:.3rem} .stepnav .seg button{min-width:2.1rem; padding:.15rem .45rem} }
+  .zhint{font-size:.8rem; color:var(--ink2); margin-left:auto} #zReset{font-size:.85rem; padding:.1rem .6rem}
+  .po{margin:0 -.3em 0 -.12em} .pc{margin:0 -.12em 0 -.3em}
+  @media (max-width:400px){ :root{font-size:15.5px} .steptext .big{font-size:1.3rem} }
+  main{word-break:keep-all; overflow-wrap:break-word; line-break:strict}
+  @media (max-width:820px){ .fix thead,.fix tr.hd{display:none} .fix,.fix tbody,.fix tr,.fix td{display:block; width:auto} .fix tr{border:2px solid var(--rule); border-radius:10px; margin-bottom:.4rem; padding:.2rem .4rem} .fix td{border:0; padding:.1rem 0} .fix td[data-label]::before{content:attr(data-label) "："; color:var(--ink2); font-weight:700} .fix td:empty::before{content:"（同上）"; color:var(--ink2)} }
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:.6rem; flex:1; min-height:0}
+  @media (max-width:820px){ .grid2{grid-template-columns:1fr} .fix td:first-child{white-space:normal} }
+  .k{display:inline-block; min-width:1.5em; text-align:center; background:var(--accent); color:#fff; border-radius:8px; margin-right:.4em}
+  .page .q{margin:.2rem 0 .4rem}
+  .tbar{display:flex; gap:.6rem; align-items:center; margin-top:auto; flex-wrap:wrap}
+  .rec{width:100%; border-collapse:collapse; font-size:1.05rem} .rec th,.rec td{border:2px solid var(--rule); padding:.2rem .4rem; text-align:center} .rec th{background:#F1EEE6; font-size:.9rem}
+  .rec td:first-child{font-weight:800; white-space:nowrap}
+  .rec button{border:2px solid var(--rule); background:#fff; border-radius:8px; font-weight:800; padding:.05rem .5rem; min-width:2.2rem}
+  .rec .pre{min-width:5em} .cnt{white-space:nowrap} .cnt b{display:inline-block; min-width:2em; font-size:1.25rem}
+  .seg .btn.ghost{border-color:var(--accent); color:var(--accent)}
+  a{color:var(--accent); font-weight:800}
+  .q:has(.k){padding-left:1.95em; text-indent:-1.95em} .k{width:1.5em; text-indent:0; margin-right:.45em}
+  #p6 .fix td:last-child{white-space:normal}
+  @media (max-width:820px){ .row>.panel{flex:0 0 auto !important} .stage{min-height:0} .rec .pre{min-width:4.2em} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">4-2 製作電磁鐵</div>
+  <nav id="tabs" role="tablist">
+    <button class="on" data-p="p1">① 先試線圈</button>
+    <button data-p="p2">② 放進棒子</button>
+    <button data-p="p3">③ 斷電再看</button>
+    <button data-p="p4">④ 找 N、S 極</button>
+    <button data-p="p5">⑤ 比一比</button>
+    <button data-p="p6">⑥ 卡住了</button>
+    <button data-p="p7">⑦ 收拾</button>
+  </nav>
+</header>
+<main>
+
+<section class="page on" id="p1">
+  <h2>上次繞的線圈，通電會怎樣？</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <p class="q"><span class="k">1</span>拿&nbsp;80&nbsp;圈的線圈，放在指北針旁邊，通電。指針會動嗎？</p>
+      <p class="q"><span class="k">2</span>線圈靠近迴紋針，再通電。吸得起來嗎？</p>
+      <p class="warn"><span class="nw">通電 2～3&nbsp;秒就拿出電池。</span>線圈會發燙，手不要握著線圈。</p>
+      <div class="tbar"><button class="timer">通電計時 3&nbsp;秒</button><span class="note">按下去的同時裝上電池。</span></div>
+    </div>
+    <div class="panel grow col ans">
+      <div class="lbl">看到什麼？（點底線看答案）</div>
+      <p>指北針的指針<span class="blank">會偏轉</span>。</p>
+      <p>迴紋針<span class="blank">吸不起來</span>。</p>
+      <p>通電的線圈有<span class="blank">磁性</span>，但是磁力<span class="blank">很弱</span>。</p>
+      <div class="tip" style="margin-top:auto"><b>想一想：</b>要怎麼做，才能讓通電的線圈吸起迴紋針？</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p2">
+  <h2>在線圈裡放進不同的棒子</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <div class="seg" id="rodSeg"><button class="on" data-r="wood">木棒</button><button data-r="al">鋁棒</button><button data-r="fe">鐵棒</button>
+        <button class="btn ghost" id="rodShow" style="margin-left:auto">看參考結果</button></div>
+      <div class="stage" id="rodFig"></div>
+      <div class="msg" id="rodMsg">先預測，再動手試。</div>
+    </div>
+    <div class="panel col" style="flex:0 0 46%">
+      <ol class="list"><li>先預測：三種棒子，哪一種吸得起迴紋針？</li><li>棒子放進線圈，靠近迴紋針堆，通電</li><li>數一數吸起幾個，拿出電池，再換下一支</li></ol>
+      <table class="rec" id="rec">
+        <tr><th></th><th>預測</th><th>吸起幾個</th></tr>
+        <tr><td>木棒</td><td><button class="pre">？</button></td><td class="cnt"><button aria-label="木棒減一">−</button><b>0</b><button aria-label="木棒加一">＋</button></td></tr>
+        <tr><td>鋁棒</td><td><button class="pre">？</button></td><td class="cnt"><button aria-label="鋁棒減一">−</button><b>0</b><button aria-label="鋁棒加一">＋</button></td></tr>
+        <tr><td>鐵棒</td><td><button class="pre">？</button></td><td class="cnt"><button aria-label="鐵棒減一">−</button><b>0</b><button aria-label="鐵棒加一">＋</button></td></tr>
+      </table>
+      <div class="tbar"><button class="timer">通電計時 3&nbsp;秒</button><span class="note">時間到就拿出電池。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p3">
+  <h2>拿出電池，還吸得住嗎？</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <p class="q"><span class="k">1</span>放進鐵棒，通電，吸起迴紋針。</p>
+      <p class="q"><span class="k">2</span>拿出電池，看迴紋針有沒有掉下來。</p>
+      <p class="q"><span class="k">3</span>等一段時間，不裝電池，再靠近迴紋針一次。</p>
+      <div class="tip" style="margin-top:auto">剛拿出電池時，可能還有一兩個迴紋針沒掉，等一下再試一次。</div>
+    </div>
+    <div class="panel grow col ans">
+      <div class="lbl">發現了什麼？（點底線看答案）</div>
+      <p>放進<span class="blank">鐵棒</span>，吸起的迴紋針最多，表示磁力<span class="blank">比較強</span>。</p>
+      <p>通電線圈裡放進鐵棒，就是一種<span class="blank">電磁鐵</span>。</p>
+      <p>不通電一段時間後，磁性會<span class="blank">消失</span>。</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p4">
+  <h2>電磁鐵也有 N 極、S 極嗎？</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <div class="seg" id="dirSeg"><button class="on" data-d="0"><span class="nw">第一次：紅端接＋</span></button><button data-d="1"><span class="nw">第二次：兩端互換</span></button>
+        <button class="btn ghost" id="polShow" style="margin-left:auto">看參考結果</button></div>
+      <div class="stage" id="polFig"></div>
+      <div class="msg" id="polMsg">先畫出你看到的指針方向，再看參考結果。</div>
+    </div>
+    <div class="panel col" style="flex:0 0 38%">
+      <ol class="list">
+        <li>鐵棒留在線圈裡，兩端各放一個指北針</li>
+        <li>通電，看兩個指針的紅色端（N&nbsp;極）指向哪裡</li>
+        <li>拿出電池，把接線圈兩端的電線<b class="key">互換</b>，再看一次</li>
+      </ol>
+      <p class="tip">指針的 N&nbsp;極，會被電磁鐵的<span class="blank">S 極</span>吸引。</p>
+      <p class="warn">換線之前，先拿出電池！</p>
+      <div class="tbar"><button class="timer">通電計時 3&nbsp;秒</button><span class="note">時間到就拿出電池。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p5">
+  <h2>電磁鐵和磁鐵，比一比</h2>
+  <div class="row">
+    <div class="panel grow col ans">
+      <h3>一樣的地方</h3>
+      <p>都有<span class="blank">N 極</span>和<span class="blank">S 極</span>。</p>
+      <p>同極<span class="blank">相斥</span>，異極<span class="blank">相吸</span>。</p>
+      <p>都可以吸引<span class="blank">迴紋針</span>。</p>
+    </div>
+    <div class="panel grow col ans">
+      <h3>不一樣的地方</h3>
+      <p>電磁鐵要<span class="blank">通電</span>才有磁性。</p>
+      <p>電流方向改變，電磁鐵的<span class="blank">N 極和 S 極</span>會跟著改變。</p>
+    </div>
+  </div>
+  <p class="note" style="margin:.5rem 0 0">先說說看，再點底線看答案。習作&nbsp;45～46&nbsp;頁。</p>
+</section>
+
+<section class="page" id="p6">
+  <h2>卡住了？先查這裡</h2>
+  <div class="row">
+    <div class="panel grow" style="overflow:auto">
+      <table class="fix">
+        <tr><th>狀況</th><th>怎麼辦</th></tr>
+        <tr><td>放了鐵棒還是吸不起來</td><td>線頭再磨一次，磨到發亮；接頭扭緊；換一顆電池</td></tr>
+        <tr><td>指針不動</td><td>指北針靠近線圈兩端；附近的磁鐵和鐵棒拿遠一點</td></tr>
+        <tr><td>指針一直指向線圈</td><td>線圈轉成橫的，讓兩端朝東、西，再通電</td></tr>
+        <tr><td>和別組的 N、S 極相反</td><td>檢查紅端是不是接＋；繞的方向是不是和別組一樣</td></tr>
+        <tr><td>棒子放不進去</td><td>吸管可能壓扁了，用手指輕輕捏圓，不要硬塞</td></tr>
+        <tr><td>拿出電池，還吸住迴紋針</td><td>等一段時間再試；鐵棒可能留有一點磁性</td></tr>
+        <tr><td>線圈很燙</td><td>立刻拿出電池，放涼再做</td></tr>
+      </table>
+    </div>
+    <div class="panel col" style="flex:0 0 30%">
+      <div class="lbl">安全</div>
+      <ul class="list">
+        <li>通電 <span class="nw">2～3</span>&nbsp;秒就拿出電池</li>
+        <li>手拿電池盒，不要握著線圈</li>
+        <li>換棒子、換線，都要先拿出電池</li>
+        <li>線頭很尖，不要對著人</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="p7">
+  <h2>收拾</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <ol class="list" style="font-size:1.1rem">
+        <li>先<b class="key">拿出電池</b>，電池和電池盒分開收</li>
+        <li>棒子抽出來，木棒、鋁棒、鐵棒各點一次</li>
+        <li><span class="nw">80&nbsp;圈、40&nbsp;圈</span>的線圈放回收納袋，不要拆</li>
+        <li>指北針放回盒子，離電池盒和鐵棒遠一點</li>
+        <li>迴紋針全部撿起來，桌面和地上都看一遍</li>
+      </ol>
+    </div>
+    <div class="panel grow col">
+      <div class="lbl">下次要做</div>
+      <p class="big">80&nbsp;圈和 40&nbsp;圈，哪一個吸起的迴紋針比較多？</p>
+      <p class="note" style="margin-top:auto"><a href="electromagnet-coil.html" target="_top">回上一節：製作通電的線圈</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.fix').forEach(t=>{t.querySelectorAll('tr').forEach(r=>{if(r.querySelector('th'))r.classList.add('hd')})});
+const C={wire:'#B5651D',ink:'#1F2933',n:'#C8372D',s:'#2B5FA8',red:'#C8372D'};
+const ROD={wood:['木棒','#D9A766'],al:['鋁棒','#C9D1D8'],fe:['鐵棒','#5B6570']};
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="26" font-weight="800" fill="${C.ink}" text-anchor="middle" ${o}>${t}</text>`;
+function clip(x,y,a){return `<g transform="translate(${x},${y}) rotate(${a})"><path d="M-6 -14 V12 a6 6 0 0 0 12 0 V-16 a4.5 4.5 0 0 0 -9 0 V8" fill="none" stroke="#6B7680" stroke-width="2.6" stroke-linecap="round"/></g>`}
+/* 電磁鐵：紅端在左；swap=true 時電線互換（＋在右） */
+function rig(rod,swap,x1,x2,y){
+  let s=`<rect x="${x1-28}" y="${y-9}" width="${x2-x1+56}" height="18" rx="3" fill="${ROD[rod][1]}" stroke="${C.ink}" stroke-width="2.5"/>
+  <rect x="${x1}" y="${y-17}" width="${x2-x1}" height="34" rx="5" fill="#fff" stroke="${C.ink}" stroke-width="3"/>
+  <rect x="${x1}" y="${y-17}" width="36" height="34" rx="5" fill="${C.red}" stroke="${C.ink}" stroke-width="3"/>
+  <rect x="${x2-36}" y="${y-17}" width="36" height="34" rx="5" fill="${C.ink}" stroke="${C.ink}" stroke-width="3"/>`;
+  for(let x=x1+42;x<=x2-48;x+=8)s+=`<line x1="${x}" y1="${y-21}" x2="${x+5}" y2="${y+21}" stroke="${C.wire}" stroke-width="4" stroke-linecap="round"/>`;
+  const m=(x1+x2)/2,l=swap?C.ink:C.red,r=swap?C.red:C.ink;
+  const g=(x,plus)=>`<rect x="${x-13}" y="55" width="26" height="6" fill="#1F2933"/>`+(plus?`<rect x="${x-3}" y="45" width="6" height="26" fill="#1F2933"/>`:'');
+  s+=`<rect x="${m-95}" y="30" width="190" height="56" rx="7" fill="#333"/><rect x="${m-84}" y="38" width="168" height="40" rx="5" fill="#E9E4D6"/>${g(m-58,!swap)}${g(m+58,swap)}
+  <path d="M${m-95} 58 Q${x1+44} 62 ${x1+44} 110" fill="none" stroke="${l}" stroke-width="5"/><path d="M${x1+44} 110 L${x1+44} ${y-19}" stroke="${C.wire}" stroke-width="4"/>
+  <path d="M${m+95} 58 Q${x2-44} 62 ${x2-44} 110" fill="none" stroke="${r}" stroke-width="5"/><path d="M${x2-44} 110 L${x2-44} ${y-19}" stroke="${C.wire}" stroke-width="4"/>`;
+  return s}
+let rod='wood',rshow=false;
+function drawRod(){
+  const x1=130,x2=470,y=185,up=rshow&&rod==='fe';let c='';
+  [[150,325,80],[190,335,20],[230,322,100],[270,336,60],[310,325,-30],[350,336,85],[390,323,15],[430,335,110],[460,322,50]].forEach(a=>c+=clip(...a));
+  if(up)[[106,212,5],[104,240,-8],[110,268,6],[120,216,-15],[494,212,-5],[496,240,8],[490,268,-6],[480,216,15]].forEach(a=>c+=clip(...a));
+  $('rodFig').innerHTML=`<svg viewBox="0 0 600 360" role="img" aria-label="線圈裡放入${ROD[rod][0]}">${rig(rod,false,x1,x2,y)}${c}${T(300,240,ROD[rod][0])}</svg>`;
+  $('rodMsg').className='msg'+(rshow?(up?' ok':' bad'):'');
+  $('rodMsg').textContent=!rshow?'先預測，再動手試。':up?'鐵棒：吸起比較多迴紋針。':ROD[rod][0]+'：吸不起迴紋針。';
+  $('rodShow').textContent=rshow?'蓋住結果':'看參考結果';
+}
+$('rodSeg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;rod=b.dataset.r;rshow=false;$('rodSeg').querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b));drawRod()});
+$('rodShow').addEventListener('click',()=>{rshow=!rshow;drawRod()});
+drawRod();
+/* 指北針：a=0 指北（上）；a=90 紅色端朝右；a=-90 紅色端朝左 */
+function compass(x,y,a){return `<circle cx="${x}" cy="${y}" r="50" fill="#fff" stroke="${C.ink}" stroke-width="4"/>${T(x,y-28,'北','style="font-size:17px"')}
+ <g transform="rotate(${a} ${x} ${y})"><path d="M${x} ${y-40} L${x+9} ${y} L${x-9} ${y}Z" fill="${C.red}"/><path d="M${x} ${y+40} L${x+9} ${y} L${x-9} ${y}Z" fill="#9AA5AF"/></g><circle cx="${x}" cy="${y}" r="4" fill="${C.ink}"/>`}
+let swap=false,pshow=false;
+function drawPol(){
+  const x1=150,x2=450,y=215,a=pshow?(swap?-90:90):0;
+  const L=swap?'N':'S',R=swap?'S':'N',col=p=>`style="font-size:40px;fill:${p==='N'?C.n:C.s}"`;
+  $('polFig').innerHTML=`<svg viewBox="0 0 600 330" role="img" aria-label="電磁鐵兩端各放一個指北針">${rig('fe',swap,x1,x2,y)}${compass(58,y,a)}${compass(542,y,a)}
+   ${pshow?T(160,288,L,col(L))+T(440,288,R,col(R)):T(160,286,'？')+T(440,286,'？')}${T(300,275,pshow?'通電':'還沒通電')}</svg>`;
+  $('polMsg').className='msg'+(pshow?' ok':'');
+  $('polMsg').textContent=!pshow?'先畫出你看到的指針方向，再看參考結果。':swap?'兩端互換：紅端變成 N 極，黑端變成 S 極。':'紅端是 S 極，黑端是 N 極。';
+  $('polShow').textContent=pshow?'蓋住結果':'看參考結果';
+}
+$('dirSeg').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;swap=b.dataset.d==='1';pshow=false;$('dirSeg').querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b));drawPol()});
+$('polShow').addEventListener('click',()=>{pshow=!pshow;drawPol()});
+drawPol();
+$('rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('pre')){const o=['？','吸得起','吸不起'];b.textContent=o[(o.indexOf(b.textContent)+1)%3];return}
+  const n=b.parentNode.querySelector('b');n.textContent=Math.max(0,+n.textContent+(b.textContent==='＋'?1:-1))});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))});
+document.querySelectorAll('.blank').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('show')));
+document.querySelectorAll('.timer').forEach(b=>{const m=b.nextElementSibling;b.addEventListener('click',()=>{
+  let n=3;b.disabled=true;b.textContent='通電中… '+n;m.textContent='仔細看！';
+  const t=setInterval(()=>{n--;if(n>0){b.textContent='通電中… '+n;return}
+    clearInterval(t);b.disabled=false;b.textContent='通電計時 3\u00a0秒';m.textContent='時間到！把電池拿出來。'},1000)})});
+</script>
+</body>
+</html>
