@@ -66,6 +66,10 @@ let dn=null;
 bar.addEventListener('pointerdown',e=>{dn=e.target.closest('button')});
 bar.addEventListener('pointerup',e=>{const u=document.elementFromPoint(e.clientX,e.clientY),b=u&&u.closest('#bdBar button');if(b&&b===dn)act(b);dn=null});
 bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&e.detail===0)act(b)});
+/* 上方分頁鈕同理：觸控放開就換頁（之後若又補來 click，重複換到同一頁沒有影響） */
+let tn=null;const tab=e=>e.target.closest&&e.target.closest('#tabs button');
+document.addEventListener('pointerdown',e=>{tn=e.pointerType==='mouse'?null:tab(e)});
+document.addEventListener('pointerup',e=>{const u=document.elementFromPoint(e.clientX,e.clientY);if(tn&&u&&tn.contains(u))tn.click();tn=null});
 function act(b){if(b.disabled)return;const a=b.dataset.a,k=key();
   if(a==='point'||a==='erase')setMode(a);
   if(a==='pen')setMode('pen',b.dataset.pen);
