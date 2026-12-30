@@ -242,10 +242,9 @@
       <div class="stage" id="reFig"></div>
     </div>
     <div class="panel col ans" style="flex:0 0 46%">
-      <div class="lbl">說說看，再點底線看答案</div>
-      <p>通電的線圈有<span class="blank">磁性</span>，<span class="nw">但是磁力<span class="blank">很弱</span>。</span></p>
-      <p>放進<span class="blank">鐵棒</span>，磁力變<span class="blank">強</span>了。</p>
-      <div class="tip" style="margin-top:auto"><b>今天要找：</b>磁鐵有 N&nbsp;極和 S&nbsp;極，電磁鐵也有嗎？</div>
+      <p>通電的線圈有<b class="key">磁性</b>，<span class="nw">但是磁力<b class="key">很弱</b>。</span></p>
+      <p>放進<b class="key">鐵棒</b>，磁力變<b class="key">強</b>了。</p>
+      <div class="tip" style="margin-top:auto"><b>接著要找：</b>磁鐵有 N&nbsp;極和 S&nbsp;極，<span class="nw">電磁鐵也有嗎？</span></div>
     </div>
   </div>
 </section>
@@ -348,6 +347,15 @@
       </ul>
     </div>
   </div>
+</section>
+
+<section class="page" id="r1">
+  <h2>上次我們做到這裡</h2>
+  <div class="row">
+    <div class="panel grow col ans"><div class="stage" id="r1a"></div><p>通電的線圈有<b class="key">磁性</b>，<span class="nw">但是磁力<b class="key">很弱</b>。</span></p></div>
+    <div class="panel grow col ans"><div class="stage" id="r1b"></div><p>放進<b class="key">鐵棒</b>，磁力變<b class="key">強</b>了，<span class="nw">這就是<b class="key">電磁鐵</b>。</span></p></div>
+  </div>
+  <div class="tip" style="margin-top:.6rem; font-size:1.3rem"><b>今天要找：</b>想讓電磁鐵吸起<b class="key">更多</b>迴紋針，<span class="nw">可以改哪裡？</span></div>
 </section>
 
 <section class="page xp" id="x1"><span class="sub" data-ink-sub><i class="on"></i></span>
@@ -522,9 +530,10 @@ $('rec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.classList.contains('pre')){const o=['？','吸得起','吸不起'];b.textContent=o[(o.indexOf(b.textContent)+1)%3];return}
   const n=b.parentNode.querySelector('b');n.textContent=Math.max(0,+n.textContent+(b.textContent==='＋'?1:-1))});
 /* 上次發現 */
-function drawRe(v){let c='';const y=185;[[150,325,80],[190,335,20],[230,322,100],[270,336,60],[310,325,-30],[350,336,85],[390,323,15],[430,335,110],[460,322,50]].forEach(a=>c+=clip(...a));
+function reSvg(v){let c='';const y=185;[[150,325,80],[190,335,20],[230,322,100],[270,336,60],[310,325,-30],[350,336,85],[390,323,15],[430,335,110],[460,322,50]].forEach(a=>c+=clip(...a));
   if(v)[[106,212,5],[104,240,-8],[110,268,6],[120,216,-15],[494,212,-5],[496,240,8],[490,268,-6],[480,216,15]].forEach(a=>c+=clip(...a));
-  $('reFig').innerHTML=`<svg viewBox="0 0 600 360" role="img" aria-label="${v?'線圈放進鐵棒，吸起迴紋針':'只有線圈，吸不起迴紋針'}">${rig(v?'fe':'',false,130,470,y)}${c}${T(300,245,v?'吸起迴紋針':'吸不起迴紋針')}</svg>`}
+  return `<svg viewBox="0 0 600 360" role="img" aria-label="${v?'線圈放進鐵棒，吸起迴紋針':'只有線圈，吸不起迴紋針'}">${rig(v?'fe':'',false,130,470,y)}${c}${T(300,245,v?'吸起迴紋針':'吸不起迴紋針')}</svg>`}
+const drawRe=v=>{$('reFig').innerHTML=reSvg(v)};$('r1a').innerHTML=reSvg(0);$('r1b').innerHTML=reSvg(1);
 $('reSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;$('reSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawRe(+b.dataset.v)});
 drawRe(0);
 /* 各組磁極 */
@@ -585,7 +594,7 @@ function steps(){const t=ex==='turn',E=EXP[ex],a=E.a+E.u,b=E.b+E.u;return [
 const TX={bat:{
  x1h:'電流變大，電磁鐵的磁力會變強嗎？',x1l:'以前學過：電池串聯，小燈泡更亮',
  x1f:()=>svg(560,330,'一個電池的小燈泡比較暗，兩個電池串聯的小燈泡比較亮',[[140,1,8],[420,2,24]].map(([x,n,r])=>{const w=bw(n);return bulb(x,95,r)+box(x-w/2,215,n,true)+`<path d="M${x-w/2} 240 H${x-100} V128 H${x-11}" fill="none" stroke="${C.red}" stroke-width="4"/><path d="M${x+w/2} 240 H${x+100} V128 H${x+11}" fill="none" stroke="${C.ink}" stroke-width="4"/>`+L(x,305,`${n} 個電池`)}).join('')),
- x1t:()=>`<p>電池串聯愈多，小燈泡愈亮，因為${N(`電流${K('愈大')}。`)}</p><p>${N(`換成電磁鐵，怎麼看磁力強不強？`)}<br>看吸起的迴紋針${K('多不多')}。</p>`,
+ x1t:()=>`<p>電池串聯愈多，小燈泡愈亮，因為${N('電流<b class="key">愈大</b>。')}</p><p>${N(`換成電磁鐵，怎麼看磁力強不強？`)}<br>看吸起的迴紋針${K('多不多')}。</p>`,
  fair:`<p class="q" style="font-size:1.35rem">有一組這樣做：</p><table class="cmp"><tr><th></th><th>A</th><th>B</th></tr><tr><td>電池串聯的數量</td><td>1 個</td><td>2 個</td></tr><tr><td>迴紋針</td><td>大支的</td><td>小支的</td></tr></table>
   <p class="big" style="margin-top:.6rem">B 吸起的數量比較多，一定是因為電池多嗎？</p><div class="ans"><p>${K('不一定')}，因為${K('迴紋針的大小')}也改變了。</p><p>要怎麼改，才公平？${N(`A 和 B 都用${K('同一種迴紋針')}。`)}</p></div>`,
  safe:['通電 <b class="key">3 秒</b>就拿出電池','電池愈多，電流愈大，線圈<b class="key">更燙</b>，不要握住線圈','電池最後才裝，換 B 之前先拿出來','串聯時，前一個的－接下一個的＋','線頭很尖，不要對著人'],
@@ -596,7 +605,7 @@ const TX={bat:{
 turn:{
  x1h:'線圈的圈數變多，磁力會變強嗎？',x1l:'同樣長的吸管，繞 40 圈和 80 圈',
  x1f:()=>svg(560,330,'40 圈的線圈比較疏，80 圈的線圈比較密',hcoil(130,430,95,16)+L(280,155,'40 圈')+hcoil(130,430,225,8)+L(280,285,'80 圈')),
- x1t:()=>`<p>實驗一改變了${K('電池串聯的數量')}，磁力就改變。</p><p>實驗二要改變${K('線圈的圈數')}。</p><p>那電池的數量呢？${N(`這次要${K('保持一樣')}。`)}</p>`,
+ x1t:()=>`<p>實驗一發現：串聯的電池愈多，${N('磁力<b class="key">愈強</b>。')}</p><p>實驗二要改變<b class="key">線圈的圈數</b>。</p><p>那電池的數量呢？${N(`這次要${K('保持一樣')}。`)}</p>`,
  fair:`<p class="q" style="font-size:1.35rem">有一組這樣做：</p><table class="cmp"><tr><th></th><th>A</th><th>B</th></tr><tr><td>線圈的圈數</td><td>40 圈</td><td>80 圈</td></tr><tr><td>電池</td><td>新的 1 個</td><td>用很久的 1 個</td></tr></table>
   <p class="big" style="margin-top:.6rem">B 吸起的數量比較少，可以說圈數多，磁力比較弱嗎？</p><div class="ans"><p>${K('不可以')}，因為${K('電池')}也不一樣。</p><p>要怎麼改，才公平？${N(`A 和 B 都用${K('同一個電池')}。`)}</p></div>`,
  safe:['通電 <b class="key">3 秒</b>就拿出電池','線圈會發燙，不要握住線圈','換線圈、換接線，都要<b class="key">先拿出電池</b>','兩個線圈都是紅端接＋、黑端接－','線頭很尖，不要對著人'],
@@ -607,11 +616,12 @@ turn:{
 const HYP=`<div class="tip" style="margin-top:auto; font-size:1.15rem"><b>我們的假設</b>（用筆寫在格子裡）<br>${N('改變<span class="wr"></span>的<span class="wr"></span>，')}<br>可以改變電磁鐵的磁力強弱。</div>`;
 /* 筆跡分開存：每頁的隱藏標記寫上實驗與步驟 */
 const mark=()=>document.querySelectorAll('.xp').forEach(p=>{p.querySelector('.sub .on').textContent=ex+'-'+({x2:vw,x3:st,x5:hw}[p.id]||0)});
+const glue=()=>document.querySelectorAll('.blank').forEach(b=>{const n=b.nextSibling;if(!n||n.nodeType!==3||!/^[，。、？]/.test(n.data))return;const w=document.createElement('span');w.className='nw';n.splitText(1);b.before(w);w.append(b,n)});
 function drawExp(){const X=TX[ex];
   $('x1h').textContent=X.x1h;$('x1l').textContent=X.x1l;$('x1f').innerHTML=X.x1f();$('x1t').innerHTML=X.x1t()+HYP;
   $('x7h').textContent=X.x7h;$('x7t').innerHTML=X.x7t();$('fair').innerHTML=X.fair;
   $('safe').innerHTML=X.safe.map(x=>`<li>${x}</li>`).join('');$('fixT').innerHTML=X.fix.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');$('hwN').innerHTML=X.hwN;
-  drawVw();drawVars();drawCmp(false);drawSt();drawHw();drawDat();drawGt()}
+  drawVw();drawVars();drawCmp(false);drawSt();drawHw();drawDat();drawGt();glue()}
 function drawGt(){const E=EXP[ex];$('gt').innerHTML='<tr><th>組別</th>'+[1,2,3,4,5,6].map(i=>`<th>${i}</th>`).join('')+'</tr>'+[E.a,E.b].map((v,g)=>`<tr><th>${'AB'[g]}　${v}${E.u}${ex==='bat'?'電池':''}</th>${'<td></td>'.repeat(6)}</tr>`).join('')}
 function drawVw(){document.querySelectorAll('#x2 [data-w]').forEach(r=>r.style.display=+r.dataset.w===vw?'':'none');$('vSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===vw));mark()}
 $('vSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;vw=+b.dataset.v;drawVw()});
@@ -666,7 +676,7 @@ $('exBtn').addEventListener('click',()=>{book=!book;drawDat()});
 const XP=[['x1','想一想'],['x2','變因'],['x4','注意事項'],['x3','步驟'],['x5','怎麼記錄'],['x6','填紀錄'],['x7','結論']];
 const G={A:[['p1','先試線圈'],['p2','放進棒子']],
  B:[['b1','上次發現'],['p3','斷電再看'],['p4','找 N、S 極'],['b5','各組結果'],['p5','比一比'],['p6','卡住了']],
- D:XP,E:[...XP,['p7','收拾']]};
+ D:[['r1','複習'],...XP],E:[...XP,['p7','收拾']]};
 let grp='D';
 function setG(g){grp=g;const x=g==='D'?'bat':g==='E'?'turn':ex;if(x!==ex){ex=x;st=vw=hw=0;sel=[0,0];drawExp()}
   $('tabs').innerHTML='<button class="home" data-p="p0">入口</button>'+G[g].map(([p,t],i)=>`<button data-p="${p}">${'①②③④⑤⑥⑦⑧'[i]} ${t}</button>`).join('');
