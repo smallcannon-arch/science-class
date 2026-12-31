@@ -20,6 +20,8 @@ css.textContent=`
   #bdBar button{display:flex; align-items:center; justify-content:center; gap:.25rem; height:2.5rem; min-width:3.6rem; padding:0 .6rem; border:2px solid #BDB5A1;
     border-radius:12px; background:#fff; color:#1F2933; font-size:.9rem; font-weight:800; white-space:nowrap; touch-action:manipulation}
   #bdBar button svg{width:1.3rem; height:1.3rem; flex:none}
+  @media (max-width:1340px){#bdBar button,#bdBar .pg{flex-direction:column; gap:0; min-width:3.5rem; padding:0 .3rem; font-size:.72rem; line-height:1.2}
+    #bdBar button svg{width:1.15rem; height:1.15rem}}
   #bdBar button.on{background:#1F2933; border-color:#1F2933; color:#fff}
   #bdBar button.on[data-pen] svg{background:#fff; border-radius:6px; padding:.1rem}
   #bdBar button:active{background:#F6D38A; color:#1F2933}
@@ -46,7 +48,7 @@ const g=cv.getContext('2d'),main=document.querySelector('main'),B=a=>bar.querySe
 if(!document.fullscreenEnabled)B('full').hidden=true,B('full').style.display='none';
 /* ink[頁]=筆畫陣列；hist[頁]=可復原的舊狀態 */
 const ink={},hist={};let mode='point',color='red',W=0,H=0;
-const tabs=()=>[...document.querySelectorAll('#tabs button')];
+const tabs=()=>[...document.querySelectorAll('#tabs button:not(.home)')]; /* 「回首頁」不算在上一頁、下一頁裡 */
 const key=()=>{const p=document.querySelector('.page.on');const s=p&&p.querySelector('[data-ink-sub] .on');return (p?p.id:'')+(s?'/'+s.textContent.trim():'')};
 const cur=()=>ink[key()]||(ink[key()]=[]);
 const save=()=>{const k=key();(hist[k]=hist[k]||[]).push(cur().slice());if(hist[k].length>60)hist[k].shift()};

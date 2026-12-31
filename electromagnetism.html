@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>電磁與生活（翰林六上自然第 4 單元）</title>
+<style>
+  :root{
+    --paper:#FBFAF6; --surface:#FFFFFF; --ink:#1F2933; --ink2:#46525E; --rule:#D9D4C7;
+    --accent:#1D4F91; --accent-soft:#E6EEF8; --key:#9A4A0B; --key-soft:#FBF0E1;
+    --ok:#1E6B3A; --ok-soft:#E3F1E7; --bad:#A3231B; --bad-soft:#FBE5E2;
+    --npole:#C8372D; --spole:#2B5FA8;
+    font-size:max(22px, 2.9vh);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  ::selection{background:#F6D38A; color:var(--ink)}
+  html,body{margin:0; height:100%; background:var(--paper); color:var(--ink); overflow:hidden;
+    font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif; line-height:1.45;
+    user-select:none; font-variant-numeric:tabular-nums}
+  button{font-family:inherit; font-size:1rem; cursor:pointer; color:inherit}
+  button:focus-visible,[tabindex]:focus-visible{outline:3px solid #E0A526; outline-offset:2px}
+  h2{font-size:1.55rem; margin:0 0 .35rem; line-height:1.2}
+  h3{font-size:1.1rem; margin:0 0 .35rem}
+  p{margin:0 0 .35rem}
+  .key{color:var(--key); font-weight:800}
+  .n{color:var(--npole); font-weight:900} .s{color:var(--spole); font-weight:900}
+
+  header{height:2.7rem; display:flex; align-items:stretch; gap:.8rem; padding:0 .6rem; background:var(--ink); color:#fff}
+  .brand{display:flex; align-items:center; font-weight:800; font-size:.9rem; white-space:nowrap; color:#E9E4D6}
+  nav{display:flex; flex:1; gap:.1rem}
+  nav button{flex:1; background:none; border:0; color:#C9D2DC; font-weight:700; font-size:.82rem; padding:0 .2rem; white-space:nowrap;
+    border-bottom:.22rem solid transparent}
+  nav button:hover{color:#fff}
+  nav button.on{color:#fff; border-bottom-color:#E0A526}
+  main{height:calc(100% - 2.7rem); overflow:auto; padding:.7rem 1rem .8rem}
+  .page{display:none; height:100%}
+  .page.on{display:flex; flex-direction:column}
+  .lead{font-size:1rem; color:var(--ink2); margin-bottom:.5rem}
+
+  .panel{background:var(--surface); border:2px solid var(--rule); border-radius:14px; padding:.6rem .8rem}
+  .row{display:flex; gap:.8rem; min-height:0; flex:1}
+  .grow{flex:1; min-width:0; min-height:0}
+  .col{display:flex; flex-direction:column; gap:.5rem; min-height:0}
+  .btn{border:2px solid var(--accent); background:var(--accent); color:#fff; font-weight:800; border-radius:10px; padding:.25rem .8rem}
+  .btn.ghost{background:#fff; color:var(--accent)}
+  .btn:active{transform:translateY(1px)}
+  .msg{border-radius:10px; padding:.35rem .7rem; font-weight:700; background:#F1EEE6; color:var(--ink); min-height:2rem}
+  .msg.ok{background:var(--ok-soft); color:var(--ok)}
+  .msg.bad{background:var(--bad-soft); color:var(--bad)}
+  .seg{display:flex; gap:.4rem; flex-wrap:wrap}
+  .seg button{border:2px solid var(--rule); background:#fff; color:var(--ink); font-weight:800; border-radius:10px; padding:.15rem .7rem}
+  .seg button.on{background:var(--accent); border-color:var(--accent); color:#fff}
+  .note{font-size:.8rem; color:var(--ink2)}
+  svg{display:block; width:100%; height:100%}
+  svg text{font-family:inherit}
+  .stage{flex:1; min-height:0; display:flex; align-items:center; justify-content:center}
+  .stage svg{max-height:100%}
+
+  /* ⑦ 筆記 */
+  .notes{display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr; gap:.6rem; flex:1; min-height:0}
+  .notes .panel{display:flex; flex-direction:column; gap:.3rem}
+  .notes .wide{grid-column:1 / 3}
+  .notes .tag{display:inline-block; font-size:.8rem; font-weight:900; color:#fff; background:var(--ink); border-radius:6px; padding:0 .45rem; margin-bottom:.15rem; align-self:flex-start}
+  .notes p{font-size:1.3rem; margin:0; line-height:1.75}
+  .notes .tag{font-size:.9rem}
+  .blank{display:inline-block; min-width:3.2em; border-bottom:3px solid var(--key); text-align:center; color:transparent; cursor:pointer; padding:0 .15em; border-radius:4px 4px 0 0}
+  .blank:hover{background:var(--key-soft)}
+  .blank.show{color:var(--key); font-weight:900; background:var(--key-soft)}
+
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0s !important; transition-duration:0s !important} }
+
+  /* 手機、直式 */
+  @media (max-width:820px){
+    :root{font-size:17px}
+    html,body{overflow:auto; height:auto}
+    header{height:auto; flex-direction:column; gap:0; padding:.3rem .4rem 0}
+    .brand{padding:.1rem 0}
+    nav{overflow-x:auto}
+    nav button{flex:none; padding:.4rem .5rem; font-size:.95rem}
+    main{height:auto; overflow:visible}
+    .page{height:auto}
+    .row,.chain{flex-direction:column}
+    .chain .big{font-size:1.6rem}
+  .chain .arrow{transform:rotate(90deg)}
+    .stage{min-height:300px}
+    .notes{grid-template-columns:1fr}
+    .notes .wide{grid-column:auto}
+  }
+
+  .big{font-size:1.3rem; font-weight:900; line-height:1.4}
+  .lbl{font-size:.8rem; font-weight:800; color:var(--ink2); margin-bottom:.1rem}
+  .list{margin:0; padding-left:1.3em} .list li{margin:.12rem 0}
+ 
+ 
+ 
+  .warn{background:var(--bad-soft); color:var(--bad); border-radius:10px; padding:.3rem .6rem; font-weight:800; font-size:.9rem}
+  .stepnav{display:flex; gap:.4rem; align-items:center}
+  .stepnav .seg button{min-width:2.6rem; font-size:1.1rem}
+  .steptext .big{font-size:1.45rem}
+  .steptext p{font-size:1.05rem}
+  .tip{background:var(--accent-soft); border-radius:10px; padding:.3rem .6rem; font-size:.9rem}
+  .q{font-size:1.2rem; font-weight:800; margin:.2rem 0 .1rem}
+  .ans p{font-size:1.25rem; line-height:1.8}
+  .fix{width:100%; border-collapse:collapse; font-size:1rem}
+  .fix th,.fix td{border:2px solid var(--rule); padding:.3rem .45rem; text-align:left; vertical-align:top}
+  .fix th{background:#F1EEE6}
+  .fix td:first-child{font-weight:800; white-space:nowrap}
+  .timer{font-size:1.2rem; padding:.4rem .8rem; border-radius:12px; border:0; background:var(--key); color:#fff; font-weight:900}
+  .timer:disabled{background:#B9AE9C; cursor:default}
+     
+  .nw{white-space:nowrap}
+  #stepFig{position:relative; overflow:hidden; touch-action:pan-y; user-select:none}
+  #stepFig.zoomed{cursor:grab; touch-action:none}
+  #stepFig svg{will-change:transform}
+  .stepnav{flex-wrap:wrap; row-gap:.3rem} .stepnav .seg{flex:0 0 auto}
+  @media (max-width:820px){ .stepnav .seg{gap:.3rem} .stepnav .seg button{min-width:2.1rem; padding:.15rem .45rem} }
+  .zhint{font-size:.8rem; color:var(--ink2); margin-left:auto} #zReset{font-size:.85rem; padding:.1rem .6rem}
+  .po{margin:0 -.3em 0 -.12em} .pc{margin:0 -.12em 0 -.3em}
+  @media (max-width:400px){ :root{font-size:15.5px} .steptext .big{font-size:1.3rem} }
+  main{word-break:keep-all; overflow-wrap:break-word; line-break:strict}
+  @media (max-width:820px){ .fix thead,.fix tr.hd{display:none} .fix,.fix tbody,.fix tr,.fix td{display:block; width:auto} .fix tr{border:2px solid var(--rule); border-radius:10px; margin-bottom:.4rem; padding:.2rem .4rem} .fix td{border:0; padding:.1rem 0} .fix td[data-label]::before{content:attr(data-label) "："; color:var(--ink2); font-weight:700} .fix td:empty::before{content:"（同上）"; color:var(--ink2)} }
+ 
+  @media (max-width:820px){ .fix td:first-child{white-space:normal} }
+  .k{display:inline-block; min-width:1.5em; text-align:center; background:var(--accent); color:#fff; border-radius:8px; margin-right:.4em}
+  .page .q{margin:.2rem 0 .4rem}
+  .tbar{display:flex; gap:.6rem; align-items:center; margin-top:auto; flex-wrap:wrap}
+  .rec{width:100%; border-collapse:collapse; font-size:1.05rem} .rec th,.rec td{border:2px solid var(--rule); padding:.2rem .4rem; text-align:center} .rec th{background:#F1EEE6; font-size:.9rem}
+  .rec td:first-child{font-weight:800; white-space:nowrap}
+  .rec button{border:2px solid var(--rule); background:#fff; border-radius:8px; font-weight:800; padding:.05rem .5rem; min-width:2.2rem}
+  .rec .pre{min-width:5em} .cnt{white-space:nowrap} .cnt b{display:inline-block; min-width:2em; font-size:1.25rem}
+  .seg .btn.ghost{border-color:var(--accent); color:var(--accent)}
+  a{color:var(--accent); font-weight:800}
+  .q:has(.k){padding-left:1.95em; text-indent:-1.95em} .k{width:1.5em; text-indent:0; margin-right:.45em}
+  
+  @media (max-width:820px){ .row>.panel{flex:0 0 auto !important} .stage{min-height:0} .rec .pre{min-width:4.2em} }
+
+  /* 分類卡、數字鍵 */
+  .vars{display:grid; grid-template-columns:1fr 1fr; gap:.45rem}
+  .vars button{border:2px solid var(--rule); background:#fff; border-radius:10px; font-weight:800; padding:.25rem .6rem; display:flex; justify-content:space-between; align-items:center; gap:.4rem; min-height:2.6rem}
+  .vars i{font-style:normal; font-size:.9rem; color:var(--ink2)}
+  .vars .chg{background:var(--key-soft); border-color:var(--key)} .vars .chg i{color:var(--key)}
+  .vars .same{background:var(--accent-soft); border-color:var(--accent)} .vars .same i{color:var(--accent)}
+  .vars .no{outline:4px solid var(--bad)}
+  .pad{display:grid; grid-template-columns:repeat(6,1fr); gap:.35rem}
+  .pad button{border:2px solid var(--rule); background:#fff; border-radius:10px; font-weight:900; font-size:1.2rem; min-height:2.4rem}
+  #dat .cell{min-width:3.4rem; min-height:2.3rem; font-size:1.15rem} #dat .cell.sel{border-color:var(--key); background:var(--key-soft)}
+  .gp button{min-width:2.9rem; min-height:2.6rem; font-size:1.3rem; font-weight:900} .gp .vN{color:var(--npole); border-color:var(--npole)} .gp .vS{color:var(--spole); border-color:var(--spole)}
+ 
+  .wr{display:inline-block; width:6.2em; height:2.5em; border:2px solid var(--accent); border-radius:8px; background:#fff; vertical-align:middle; margin:.15em .3em}
+ 
+  .key2{color:var(--accent); font-weight:900}
+  .box2{border-radius:12px; padding:.45rem .8rem; font-weight:800} .box2.chg{background:var(--key-soft); border:3px solid var(--key)} .box2.same{background:var(--accent-soft); border:3px solid var(--accent)}
+  .box2 h3{margin:0} .box2.chg h3{color:var(--key)} .box2.same h3{color:var(--accent)} .box2 p{margin:0; font-size:1rem}
+  .cmp{width:100%; border-collapse:collapse; font-size:1.05rem} .cmp th,.cmp td{border:2px solid var(--rule); padding:.3rem .5rem; text-align:center} .cmp th{background:#F1EEE6}
+  .cmp tr.chg td{background:var(--key-soft); font-weight:900} .cmp tr.same td{background:var(--accent-soft)} .cmp td:first-child{text-align:left; font-weight:800}
+  .hide td:not(:first-child){color:transparent}
+  #stTxt h3{font-size:1.5rem; margin:.1rem 0 .3rem} #stTxt li{margin:.3rem 0; font-size:1.2rem} #stTxt .box2{margin-top:.5rem}
+  #stSeg button,#hwSeg button{min-width:3rem; font-size:1.15rem}
+  .gt{width:100%; border-collapse:collapse} .gt th,.gt td{border:2px solid var(--rule); height:2.7rem; text-align:center; font-weight:800; font-size:.95rem} .gt th{background:#F1EEE6; height:1.9rem}
+  .fix.sm{font-size:.95rem} .fix.sm td{padding:.25rem .45rem}
+  #x4 .list{font-size:1.2rem} #x4 .list li{margin:.35rem 0} #x4 .fix.sm{font-size:1.05rem} #stTxt .box2 p{font-size:1.2rem} #x2 .box2 p{font-size:1.1rem} .hw{font-size:1.2rem} .hw td{padding:.4rem}
+  .hw td,.hw th{transition:none} .hw .f{outline:4px solid var(--key); outline-offset:-4px; background:var(--key-soft)}
+  .sub{display:none}
+  @media (max-width:820px){ #stTxt li{font-size:1.05rem} .wr{width:4.6em} .vars{grid-template-columns:1fr} .gpw{overflow-x:auto} }
+
+  /* 指北針的指針 */
+  /* ① 猜一猜 */
+  .qs{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.6rem}
+  .qs li{display:flex; gap:.6rem; align-items:baseline; font-size:1.15rem; font-weight:700}
+  .qs b{flex:none; width:1.7rem; height:1.7rem; border-radius:50%; background:var(--ink); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:.9rem}
+
+  /* ② 同極異極 */
+  #poleSvg .mag{transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+  .verdict{font-size:1.4rem; font-weight:900; text-align:center}
+
+  /* ③ 實驗 */
+  #expSvg .magG{cursor:grab; touch-action:none}
+  #expSvg .magG.dragging{cursor:grabbing}
+  @media (min-width:821px){ #expSvg,#expSvg *{touch-action:none} }
+  #m3 .rec{width:100%; border-collapse:collapse; font-size:.92rem}
+  #m3 .rec th,#m3 .rec td{border:2px solid var(--rule); padding:.25rem .4rem; text-align:center; vertical-align:middle}
+  #m3 .rec th{background:#F1EEE6; font-size:.82rem}
+  #m3 .rec td:first-child{text-align:left; font-weight:800}
+  #m3 .rec .go,#m3 .rec .pick button{white-space:nowrap}
+  #m3 .rec .go{border:2px solid var(--accent); background:#fff; color:var(--accent); border-radius:8px; font-weight:800; font-size:.8rem; padding:.05rem .45rem}
+  #m3 .rec .pick{display:flex; gap:.3rem; justify-content:center}
+  #m3 .rec .pick button{border:2px solid var(--rule); background:#fff; border-radius:8px; font-weight:800; font-size:.85rem; padding:.05rem .45rem}
+  #m3 .rec .pick button.right{background:var(--ok-soft); border-color:var(--ok); color:var(--ok)}
+  #m3 .rec .pick button.wrong{background:var(--bad-soft); border-color:var(--bad); color:var(--bad)}
+  #m3 .rec tr.now td{background:var(--key-soft)}
+
+  /* ④ 結論 */
+  .chain{display:flex; align-items:stretch; gap:.6rem; flex:1; min-height:0}
+  .chain .panel{flex:1; display:flex; flex-direction:column; justify-content:center}
+  .chain .big{font-size:1.6rem}
+  .chain .arrow{align-self:center; font-size:1.6rem; font-weight:900; color:var(--key)}
+  .hid{visibility:hidden}
+
+  #fieldSvg,#hideSvg,#earthSvg{cursor:crosshair}
+  #m3 .rec .guess{padding:.05rem .45rem; font-size:.85rem; min-width:4.6em; white-space:nowrap}
+  /* 地磁 */
+  .tag2{display:inline-block; font-size:.9rem; font-weight:900; color:#fff; background:var(--accent); border-radius:6px; padding:0 .45rem}
+  #g2 .endbtn{cursor:pointer}
+  .score{font-weight:900; color:var(--ok)}
+  .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem}.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+  /* 通電的電線 */
+  .power{font-size:1.15rem; padding:.35rem .8rem; border-radius:12px; border:0; background:var(--key); color:#fff; font-weight:900; width:100%}
+  .power:disabled{background:#B9AE9C; cursor:default}
+  #e1 .rec{width:100%; border-collapse:collapse; table-layout:fixed; font-size:.85rem}
+  #e1 .rec th,#e1 .rec td{border:2px solid var(--rule); text-align:center; padding:.12rem .1rem}
+  #e1 .rec th{background:#F1EEE6; font-weight:800}
+  #e1 .rec td.pred{cursor:pointer; color:var(--accent); font-weight:900}
+  #e1 .rec td.pred:hover{background:var(--accent-soft)}
+  #e1 .rec td.obs{color:var(--key); font-weight:900}
+  #e1 .rec tr.now th,#e1 .rec td.now{outline:3px solid #E0A526; outline-offset:-3px}
+  #needle{transition:transform .7s cubic-bezier(.3,1.4,.5,1); transform-origin:0 0}
+  .flow{stroke-dasharray:10 12; animation:flow .6s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-22}}
+  .side{height:3.8rem; flex:none}
+  /* 首頁目錄 */
+  .toc{display:flex; flex-direction:column; gap:.7rem; flex:1; min-height:0}
+  .toc .hd{display:flex; align-items:baseline; gap:1rem} .toc h1{font-size:2.1rem; margin:0; line-height:1.15} .toc .hd p{margin:0; font-size:1rem; color:var(--ink2); font-weight:700}
+  .unit{display:flex; gap:.9rem; flex:1; min-height:0; border-top:2px solid var(--rule); padding-top:.7rem}
+  .unit h2{flex:0 0 5.2em; font-size:1.15rem; line-height:1.35; margin:0; color:var(--ink2)}
+  .go2{flex:1; display:flex; gap:.7rem; min-width:0}
+  .door{flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:.1rem; text-align:left; background:#fff; border:2px solid var(--accent); border-radius:14px; padding:.4rem .9rem}
+  .door b{font-size:1.4rem; line-height:1.25; color:var(--accent)} .door i{font-style:normal; font-weight:700; font-size:1.05rem} .door u{text-decoration:none; font-size:.85rem; color:var(--ink2)}
+  .ft{display:flex; gap:.7rem; border-top:2px solid var(--rule); padding-top:.7rem; margin-left:0}
+  .ft .door{flex:0 0 auto; border-color:var(--rule); padding:.3rem 1.2rem} .ft .door b{font-size:1.1rem; color:var(--ink)}
+  body.athome nav{display:none} body[data-g=N] #tabs button:not(.home),body[data-g=T] #tabs button:not(.home){display:none}
+  /* 分頁列 */
+  #tabs{align-items:stretch} #tabs .home{flex:0 0 auto; padding:0 .8rem; border-right:2px solid #46525E; color:#fff}
+  .ph{display:flex; align-items:center; font-size:.72rem; font-weight:800; color:#F3CF85; white-space:nowrap; padding:0 .15rem 0 .7rem}
+  nav button{font-size:.88rem}
+  .bar2{display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; margin-bottom:.5rem} .bar2 h2{margin:0}
+  .list.lg{font-size:1.15rem} .list.lg li{margin:.3rem 0} .list.xl{font-size:1.4rem} .list.xl li{margin:.5rem 0} .mid{font-size:1.15rem}
+  .guess{border:2px solid var(--key); background:var(--key-soft); border-radius:10px; font-weight:800; padding:.15rem .8rem; align-self:flex-start} .guess b{color:var(--key)}
+  .note,.lbl{font-size:.9rem}
+  .notes p{font-size:1.35rem}
+  .notes h3{color:var(--ink2)}
+  #teach .fix{font-size:1.05rem} #fix .fix{font-size:1.05rem}
+  #x5 .six td:first-child{width:6em}
+  .inl{display:flex; align-items:center; gap:.6rem} .inl .lbl{flex:0 0 4.2em; margin:0} #e1 .side{height:3rem} #e1 .rec th,#e1 .rec td{padding:.05rem .1rem} #e1 .col{gap:.35rem}
+  @media (max-width:820px){ #m3 .rec{font-size:.85rem} #m3 .rec th,#m3 .rec td{padding:.2rem .15rem} #m3 .rec .guess{min-width:3.6em; padding:.05rem .1rem} #m3 .rec .pick{flex-direction:column} }
+  @media (max-width:820px){
+    .toc .hd{flex-direction:column; gap:0} .unit{flex-direction:column; gap:.4rem} .unit h2{flex:none} .unit h2 br{display:none} .go2{flex-direction:column} .door{padding:.6rem .9rem}
+    .ph{padding:0 .1rem 0 .5rem} .notes p{font-size:1.15rem} .list.xl{font-size:1.15rem} .list.lg,.mid{font-size:1.05rem}
+    #teach .fix td:empty::before,#fix .fix td:empty::before{content:""}
+  }
+
+  @media (min-width:821px) and (max-width:1200px){ #m3 .rec{font-size:.78rem} #m3 .rec th,#m3 .rec td{padding:.2rem .15rem} #m3 .rec .guess{min-width:3.4em; padding:.05rem .1rem; font-size:.75rem} #m3 .rec .pick button{padding:.05rem .2rem; font-size:.75rem} #m3 .rec .go{padding:.05rem .2rem} }
+
+  /* 平板與手機 */
+  html,body{overscroll-behavior:none}
+  .prt{display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; margin:.6rem 0; font-size:1.15rem} .prt a{text-decoration:none; min-height:2.5rem; display:inline-flex; align-items:center}
+  #m4 .panel{min-width:0}
+  @media (min-width:821px) and (max-width:1200px){ #m4 .big{font-size:1.2rem} #m4 .chain{gap:.3rem} }
+  @media (max-width:820px){ main button{min-height:2.6rem} #tabs .home{position:sticky; left:0; z-index:2; background:#1F2933} #m3 .rec .go{padding:.2rem} }
+</style>
+</head>
+<body class="athome">
+<header>
+  <div class="brand" id="brand">六上自然　第 4 單元</div>
+  <nav id="tabs" role="tablist"></nav>
+</header>
+<main>
+
+<section class="page on" id="home">
+  <div class="toc">
+    <div class="hd"><h1>電磁與生活</h1><p>翰林六上自然　第 4 單元</p></div>
+    <div class="unit"><h2>4-1<br>地球像個<br class="d">大磁鐵</h2><div class="go2">
+      <button class="door" data-g="1"><b>指北針的指針</b><i>指針也是磁鐵嗎？</i><u>課本 100～101　習作 42</u></button>
+      <button class="door" data-g="2"><b>認識地磁</b><i>是誰在吸指針？</i><u>課本 102～103　習作 43</u></button></div></div>
+    <div class="unit"><h2>4-2<br>認識<br class="d">電磁鐵</h2><div class="go2">
+      <button class="door" data-g="3"><b>通電的電線</b><i>指針會往哪邊偏？</i><u>課本 104～105　習作 44</u></button>
+      <button class="door" data-g="4"><b>繞線圈</b><i>繞成很多圈，也有磁性嗎？</i><u>課本 106～107</u></button>
+      <button class="door" data-g="5"><b>做電磁鐵</b><i>放進什麼，磁力會變強？</i><u>課本 108～109　習作 45～46</u></button></div></div>
+    <div class="unit"><h2>磁力<br>強弱</h2><div class="go2">
+      <button class="door" data-g="6"><b>實驗一　電池</b><i>電流變大，磁力會變強嗎？</i><u>課本 110～113　習作 47</u></button>
+      <button class="door" data-g="7"><b>實驗二　圈數</b><i>圈數變多，磁力會變強嗎？</i><u>課本 110～113</u></button></div></div>
+    <div class="ft"><button class="door" data-g="N"><b>單元筆記</b></button><button class="door" data-g="T"><b>給老師</b></button></div>
+  </div>
+</section>
+
+<section class="page" id="m1">
+  <h2>指北針的指針，也是一塊磁鐵？</h2>
+  <div class="row">
+    <div class="panel grow col" style="justify-content:center">
+      <ol class="qs">
+        <li><b>1</b><span>轉一轉指北針，停下來總是指南北，為什麼？</span></li>
+        <li><b>2</b><span>指針可能是被什麼吸引？</span></li>
+        <li><b>3</b><span>你猜指針是用什麼做的？</span></li>
+      </ol>
+      <div style="margin-top:.8rem"><button class="guess" data-o="是磁鐵,不是磁鐵">指針是不是磁鐵？我猜：<b>？</b></button></div>
+    </div>
+    <div class="panel grow col">
+      <div class="stage"><svg id="spinSvg" viewBox="0 0 400 400" aria-label="指北針"></svg></div>
+      <div style="display:flex; gap:.6rem; align-items:center; justify-content:center">
+        <button class="btn" id="spinBtn">轉一轉</button>
+        <span class="note" id="spinMsg">紅色那端是指北端</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="m2">
+  <h2>先回想：同極互相推開，不同極互相吸引</h2>
+  <div class="panel col" style="flex:1">
+    <div class="stage"><svg id="poleSvg" viewBox="0 0 800 260" aria-label="兩根磁鐵"></svg></div>
+    <div class="verdict" id="poleVerdict"></div>
+    <div style="display:flex; gap:.6rem; justify-content:center; align-items:center">
+      <button class="btn" id="flipBtn">把右邊磁鐵轉過來</button>
+      <span class="note">等一下拿磁鐵靠近指北針，跟這裡對照。</span>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="m3">
+  <h2>實驗：拿磁鐵的兩極，分別靠近指針的兩端</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.05">
+      <div class="stage"><svg id="expSvg" viewBox="0 -25 650 670" aria-label="指北針與磁鐵，可拖曳磁鐵"></svg></div>
+      <div style="display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; justify-content:center">
+        <span class="note">靠近指針的是：</span>
+        <div class="seg" id="nearSeg"><button class="on" data-v="N">N 極</button><button data-v="S">S 極</button></div>
+        <button class="btn ghost" id="awayBtn">磁鐵拿遠</button>
+      </div>
+    </div>
+    <div class="panel grow col">
+      <h3>記錄：指針那一端被吸過來，還是被推開？</h3>
+      <table class="rec" id="recM">
+        <thead><tr><th>步驟</th><th>我猜</th><th>示範</th><th>看到的</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="msg" id="recMsg">先猜，再按「靠近」，看指針怎麼動。</div>
+      <p class="note">動手做時：指北針放平，等指針靜止；磁鐵和鐵製品不要放在旁邊；要用的磁鐵從旁邊慢慢靠近。</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="m4">
+  <h2>指針會被吸，也會被推開，表示指針是什麼？</h2>
+  <div class="chain">
+    <div class="panel">
+      <h3>實驗看到</h3>
+      <p class="big"><span class="n">N</span>&nbsp;極靠近指北端，<br>指北端被<span class="key">推開</span><br><span class="s">S</span>&nbsp;極靠近指北端，<br>指北端被<span class="key">吸過來</span></p>
+      <p class="note">指南端剛好相反。</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="panel">
+      <h3>為什麼可以這樣說？</h3>
+      <p class="big">磁鐵靠近指針時，<br>有<span class="key">吸引</span>的現象，<br>也有<span class="key">排斥</span>的現象</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="panel" id="conclPanel">
+      <h3>所以</h3>
+      <div id="concl" class="hid">
+        <p class="big">指針是<span class="key">磁鐵</span>製成的</p>
+        <p class="big" style="margin-top:.4rem">指北端＝<span class="n">N 極</span><br>指南端＝<span class="s">S 極</span></p>
+      </div>
+      <button class="btn" id="conclBtn" style="align-self:flex-start; margin-top:.5rem">說出結論</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="m5">
+  <h2>用鐵粉可以看出磁力線的分布</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.6">
+      <div class="stage"><svg id="fieldSvg" viewBox="0 0 640 400" aria-label="長條磁鐵的磁力線，點一下可放小指北針"></svg></div>
+      <div style="display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; justify-content:center">
+        <div class="seg" id="fieldSeg"><button class="on" data-v="iron">鐵粉</button><button data-v="line">磁力線</button></div>
+        <button class="btn ghost" id="clearCmp">清掉小指北針</button>
+        <span class="note">點磁鐵旁邊，放一個小指北針</span>
+      </div>
+    </div>
+    <div class="panel grow col" style="justify-content:center">
+      <p class="big">磁力線</p>
+      <p style="font-size:1.3rem">可以表示磁鐵的<span class="key">磁力作用空間</span>。</p>
+      <hr style="border:0; border-top:2px solid var(--rule); width:100%; margin:.5rem 0">
+      <p class="note">影片：磁力線動畫，34 秒</p>
+      <a class="btn" href="https://www.youtube.com/watch?v=B6mhH2SnUSc" target="_blank" rel="noopener" style="text-decoration:none; align-self:flex-start">在 YouTube 播放</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="m6">
+  <h2>指針是小磁鐵，那是誰在吸它？</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <div class="stage"><svg id="hangSvg" viewBox="0 0 400 360" aria-label="吊起來的磁鐵"></svg></div>
+    </div>
+    <div class="panel grow col" style="justify-content:center">
+      <p class="big">把一根磁鐵吊起來，<br>或讓它浮在水面上，<br>讓它可以自由轉動……</p>
+      <p class="big" style="margin-top:.6rem">它停下來，會指向哪裡？</p>
+      <div style="margin-top:.8rem"><button class="guess" data-o="南北方向,其他方向">我猜會指向：<b>？</b></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="g1">
+  <h2>自由轉動的磁鐵，停下來時 N 極朝哪裡？</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.4">
+      <div class="seg" id="mSeg"><button class="on" data-v="float">浮在水面</button><button data-v="stand">豎立在桌面</button></div>
+      <div class="stage"><svg id="freeSvg" viewBox="0 0 800 420" aria-label="自由轉動的磁鐵與指北針"></svg></div>
+      <div style="display:flex; gap:.6rem; align-items:center; justify-content:center">
+        <button class="btn" id="releaseBtn">轉一下再放手</button>
+        <span class="note">右邊是從上面往下看</span>
+      </div>
+    </div>
+    <div class="panel grow col" style="justify-content:center">
+      <div class="photos"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCADwAUADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBAPSlCmpVxTx9MUjCxEsZ+lBTB61KM56UvHei47EG0/SgqQKmOw+tJtT3NFwUG9iLpSHmpMID6Uh2etS6kFuzaOFrS+GDfyYzFO4NHy+5/CgkDsazeIpr7R1QyrGT2psaVFMK805nUdSB+NRNPEP4xWbxlJdTrhkGOl9i3zQuzFKB6io/tkQ/i/SmNex44JNYvH0+h2Q4Zxb+Jpf16FghcelRMPmqu16Ow/Wozd9ayeYLpE7IcKz+3U+5f8EuYAHQU09etUjck9KQ3LetZPHz6I7YcL0F8U2y7nrzTCF7tiqRnYnOTmkEzhsg4NZvG1WdceHMGt038y/5eelNMTLyefpVZJZFbKkg+1W1ukZxnKE9cnI/Oqjjpr4jGtw1h2v3ba/EhPWlBqzhJV9/Wq7IUbBr0aNeNVaHyOPyurgX72q7i4FKCRTRzTxW9zy7CZJPNOFGBSgUXCw4AUtIBTgKLhYVeKeMGm0ooCw4AUmKd1oAoCwYFGBS7eOlKB7YoCw2nACjbmk2GncLDiKacCnBSKQpmgLE4jKrk8AdzxR5luAS13EPbJJ/lWbqOpbsIsY3qclz/ACArIMxcksSc+teNPE1H1P0yjkuFjH4Pv1OmN1p6n5rs/hGT/OmNqWmqv/HxOx9kUf1rm9w9qXzOMA1g6831O6OWYeO0V9y/yNqTVrP/AJZxyt/vN/hULaqv8MIx75NZe/3pVfPQ1k5yfU640KcFoi+2qSZ4jVfwph1KfqGxVM89xSqwGQRnipuzRRS6Fk305GC9R/aZCwBbGai3Ert9KSgdkSM75wXpu7I602koKH5pCabRSAXNGaKTNAxwNGaSjNMLC0o602nLjIOaAsSr1oPOaI+aDgLnPJPSpZaRLbzmNsdRV4bZV5rJ75qxBOQdpOD61VObg7o5sVhYV4OE1dMnZNhxSA1OMSrgnntUTKUPNe7RrKqvM/MMyy2eCn3i9mAp1MHSnZrc8qw6nZOaQHilB9aBWHdRzTgKQEU4UwsKBTwKaKcKBi5owM0daAOaAFCj6UoXPejigYoELtowKcKd1oCxk6rbkFbiM4B61jykeYccZOa6UbZoDG3IcVzV3C0Exjb7w6V89e5+yU+zI+rEUoxSEFOGBUnnmlKgHBkT881NjYfjI680oA9ai3gHAOaN57jrSAkyBS5qHefSjeaQybNGaiyfWkyfWiwE2fejcPWoqKAsS5B70bgO9R0CgZJvFG/2pmaM0AP3Ubvem80c0ALmng/Jj3pmDUmw7V560XAcowm4GlDZFC/6vFM6HIpMuLJOtHSgcjNLUlk8M3IBPP8AOrgdZVweGrK75q1BNng9aunUcHdHDi8LCvBwmrpkxBQ4ozUjMrLhiB6E1EVKnmvdo1lVXmfmWY5dPBT11i9mPBp4qIGnA1ueUSCng0wZ9KcAaAHg08UwVIKAFANO2mk5py5pgGDSgU/ApQAaAGhadg0p4HFCtQIyraXPygj2qvrNoZ7X7QmTJH97A6iqejMs+jpdQzGQK+Gz2HY10EK+dbB8Eqflb618/Km6cnFn61h8VCvSjWg/J+pxitxzyacr44qzqVi9teOAPkY5Wqqxk0rnfzJjy2aTdmlEXqakCKO9S5ICP8acKmjgaQ/IjN9BVlNPkP3gE+tTcTkluUefSlCN6VoizReuTT1jVeiilcXOuhnCNj2pfKYda0tppxG5eaLi9oZfl0uxRWioUH5lH5VIDFjov5Ubg6luhlAKKcFz0UmtUeWR0X8qNoosL2vkZoglbGIzinrZynqQtXggBzk0E0WF7V9CqLMD7xLfpTvJQY+XpU+RnvScUWQuaTIfKQggDFVpIyjYPTsaunApjqHXFBpGdnqUwSKkBBGRTGUo2DSAkHIpWOhMkNCnaQaUYYZFLtpDZbt5xINjcN/Op2AYbW69jWXyGyDjFXYJlmXa3D/zrWnUcHdHn4rCwrQcZq6Y5lKEg0oOaeSCoVhg+uciowCrYIxXtUayqLzPzbMcung594vZkik4qVW9aiAPrinqD610HlEoIp60xRmnBT60ASCng4qLkU8c0xEinnNO79KagP41Jtb0oATANKEpcH0p4GO9AHmfw3ubhp3sZctDMpBB7Gu30S8it7zybrJt3OyTHUdg31H+NL4W8JjRn86VlaQ9l6Cq2sWp0/V5D/yzmJdfx6iuDGxdlNdD6/h6tFynh5PSWqNDX9JDx7lYOgOVkU5BFYiaPEDlp2I9hiuh0y9WW0a2lOUPfr9DVF0VJGUdOqn2rz3yvVH1CdSF4PoUl0u0HVpG/ED+lWY7W0iHyxLkd25pGAANRsxrNtIacpbssl0AwMAegqJpFquSTSN0HFQ5GkYIkLAnpTciuq+Hmk6brevSWuowGYCIui7iBkdc4q3rmuWmj6hLa2Phe0gETFRJcwZLY7gGt40bw9pJ2RwzxvLXeHhG7Svukjidy0vPoa3W8aatn90lnB/1ztUGP0qJvGWvMeb8j2WNB/Ss7U+7+7/gnQpYh/YX/gX/AADH3A8U1lBzWxH4munmBv4La/jJ+ZJoVBI9mABH50+4sNHvnM2n6jHZq3Jt7sNlD6BgCCPypcql8LH7eVN2qxt5rVflf8DBzg4I4qQHHStFtEVuE1PT5D2AmK/zAqG60bULGMPLbMYj0kQh0P8AwIZFLkktbGqxFKTspalXdSE03PNGai5tYUmgowPOF+tNzTmYPyw+Y9x3pjsMPXrS0lJSKEkjDjmqpBU4NXBz1qKWPdyOtNM0i7EKsUbI6elWFw3zDpVanI5Q+3emaMnZQRnHNR8qcjgipM7uR0pGXNJklqGYTDDHD/ofepc4+R/wNZ3KnI4Iq1FOJBtkOD61rCbg7o4sThYVoOE1dMnPy9qcDTVbadj9Oxp3Q9K9qjWVVeZ+b5jl08FPvF7MkRsVYRiaqAZqaMkGtzyywNoHINPUKRTVNSAAjimIXbj0pw6f/XpMHFPXHpQINuaXbRyKdu9qYGshV4ldCCjDII7ivM/FvjWH/hJIdKEa+UjbXlPVWPTHtXQ6Lqktjpt1pl2w8+yyFbOQy9sGvGvEJNxqs82clmJzWFRKS5WepgOanVVWO6PU7K4KMCO3atOa7W6tMomWjI5z09q4vwvqv9oaZGznM0XyP7kd/wARXW2gilcFzJ5g6bTgEe9eE4yhJxP0tShWpqqiMupFNGXbaqlmPQAZNaTi2tH3vZrdGTldzsqr6ggY5/Gom1y+QbbVlsk9LZfL/Ucn8TVWS3ZyOU27Qj97/wCHLVn4R1/UNph0ucK3QuAgP/fWKvt8NfEyxF2skGOwlUn9K5l726kl82S4leT+8zkn86u2/iXWbXiHVLtPpM3+NCdH7SZjOGN/5dyj9z/O513g/QfEGmXs01nYjz9uzzJsoo+metdo8mqQIBr72c8R628Fs0zN7egryqHx14khOV1e4b/eIb+dakPxU8Qxx7ZDbTe7xYP6EV20cTRhHl1PGxeXYyvPnai/Tf72iDxH4cu7vV5bjSPD97bWjYIQxnr3IHb6VzFzaXFnKY7q3kgf+7IpU/rXXSfFPX2X5FtIz6iLP8zXN6vr+p67Msuo3TTlfuggAL9AK5Kzou7g3f0PZwKxkUoVopRXm2zPoyaSkrkPXsKW5qSG7ntyTDNJHnrtYjNREUmKd7bCcVJWaF3ncSTknrmjd9KbRSKsh1LTaM0wsLSUUhNAC0ZyKbmkJpjI3XJ96jx61P8AeHvUbjnNNM0iwjfacHpU2e4qtT43xwTxTG0TcEc0wjBp3SmseaQkTwz5ARzwOhq3G+35H6H9Ky84q1bThhskOPQ+laU5uLujkxWGhWg4TV0zQCY/xqZUHrVaKXyjsflauJjt0Ne3RrKqvM/Nsxy6eDn3i9mPRTipkWmpjGKlHH/666DyRcZpSvNPXpmnbSeo/KmIix7U8Be4pdpFG0t0FAjitPktb3w5e3cV0Ln7OoQyKuFBP8IPc15zfLvlf611EGnLovhyNA8ivMgZ492FX8PWuXn5kP1rnm7s93DU1BaO4nh3UTperqrHEU3yN7eh/OvULWXGD3XrXkN1Hn5hXe+FNX+26dHvbMsWI3Hr6H8RXn4qndc6Pq8nxFm6EvVfqdyswkj2gYPVfY1TmUTLkKFkXgjpupbaXYwX8QfapLpeQyscN1HPWuRO61PVnDlloUCpHFGParKbjxxt7l+KHuI4yPKVW453LUtISk9ittOOhxSEYqyLqViAu0e3FW0h3KTdIgXGeOtJRvsNz5dzLznjtSdKllEavlCcehqNjzWbNk7iUCilpFiGkNSLGX6UhCqehNMLkeKSnMfbFNpDuFJS0lAwNIaKKBiUdaXFJTAQcGnEZ5ptG7BpoCJl2n2NN+lTv045qIjH0qjRO45JOx6U9uahp6P2NIYv4UnQ8U403IzQPcuW1yrL5cn4HuKvQyGFsNyv+eaxM85B5q9a3YYCKTp2PpWlOo4u6OHFYWFWDjJXT3N6P5lyDkHvUypkVmQSPbMCfmjPpWxBiVA6MCpr3KFZVF5n5tmOWzwcrrWL2f6MQKw7U8EgdOanCAdacIga6DySvgnqDSAHPXFXPJHpQYRTJPDdS1Sa6OHfisZsk5qSV8mojzXHI+kpKyI5FDKRUmgagdL1cbziKX5H9vQ/nTCKqXMfcVNlJcr6nTCcqclUjuj2OzkM9twfnj5x7d6uJcFkAQ8/TpXG+DdZNxapuOZYfkf3HY/lXZFdjkLyhG5T6g15EouEmmfaQqRrU1NbMpSOfMOQAc80wNzVi5hyQw61B5Mh6Rt+VRqJ2QoOTx1q7JKwsgjHafSoQFtEIfmRhwPSqxYk5JzTvYlLnYrHNJmkpKzN0OzTgRnmo880ZoKsTb9nQ5pryKxzjBqPNJ1oFYWitXSvD91qt1FBHxJLyq4ycf3j6CvRdP8AhTpaWgF/PNNORy0bbAPoP8a2hRnPY87F5ph8LpUevkeSE1asdLv9TfbZWc9yf+maEgfjXr2nfC/QrG886XzrwD7scxG0fgAM/jXYQQQ20QigjSKNeAqAKB+FbwwjfxM8fEcR046UI39dDxK0+G3iS6ALWsduD/z2kAP5DNX0+E2tEZe8sl/Fjj9K9j20mMVusJTR5EuIMW3pZfI8cb4T6wEyLyzP4t/hVO5+GPiOBdyRW84/6ZyjP64r2xkBPT8qbsOeWOPSl9Wpjjn+LW7T+R86ahomp6S22/sZ7f3dflP49Kz+9fTbxpJHscBlPYjINcprfw60TVd0iQ/Ypz/y0gGAfqvSsp4Vr4WerhuI4ydq8bea/wAjxEdKRhwRXV698PtY0RXmjT7bbLz5kQ5Ue69f51y3XiuSUZQdmfS0MTSrx5qUrogIwaSpWX1qMjFI7E7ih+xoPWmEVNChlRyCCUGSO+PWixXMo7kZoye3BpzLikxgUizTsL3I8qTkHqPX6VqRM9kBPCfMtmOD7fWuaUZAIOGHetC1vHlgeINtdhyOzf59K3p1HFnmYrCxqJpq6e6OuhmjuIg6NkGpen41ylrf/ZJeJDHuHQ8qD7+3v2ro7KVby3SZe/avYw+IVXR7n57meUzwb546wLWCRweaaAwPNTqoA6Cgrmuw8M+bpRg9KjB5rR1WzNrduhHGcis0nBrikj6KlK6FOKjkXKkVISCKaelSdA/Qr/8As3WUZjtikOxj6eh/OvXdNuvNgU8M0B3Y9V7ivFLhe4r0HwXrRmtYi5y8J8uQeo9fy/lXLiYXtNHtZVX3oP1X6nY3XlmR0UcDnr29aoyzH7m1VI7gYJq4LYyXTrtdlMZMbDnb6Z9u1VbqFkRWI+YDmuFt7nuWjoiuzs7ZYlj6mkzSUVDGh2aM0lJjmkaIXPNGaaW5o5pFC7qltdrXUYZSwzkgDORUINLHLJDKskbFXQ5BHUGmtxSWjseq/D6S1trOa+mmDz3Tf98gdBXocMiyxBwMBhmvAdL1B31C3S1zA8r4mRfuH3A7H2r3qzC/ZY1UdFAr0qEr6I/P86w7p1OeT1kPuJ1traSZ+kalj9AM15R/wsvV21Fp43i8gni3ZeAPr1z+NeryxCSJo2AZWGCCM5FcHrfw1sLgPLp7m0kPO37yH8OorSpz/ZOLASwybVdbmhpPxJ0262x38b2Uh/i++n6cj8q622uYLyATW86TRno0bAivDtR8N6zoZ/0i3MsH/PSP5l/xFQ2Ws3OnTCW0uZbV+uVJAb6+v41Maz2kdtbLKc1z4d6ff/wT3vAJ7imlSTwxGK860r4lSxqqanAs4/56w8N+I6H9K7XS/EGmauo+x3SO/Xy2+Vx+BrpcXa9jwZLkk4s0doIweaaQDwCaXnJIFIyk896kQoHGPSuB8Z/D2DUY5dQ0uMQ3gBZo1GFl/Dsf513pxnnmg4I6VM4qaszqw2JqYaaqUnZnzQ6MjsjqVdTggjBB9KiK9RivU/iB4Rjur2O9skEd1OSCv8MrAZx7MQDj1xXmLoVYqwKspwQeoNeXUpum9T9IwOOhi6anHfqisw2nmkR2ikDodrDoalZcjFQkEHBqT0rpqzLsqpKgniAVGwGUfwN6fT0qAjnFNt5zbyE43Iw2uh6MPSrDxrgOjF4mOFc9fofQ02r6kRbg+V/IhEeT1xTRmJ/QipgCOCKilyGBNTY2WuhqWt5G+15FjZ1OSHUFW/D1/nWvGv2aP+0NPwLfIEsOc+WT0+qnsfwNcoOV44roPDV+ltdoLlibaRWilA9D3/A81vSnZpHl43DpwbSv3Xdf1sdPZ3CXcAkT8R6GrOOOlZNvbyadrHlLKskco3Y5BA7ZBHFbJUn0r3KM3OOu5+bZjhY4er+7+F6o8c8Y6RsBmUfcPP0rhXTBNe2eIrBZ7ViRkEYNePajbNa3UkTdVNRJG+HndWKWKQ0e9FYs9BEciZU1PoGoHTNWXc2Ipfkf29D+dRNVS4TvTspJxfUqNSVKaqR3R7po1+32eOVf9ba9R6oeoqa/WIyMFZSDyMHsa4fwdrjTWC/P++iHlP7jsf8APpXWxR7jJFuyTH5kRPRsc4/LP4ivIknF8jPsYctRKvHZ/wBfgZ0g8uQqe1N3Vau4iEDE7uASR7iqdZM6Ek9R24mndBz1pq/ypc5NIpBxmiiigoSkpaDQDNfRofIuLG93fK8zJj0KgH+Rr3fTJhLAjBuCMivBdLlZ9OuYU5mt2F3ED328MPyOfwr1bwjqq3WlxNuyQoPHp6fhXZRajax8hnlKVRcz6HZnnpjNIV3cH6UkTK0YYHPvQCSSc5B7YrvPjtiJoEbIYcmud1fwRpOqMzvAIJT/AMtIflP5dDXUMucYpMZ69vWpcUzWFadN3i7Hjur/AA41WxdptPlF2g52j5X/AC6GubNzdWFwYrmGSGVD0IKsK+hWRW/hzWfqWi2OqQGK8tY517b1yR9D1FdFOs4KzM5rnd3ueZ6L8QdTstqPOt7CP4JvvAezdf516JoHii18QRyeTHJFLEAXRhkDPoR1rita+Fauxm0i5MTdfJmOV/Buo/Gul8G+Hp/D+mGO4cPcyYLkHIGOwqqkqcldbkKLW51JYDrjmhTwcVEVLKMgEjmgZznpXMaWMTxpAbnwpeFCVliTzUYdVZeQf0ryrV7Qaro8fiC1T5z8t4i/wt03fnjP1FeteIp4/wCwr2EzQpLJC6qHcLk46c15X4M1a10tb631TcLWZcFAu4tkFWA/Ag/hWFSzfLLqfS5V7SFCVSmruLWndPdHLHBGRUMihh71bNqxckYA7c05bJCfnc49q8+x9tGVtTLzUsFyYGbIDxvw6How/wAfetZbGwzl0lc/7+P6VahOm26DNrb7h1LAtn8M1aj5inWTVuVsysAqjRsZI3+6e/0I9anTSdQuk/cWM8mehEZxWqPEMls3+i+XFxj5IlH9Kur8QNRW3ERhtnA/iaPBP5Yq1Gn9pnLKtikv3cE/V/8AAMyy8Fa7cAn7GUH+2wXP512Oh+CYI9Bmk1NTbzsxDK5XgDofSuWn8c6m24RyQW6k5xGv+JNULrWp9QjERluLmZj90/d/AD/CtYOlF+6rnFXjjK69+SivI6zQfs73l3czyCeKNPs8AZuWOeqj0GK1FGTwawfDmh3Fp/pV4cTsMJH/AHB/jXR7WVegJ7162Hi1DVWPic2rQq4i0HdIw7q0E0LKR1FeT+M9IaGb7QF6Ha1ezumOccVy3inSxeWsgwMMCOR0NVJXRy0p8rPDip3YAyTTM1bvYGgnkicfMhINVO9c7R7EJXGmo5E3LUp6UxqlGpP4e1A6brCljiKX5G/oa9dsAl1aJ5uSkLfNg87TXiU685r0rwJryzW0aznO0eTNn07GuXFQ2qfeezlWIaUqD9V+qOquIAqlABtX5eKyXQq5U1vyxGNvL4baOD/fXsazrm2J+dOfUVxSR7dOd1Yo9sUUHjiisza4Cg0tFBSY2jGeKDSZx0NAyS0uZLK8juIsb4znB6EdwfYjius0bV10a4SWBidNuWzESeYm7xt9P1HNcdsc/dUn6CrdnJcWpdDGklvKMSROeGH9COxrSEraM4sTh1VWx7hpetJKgZWyD1XNb8N1FMowwz6V4NYavJpku2CV5bccqr8MvtnvWt/wnmoKP3UMYP8AeYk10xrKJ8vXyOpN3pns+7BxQTmvFJfHviORcJeCFf8AYQfzOay7nX9Xu/8Aj41O5fPbzCB+Qq/rMTKHDtdv3pJHvM99aWq5uLqGHH99wv8AOsi58b+HbQnfqcTkdo8v/KvDXbe2XYsT3PNIxVah4l9Ed1Phymvjm36af5nrN18UtGiz5Fvd3BH+yEH6msa6+K9wx/0TSokHrJIW/livO2nRe6j8aja6QdGz9BWbr1H1PRp5Jg4bxv6s7C7+JPiCY4WeK3U/884h/M5rKuPEmr3oJn1S4cH+HzCB+Qrn2ugexP1phu27ACs3Ob3Z3wweGp/BBL5Gk8+8ku5Y+p5qMzAetZxuJT/Fj6CozKSeWJ/Go1Z0aLZGmbkL1ZRUT3gH8Z/AVn7s0uaYy0176bj9TUZu2/hAFQZHpRu9qLFEvnuzfMxAPpU9hZyanqUdrCSTI2M46DuapZNeg+BtEaGzOoyp+8n4jz2X1/Gt6FL2k7Hm5li44Og6nXZepZt/AukxH96002O7PgfkK2LXSbGw5tIIoiBztHJ/GrskXyDrSIhGc5YDtXtxpQj8KPzetjK9b+JNsZGQWzjj1oKnHGPzqcgYyo59KZgEZzitjjKroGHFUr60FxaOo+9jjvg1pFcelREdRjqayNUzwrxxpJs9QFwq4WXg/WuPcYNe2eOdHF1YSqF5xuU+9eLzoVcg8YrGSPVoTuiA0w088U01mdqZC65Bq54d1L+zNZQscRS/I/p7Gq7Cqk6YORTspJxfUcakqU1Ujuj26w1VBCsU4JQco4+8hq2txBIeXC56EdD/AIVwnhnUzf6Wm5syxfI49cdDWyszqcrz7CvHkpQbiz7WnyVoKrHZnRSWMcq7sA57qc1VbTsfdes6LUihyMqf9k1bTWM8GQ/iual2KV1syQae3dx+VOFgm8K0gBP94hR+Zp8epW7sPNn2DuQlQz6jbhiFd5FB4OMUWQKUm7DHWGNiuFYg9Qcip4FXBLIqenSqb3oGWWID61E1/MegApJamrldWNR9pUjJ/KoZ5JWiVf3eF/uoFJ+uOtZpuJm/jI+lRks33mJ+poYRvuaAuEjYoJAVznJXmhr2MfxE/QVng4OcZozQimm9S416M/KpP1qM3chPAVar5FIWoDl8yYzyN1fH0FMLe5P41HuxTS1MlpIk3KvYUxpgO35VGSTTcVaRk5dh5mJpvmMaTFFKxKkwZmPehRQKXFA0r6jhQKSlzSNUKaSlp0UbzSiONC7scBQMk00NtJXZf0DSH1nWIrUZEf3pG9Fr2OOJIokjVQqooCjtgVzXhLRW0jTt0qgXMxy/sOwrqEUnlsZ969nDUvZwu92fnOc4761X5Yv3Y7f5jD8w4IwKMZPTBqb8OPakKYyf511nhkYx1I5ppIIyRj8KQlhyM/40qsGXHFUIiVlkRXHIYZGKa6AueOKqaFMtzpakH7nA+nUVohBnPaslqi3ozH1eyFzZHjJHtXgvi3Szp2syrjCSHetfSMiBgVxkYryn4laOXtjOqfPCc/hUyR00J2Z5A3BoPSpJVw1RHFYNHrRYEcVFIm5TUgo/CgbZN4c1L+ztWCucRTfI3sexr0KPh+DnIryu4jIO4V33hrU/7Q0uMucyxfu3/ofyrjxlO9qiPfyXE2bw79V+pryAVCF54qSc9PaokJZwK4UfRyt2LBGxR3yO9NznHtT5j82PSo6pmcUrD2cvjPakzSUVJonYdmkzRRRYdxcmiikzQK4UhopCaZLYE000M4HUjFU7jVbG2z5t3EnsWGapRb2MKlWEFeTsW80hNYU/i/SYs7ZmlI/uKazZ/HUY4gtGb3dsVvHD1JbI8+pmeFp7zXy1/I640VwM/jTUpBiNIovwzWdNr2qXGd95IB6Lx/Kto4Kb3OCpnuHj8KbPTWmjjGXdVHucVSm17TIP9ZeRfQHJ/SvMnkllOZJHc/7RJpAtarAx6s455/UfwQt6nez+NNNj4iWWY+y4H61nTeOpTkQWaj3ds/yrlMGl21ssLSXQ455vi57St6I3JfF+rS8K8cQP91f8a9L+EXiV7qWewugjzMDJHIVAb3XPpXjaA4IHQ16D8KYG/wCEphcHpnP5VvGnCOyOCviK1WP7ybfzPf4Z+hJyPT0q/E25AQcis4AjG3GatxZ2dea0PLLQkK4PGM8+1P8AMyMIdwPqcVAjMDhsEGrGwNjbyaBDXiB7Y/Wo2XaPm4+hqyMquM9qZ97POc+tUI5XwrMqzy24PyEZTnt1H6H9K6coCOleb+C9S82x067zzjy2+q//AFifyr0wcrjr71hDaxrU3uQ7RngdawPE+mJdWjblyrqVbiukIyMH86gvIRNaOpGeKtii7M+WdXsmsNQntmGCjEDPpWW3WvRfiTpBgvUvFTAb5G+vavPXUA1hJHrUp3VxqjJpQPWhaftqDouRSx7oiam8M6h/Z2sqjnEU3yN7HsaaRVC7i2SbhT5VOLi+oQqypTVSO6PUZuRmm265mFYOh+I4r60S3uHCXMY28/xj1retZo1YsXA4rx3CUHyyPuaeIhXpqdN7kzn5jTMVWn1KzgBMtxGn1YVmT+LtLgzifzD6ICapU5S2Qp4mlSXvyS+Zu0orkJ/HcI4gtXf3Y4rOn8bajIMRRxRfhmto4Sq+hwVM5wkNpX9EegZxTHnijGZJFQdyTivMJ/EGq3Gd97IB6J8o/SqLyyynMkjuf9ok1tHAv7TOCpxBH/l3B/M9On8Q6Vb533sZPop3fyrLuPHGnx58mOWY/TA/WuCxRW0cHTW+pwVM8xMvhSR1c/jy5bIgtET/AH2zWZceK9XnyBOIgeyKBWRijbXRGhSjtE86pjsVU+Kb/L8iSa+vLg/vrmV/qxqvjnPWpdtKErVWWxxtOWsnci20bamEdOCCncXIiHb7UoQ+lTYp2BnOBSuVypEIjOakVABTxTqCkhnl57UojAp4pQKQxY49xxXefDm7XSvEsCzgeRcEqkhP3Wx93+v51xdsn7wV6h4H0yzuIX+2QRyQkZYv/DjvnsR69qqJlV2PWlfjjn2qxG7AZyMHvWbakR28aLIZUCja5OSR2571cWUEY5yfWqOE0EcMOgJxVhCcDpx2rPhkGQCQPSrasT3oEWGUMOT+tRhRvwMj603cd3B5+vFSFMKMdKYHg/w41TzrS6s2wGhxMoHtwf0Jr2/T5vtWnROTk7dp9yK+avAeoDTvF1uJSPKnJif6HivoPwvMVgmtHb54m/lwf6fnXOtJG8tYm0wJP9KQ5HB71Iw2803qM4yBWhkcD480T7dp86beWBZT714FPGY5WRhgqcEV9WazbCeyLAdK+dfGulf2dr0u1cJL84/rWckduHn0OY6HrUyjgVERipAwrM77jitRXMQeM8VP2FI4+WhCZgOpDcZFBnuANvnyY9NxqzdR4lyO9Vyh3HNbLzOd36EJyxyxJPvSYqfy6TZTuRyEWKUCpNlG2i41AZil20/FGKRXKNC0u2ngUuKB2GhRQVGKdjigigQwCnAUYpcEUyRcUmOacBmlxQA3FAFOxRTAAPxpcUqjinYpDGAU8ClA9q1dI8O6trk3l6bp8902cEovA+p6Ck2luPcoQsUkBr1f4e3iFdhYYb2rNtfgl4rmtfNYWULdonn+b9AR+tW9G8D+LdAuC8+lyGLuY2D/AI8GlGpF9SKkHY9Ngl2gIyJDg7UAIww7Y/wq2oJGQc1iWNx9qsjFKMMBgg9QfWtW0uhcwK/Cv0kX+644I/P9CK2OBqxaHy/MOPXvVmKYBfmOAPXpVdWOe31qQpvAOcN/P60El1GBXcV4PpU0TK646c1QgaRF5XA7Lmp0k53AZpgf/9k=" alt="第 1 組把磁鐵放在水面上"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCADwAUADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDoy1IW4puc0dqwNAJpCSaXimk80hhmkJFBPvUZbnrQMcT70wtTWaoyxJoAkLCo2NITTS1IBfemk0hbtTC2KAH5phfFIXpmaQwkf5SDWfIcN2q83IqhOvz1cSJEZbjk1AbiSIkpIy/Q4qRjgVTnYha1RmalhrN5G+/zdxH97mtqLxuYyFubc49VNcnZP+7NRXLdapMVj0K28Uadd4CThGPZ+K0oZhcECJg+fQ5rySFsNXfeAU3vcOSeOKzq1XTi5I3w9FVZqLOwgiMOC7nd6CpXlZzhj8oqvNJi5C9gKJ5PLhLdK8iVWUndnvww8IK0UJcThcIvU9MUilVHXJ71RtyZx5hPU8fSpn+Tp0FRc0cCaRgOazL6+EKnHJPAAour0IuC1UdOH9o6oZCMxQc/VqNjSMdLm3YQG1sg8h/eyDJ9vakkOR1ps0jliWJxUBm3A4oWpLJGkC8VWmvAikFsVBc3QhQu5wBWDJdvcEu3C54FaJ2GoXOktL8ucZ4rTgl3cg1ydk7sQiA57mugtGKrzVxnrYxqQSNCaQLGTnpWDcXgJIB71JrmpCysS2fmc7QPeuVTUC5yT1qpy6GUI9To47rB5NPlvv3ZWsFLwN3qR7gFTzWXNY2USCDWJND8TwahGxCFgkg/2a9ziuEv9OiuY2yCoOfUV87ar+9hbPevWfhfq5v/AAukLtl4sofwrWhLXlZx4qmtJHNcYzSFqQOM5IqMt713HkEm7mmFjnrTSaSkUKWJpnrQSKQt60AIaaaCwqNn9qAFYims1NZqYWJpAKzZpuacqM3QZNOW3JPPX0FRKcY7s6aOFq1n7kWQkZ96cIiR6VKzRRxlsrkfj+vSs6bVY484fc3+yOn4muWeJtse7h8jctar+4umLBwWAqvLFD1ab24rDl1KWSbduOe245qWGeUqzkjPriud4qp0PYhkWGS95XNQWVvJ0uOaguNFaRcxTIx9M0+2vBHByE3Y9OaiW/ct8wB+nFCxlRBLIcNLZW+ZCunXFsCHjOPUciqFyMGt1b/a+GYj2605/IuV+eNGz6da6oY5faR5dfhxr+HL7zl14NeheAplWxmX+LfzXNSaTbux2MYyexrS0FpNIlkU/Oj9GHarrV4VIWTOCjluIw9VOcdDuWbNzSam+yzb6Vn2F8LmUjcCSOKvagN9mfpXnnc42dirp6s1pER3FWJ1KIc1X0WYNYqO6kip75/3ZpjtrY5DW7qRbgKn3ec1v+G4DDoyuPvSEsTXO6qnzbj3NddomF0WEH+7W0klBMx55e0cOlhlzI7KRVF5mihZlUsfart64AOK5/U7ySLZHGxUtycUqUOaSQVZqEXJlSaV70/O2FB6UyKPz51jj+6DjNRRRyTt5aHaCeTXQ6bYRwR5280npobuS5U0WLSAW8eFH1q5HkoT6VXll25A4FNiulW3l3H7oJqobnPO7OW8XXhl1BIFPyxjP4msWNjgVavt1zdyzNyXOfwqKOHHUUm7sajZEkUhBqxvJHWoljxUoHPNQx2K9yMxEGuz+EsxjlvYc8bg1cdcDIwK674XxkX144HQCtKfxIxrq8GR4NNIpScmkJG3O78K9M+fAnFJupCaYcscAZNIALA0xiTSHINAjd+g/Gk2lqy4U5Tdoq41iabgseOtTiFUXdIxx7cVWuL62jjI42+oOP1rnniIx2PXw+UVqr9/REy2ruC3AC9T6UpjiiOXPI/vcfp1rGl13YuyDOAOMcD8+tZsl5PLwZCB3APWuSWJbPosPktKm7tXfmdDcapbwjAbcfT/AOsKzZ9YlfKoML7/AOFZfeg8VzObZ7MKEIKyRLJcSSnLuW+pqFmzmg5pMc1HqbJWKp4c1ZikO3GagmXEntT4yaTNYoto3ydacrYUjg59aiQ/LTwalmySHZNODkd6YDS80gsWEu5U/iyPfmrMd8MZZePVT/Ss8Z6UYwetF2jOVNPc6LS9ShiulYyYz6iupmu45LQjcM49a813DptJPqK1rHUWUCKY8gcHNaxn0Z5GMwN/fgdLpEhjnmiPTO4Vo3Tb48etYVs0iyLKASp4q+97G0P3hkdq2PElF3MPWhtwg5x1PpXS6dJt06FfRa57UiJIGZe3NaNjfYtIjkH5elaOXupGTotTcyzckucVzV0WvNRYIDhPlrovN3HcQOTVCKOKCZ5SQCxJ61dOXKm0TUpKfxbEthYrBFufG6rpk2r6CqJvgTgdKhlvvl2g1F7ja0J7i5UAnNTaLarftM1wD5JGB7mqGkyWV3q6295IQvbB4J9DXWSWvkLtjULGOgHSr5WtzmlUj8KZw+radHZX7W4PXlc9xVHyCvY11OvWMd9CN4O5OjDqK5c3E1jIIr0Foz9ycDg/X0NS4sqM+4gQ56U7ZjnFWcxuAykHNNcgDFQzUoSjqa9E8BaebLTWlZcPNz+FcVpdi2q6zDbL93cCxHYV6vCI7KzAAwQMAe1a097nLWd1Y87JNN83aQ2M47U9k2rl2CD/AGjimPc2cX35s8dQMiu2VaMThoZbXr6qNvUe7ebIWVepzgUKmG5OCPSsy516NOIx+fH6VkXOszy8Bvl9Og/KuSeK7Hv4bIYrWq7nTS3VrbfecFh2HJ/+tWZc+IUGfJUce+T/AIVzzXDuCC3BqItyK5ZVZSPfo4GlSWiRoT6rPOcliB7nJqk8rO2SxP1qPqaXFY3O1RS2HZNOXpTM0oNBRJnpRnmmUueaAsOzS4po5p2etAEM4+6aIutPmwYyfSooXAOKRcWWFOFpwPNRJKh43U8c9CKTNkyQHpTgaYOlKKkY/HenAE9KZk4o3YpDCnbhuGBjHvTaD04oC3c39H1lVIhuDgdmq1qd1awyq6yL8x5wa5fzDsKgcE5puTnpWqqNaHn1MvpzlzHYLGstvuUiRGHUVasrCI22SCSo4welcrp2szacCoUSIf4T2rW03xTbpJIt44hDnKdxW0ZpnlV8HOlr0NGX5ECkkYNVdRMKWzADBxkHPeqr6/ZXs0nkS5jQ8sRjJ9qzL2+MzkAHj1qudRRz08LOq/dRPbSuYc81GWa5cxGbyT/tDrVNJnByrEVIbx8YfDj3GazjWs+ZHa8rjKNpMY0E1vJuyGIOQVOea7Xw74lW6hWyvmwwGFf1ripPIk9UPtUflzqd0UoPpzXU8YpK0keXLIXB3pS+89Qu7XdnbyCOKwJ7Ty5GSSMPE/DKeRWPp/jHUtPiENxEs8Y4G47T+da8PjDSrwbbqKSA+43D8xQqkGclXL69Ppcxr/Qbi0VrjSSZYhy1ueo+hrGtNSe+uxaRo4uSdpjI5Bru4Tb3LhrG8ikX034IqzBHYRah5kEcUt9jDygD5B9aqyZx2nF2asX/AA1okeiWhkmIN1IMuf7o9KTUNcDzFVwVXisnV9fSGMwRSc9z61jRXaynluKu1kZS1ZhT6szdGJPqT/n9KpPdSMOSfrVbNBJ9a829z9CUUh2/NISSaaKWkXYXmiijNAxcUUlLmgQUvSm55pM+tMY/NGcc0wHmp47SeTkLtHq1CVxOSQzzAOaY0rMpZRkDqRV6HTRnMr7j6dBVn+z1kjMZZUTHRatQuZSrJGC0hbg5pEdgTjvVm702azbDDKnofWoYwAelRazKTurjghEe7FICR0NTK3GO3pT2ij8tCrZJzkelS2WmRrO69elSrcqeoxUZipPLI7VO5qpFtXVuhFL+FUiCD6U5ZXU8GixamXM5pM1AtwO4p6yqehosy1JEmeM0hoHIz1oxSGJ/Kq90cGMn1IqxmoLrGI8+vFXT+I5MV/CbEs/9XIR3arRYkHJJJ96rWbKVk29AasYFFT4hYVp0kxVPpS5+XJOPam0hJxzUm9hxNKGIOc1H79KXdg0BykhkJ+UnNG2Nv4efaoS3zUobmmRykgiA+6+DVuC8uLdCiyuqt1A71T3Ypd/vTTaMp0YT0ki4LYXPzhyz+m7n8qljsrr+H8jxWeHB+tWI7+aEALM3HY8ito15Lc82tlNGpqlYx6SlP0orI9NAKBSe1HegYvSlpKQtQA6kJAFNJJ6cUmO5JNOwmyVI2lcBRwf0q+lnCqhmJJHvVOKZkTaoxmpkkZqtWRjNtk/3WPlxqPQgc0zZPITlmqSIqe/PpUqyEcY61VzG5CLchNzNUqXZjXGM1Y8kvEcLnNUpYZE6qaL9gVnuWku0u/3cqc9iaxpkAu3x2NXISVmUj1qCVf8ASX+prOTujWEeVkSjt71aEWbIuezVCAc1cjIbTpV7qc1mjVsqdOaeGqPNGaku48qhprQgjg5o/Gk3YphcYYiKjKkHrVjzKMq3UU7juQB2HQmni4YcEZpxjBPBphiNPRjUiVZkY46E+tVtUcxW6N/tUFT6VVv0Z7YDJwGzW1CKdRHBmVRrCza7FjSZvMjmPoRV/nrWXpDLAsm4HBweK01kR8bWBPvxRiIWqOxGU1lLCwuLnmkNOPHXikxmsNj1k09hMUzPNSYph6dKRVxyIWPBqYW59arqxXpVhJ/WgzbYpgYdMVGyMvUVOsynvTtwPHBqhKT6lTn0pO/WrexT1H5U1ogelBXMjQlsbG56psb1U4NUptCYEmCdW/2W4oTUXAAfa496sx30Lfeyh/Sq5u5y8jWxjy2FzCCXibA7jmqpb0rrIpRndG4JPXmo5rO1ucma3UH+8Bg/nTVmDlJHK4LDJNPVDjgVtS6DGfmt5iPZ+f1qq+nXFvy8ZZR3U5FVoiHMpCJmOAKetu27kVaQpnGMH6VNsNO5LmVFhwRhTU6W7FhUoVww64q1GUTk9aklyZFHCQSNuPenraKQdxINOlmc8INo9aTzh0Y72/urzTuTZjMywyjymLD0q2Zo2jHnIAfeqzmRhgusK+gOWqvJKsbbYvvHqzcmlzWGTrDE0u6ONjg/QUh0p5JWkaRVyenWmwTohO5zk+pq/G+Vzng1NrkynJFNtHAH/HwvPTinDSJ1hdQyndV0uCMYpfPYd6rlRHtZmPJpN0h+4Dn0NVpLWVPvKB+Na97e7Y8bgpPHWsz7VGOWyxHrUuKNY1Zvcr+VJjhCaYVYdQfxq2LqWVgscXXtW7p3h291BA3lNsxngZJ+g704w5nZCqYlUlebsctR24rtZfh9fyxh47WdM9mAJ/HFaGl/CueQh9QufLX+4nJx7+lW6E09jm/tXDcvNzHnYzngGtC00XU7xQ0FnNIp6EKa9nsfB+jaeFEVjEzAfecZJ/OthI0iG1QEUdABirWG7s82rnq2px+88at/h/rlwgZrURZ/vsBVPxF4Iv8ARNFkvbh4iikAhTk817oFUjrUF9pdtqdq1tdxJLC3VWrenRjBqR5tfNa1aDg9meB+FPC134jScW8iR+XjJY1uz/C7WEj3RyQSH+6GxXqumeH7DR94sLdLcSfex39KvmJ8dAfoaqdOM3zMzw2Y1sPBQi9EeGS+CfEdmjP9lLqoyRkNWbNY39sM3FhPFnuFOPyr35lZT8wxTHiV1w6q31rF0F0PRhnVT7SPnzzB/wA9Bnpg5U/rRlvQ/hzXs2q+ENI1ZW860RX/AL6DBrzrxJ4CvNGRrixd57dckj+ID8OtZSotHrYbNqdV2bszm8nPOacHyDVE3EucFj9DS/aW6YBrJwPXVQuh+aeJSD1qiLgd+KlWVWI2sKlqxopJl0TkdakWcHjH5VLZaNc3OHk/cxH+J+v5VsRR2GlruVQ8g/jk/pVKDe5jOtFaLc5orQCV7ml6mj2qDqsKszKe4PqKtQ6hIv8AHn2NVNtJtoE4GvHqCN99Me4qzHcK/wByTPsa58Ar0Jp6yMDzTuzJ0kbkkUcozNCp9xUDWA6wSlfY8iqUV7InCufoatJqAJHmJ+IpqRjKiNaO9jOAgf3FNZbg/ekVPoMmryXCPysoz/tU5TG4ZJNxJ6Y+YH/CqTuZODRkt5aEl2Mjdgx4qIzu/CDA9AMCtFtOgkOUJU+mcilSxWNgWQSAdQKVrmbdlqU7WyuL2XbECx7gdBWqPDRjjG+YCQ9utX4tStYoPLjiNs3sM1A+opGoMQMkvd5B/KtlGCWpxSq1pPRWMG7sZLRyJCp5psFw8WBnctX7hnupfMmYuffoKaqAdABWLtfQ6lN8vvE0b71yO9MuGdYiUGWHapBwBRjcaozvZmHN88mSGY9/aprfTpJzlI2P+6M11Vjo9nKA8s6sf7o4rWMUVvGVVUgiA+/mrVNbsxqYzl0iih4f03Srfb5u57kkZEiEAV6lp1nbWsA8tVDt1P8AntXkt5raJII7UkCNlJkPU89q7i38TWMiIUuEJwOC1bxlbRHh42jUqe+zryvPNGwU23mSeBWUg5AzT8c10rueA7p2Y3YKYYwTnFS49aYyZ70rAmQmIfwnFN8uQHg1Ltx2oyB160FXIyGAyRTCyr3NSFz3FISD/DmgdxnmBhycj3qJwP4elSmNW7UhjA6CkUmVyDUcsYkQqygg8YNWGU+lUtRvEsrYu7AH09anY2hdtJHivi7SI7LxFcxwgCMkMAO2a554CvrXZ69DNqWvyXBkAjKgE/0qC3gt7MHMCOx6OWOR+FcMt2feUG/ZR5tzBstCurvDEeUnqw6/QVuW1jZaWAdmZB/y0k5x9BTbi/CDIIHvWPc6i0hJySfU1LkbWvua11rJ52MceprGudRLH7xJPc1TeZ3Oc/jURGeTRq9ytFojXBxRnNHrRisjtuLR+FN/E0uTii47i0YpM0oNFyriEUAspypwaWkpiaQ7zyOSuT7VPDeFD8jEfWq2KQrmkQ4o1U1AMcSqD71ZSaJ+Uk2+xrAG5D8pxT1mYfeGfcU7szlTTOgOSPmUOvqOaZsjboSv61kw3sifdcg+hq2moA481AfccU+YwlQTLPlNnjBHtSj0C8+pFNSWKQZjkIPoakLuB8y7h69apNHPKi+gm3jqKUDA5oDI/Q7T6VXuVugmUAI9V5NXdGXI0y5EZJHEcSMzHsBk1twaFcyIsl9L5Uf93qT/AIVyNnfahY3Xm2sjKxGDkZrq9N8aGEYvLYZPV05/StaTh9o4MXCul+6RqR6VbQJuS3EangSOMsxqveWsS2zMIowY+d5GOR3q0niCzuEDWsglc9V6N+v9Kw9R1cwXDC6MSxHlBnn/AL57/jXYoRavdHhJ11OzTbOw0HWy9uhVsOANymunttRimGGwDXhsWtzWt4ZbdNyE5IJ5/wDrfSut0rxdFcgK5CyehODXP7RJ6HTWy9yV2tT04Sq4+VhijFcjb6tGWyshH1q6mqSdpcitFUPNlgpI6AnimE+1Y/8Aa8mM5BpDrEmOq0+dEfVZmwcelM6ZOKxX1eUH74qtNrEmMGTH6Ue0RUcHNnQs3GTgVWlvYIUJaUcds1xGpeKo4AUExlk/uoc4+prmbrVb+++9LsRjxGnX86zlXS0R6dDKJ1NZOyO51fxta2uYrf8Aey+3auMv9au9RkJlkO0nhRVFolt08y4cRj0PX/P61mXOrKMrbJgf3j3rnlUlLfQ97D4GjQ1irsvTXAjGWbb+NZdxqROQnA9TWfLctIxZ2LN71Czljz0qD0Eh8s7O3Un3NREE96XFFIoaOlGKU000CZLa6zZXbFYrlCQcYJxV4SA968kaBoz8rEY71dtNc1KxwEmLqP4X5FdcsEn8DPEoZ41pXh80eoBh607Oe9cZZeNUYBbqEoe7LyK6G01izu1BhuEb2zg1yToVIbo9uhjqFf4JamgRRkimiVTTsg1idq1FzSE0cUYoC4oPFLmmZpc0x3FNHakzS+4pjG7Rmj516H8KcKKBWATHPK/lViK7kH3W/Oq1JikS4mot+jcSxg+461PHJE3McoUnsaxcsO9KHwe6n1FO9jNwTN4g4+dQR6jmmNEpU4/WsuK8liPyOT9KtpqCn/WLj6cVSkYyoplWa0nD7iuRntziqtzDmTCZY+9bqSwyfdctRJapJy21h6MKd7mfJboYNrKbaXDDK9wOa0gkU65Qg+wqWe0RojGFEfpxxWf9huIzujYZHdWoTsZyp82pfjnvbZv3FxIo9Ccj9asLr2qxcmRX+vFUYpLpBiSPf796nUs55iK/UitFI5pUPItjxZqMY+aLdj/apT4yviQPs7fQN1qt5VuOZLmMH+6vJqSGKIFipMSgcO4wW/rT5yVhr7otpr2qTOC6LAnozZY/hRLc3N0DmRghOM5wDTo4reK286adIo/7z9T9F6n8aoXfiKOEkafDg9POl5P4DoKWr1ZpCnGLtFXLgso4I/MuZFgj9W4LfQVnXWvwwgpp8O31lkHP4CsW6vJLiQySytK57k5xVVmZs9s0r9jpUNfeJ7i7kuJC8sjSN7moDIx46A/rSKPm6UHrRfQ1sJijFLTS1SGwtNJ4pCTSUCbAkk0hpSagnuYoIy0jhQPU1STexnKairyOUkgBHSqslt6CtE8HBzTCARyRXpJs+ScU9zHeAjtUeHjbKMVI9OK2jEG7ContVPatFPuYyordEdn4i1GzIHm+Yg7PzXQ2HjO2chbmNoj6jkVzMln1wKrPbkdRUSpU57o6KWMxWH+GV15np1tqlrdLmKVX+hq0JVPfNeSo0sLbo3ZSPQ1qWninULQgO3mp6NXLPBPeDuevRz2G1aNvQ9IGDSnrXL2PjK0mwJ1MLfpW9BqEFwgaORXB9DmuOdKcN0e3QxVGur05XLNHIFNDg4pciszpHA0u4U2igY/g0lNz7Ypc0BcdRgGkBpc0FCFR2pPmXjtT+tGKAsAYe6n1q1DdTxjKtuFVMCjBBypI+lBDhc0xeeYuSGQj05qJrsZwSD9VqmJ5UGA2QfWmmQn+EZoI5bF77QmP4fypRdRA5YLjvhazi7Y4Tn61G0sgYFccU7Mhmw09q1qZIFdGTgl2Az9AKoSXLgjBUE++cVVa6lbuB71AcscscmqsRsWZrvceWMje/aqrOXzk8elFGKokb0oxSnrSE4oGFITRmkoJbDNNpc01mCjJpoltdRaY8ixgszACsrUvENrYgqp82T+6O31rkr/WbvUG+Z9qf3V6V1UsNKer0R5GKzSlQ92OrOj1LxPBb5jt8SyDuOg/GuVvNQur5900hI/ujpUAXNPCGvRhShT2PmMRi62KfvvQ6YjJPvSFVIIIBqUqKZjmuY9JIQKFGAKQinZooAjK1C0QParWM0hWncTM+S1B6VWe1IGa1itRmMGqUmjOUEzGaEjtRHLPbtuhkZCPQ4rVMAPaq8lrnkVanfcwdKzvEt2fiy+tsLMBMvuMGuisfFtlcgK7GFj2bp+dcU1sw7VC0RB6VlOhTn0sdtHMcVQ63XmeqQ3cUyBkdWHqDU4INeTwXd1aNuhmZPpW3ZeMrqDC3CCVfUcGuSeCktYu57FDPaUrKquU7+krEsfFVhd4Bk8tvR61450kGVYEHuOa5JU5Q+JHt0q9Osr05JkmaXdSAiioNhwf2pwYGo6WgdySkpoYilDjvRYdx1GKTIJ4paEMb3xUT1L3qN+tUZyIWplPamE1aMGJRSZoJoIA000pppOByaBNh2ppYAHJFVL7VLaxi3SyAe2eT+FcpqPiie5yluPLU/xdzW9OhKpstDzcVmFHD6SevY6TUNbtbAEO4L9lHJrk9R8Q3V8SqHyo/QdTWWd0jFnYsx6k04LxXpU6EIebPmMTmNbE6LRDMEnJ5qRUzTlSnqtatnFGA0Jin7cU4Cnhc9qm5olY3iwxScUjHI6YpuGBPOa57HoqQ6kIpATuIP6Uo60iwpMYp4oOM0AR0YpxAz0pOaYmMK0mw4p/fpRnigkrvCrdRTHgjMYUKQwPJz1/CrJ5pCtNNktJmbJbcnFVmtyM8VsFBnnpTJY4yMpuyT0I6fjVqTMpQT3MVkwatWup3lkQYZ3UDtnIqeS3U8kYqu9uc5XpV3UtGZKMqbvB2N6y8aSphbqLcP7y10Vh4gsb4gRzDd/dY4NectHjtTBuQ5UlSO4rnnhac9VoejRzfE0dJ+8j11ZA46inV5dZ65qFi+Y7hmHoxyK6Gx8bKxC3cO0/3l6flXJPBzjqtT3KGd0Kuk/dfmdjRVK31K2uAPLnRyRnhgatqykfhXI4tbnswnGa913FyRShjSED1pKRdx5YZzULsKkPSopKES9iJmpmaU9aacVqjnYvegnAqvPdRW8ZeRwqjqSa5vUvFijMdoNx/vHpWsKUqj0RxYjGUsPG82dDdX8FoheWQKB6muW1PxY8uY7RSo/vnrWDcXVxdyGSeQuT2J6VGF46V6FPDRhrLVny+KzarXvGl7q/EWSSWdy8rs7HkknNIq04LUir3rpueWoN6saq1IF46U4LgU7HFQ2apJCAU8LntQB7U4GgYmyjaafkilyc80Aa5ORj0703PPNW2tWGTgr6Z71XeFgSeazsaqZDtG7PINPb5e4FIy4Xg4pu0shDODkdaVjaMxwlycZBFKZUBAJ5PtUfbA7+lOwwxU2NFIeGB6HNKTzUHlIH3bPm9afuPp19aRVxxI9RTSVUckCm/Ieop3ynsMfTNACBgRkEGk3rnG4Zp+1V5CgfSozFH/cGf1piFOPWm/KajaAHoWX6GmCAg8yv7c0yNSZkB6DNMMfGMUoDdC7H8KWMfOcsce9MTIHhU54qF7XcOBg1bkjP8MjCodko6SA+xFNMhpdSi9uV7VEyY4xWhJ5gXOwH6U0pvXO3GarmMnTTKCtJE25GZSO461taZ4mubT5Z5GdOxPJFZ0kOB0qAx47U5KM1aSHSnVw8uak7HaWXjS1kfZMrRc/e7VvW2pW10gaGVHX2NeVMnoMU6Kea3OYpWQ+xxXNPBwfw6HqUM8r09Kquj13crLkEVG+OPWvPbXxbf20YRwsyju3WrZ8bykZW32t/vZrleDqJnrRzvCyjduz7WOsmmSMEsQMetc5qXimCANHb/vHHp0rm77WbzUGJllIUn7o6VRAzXZSwijrI8XFZ1Op7tBWXcs3mpXV+5M0hI7DsKrheaVRzUgXJrs0irI8L3pvmk7saEp6x5FSIoNPwAetQ2bKKQxUp4XI4p4XilC0ihmKeqkjjpShecdqkxgUAxAgpfLFOxxQF7k0ANEeacY6nSMseBVuGyZzk0WJbOleEEnI6dqpywkj5Yyf0rY8gF95yT/KmmLjgUmjBVDnJ7dtp/dEnHTrWezNvCtG2e4CkYNdeYiBxjFRvCQucAbvTrSNlUOWaOQqNoGfftTJHWEgO+Ca35bDc+7YM1WmsGYngH2xSsbRqGWuGGQQaDjnFTyWQVSvljB6laYYygwoxSsaqZH07UgAPTingY+lRbACSoOT6mpsac4/GPf3oIPY9KjO7B56UgkKkAjk9Bnk0WHzDvm7mkIOeBTtxI9KQt+NId7jctk5UfhSA56oRS568mkPI5J/CmICR6GkyoHNB46k004PGDQIdgHp0NIQMYpuOCM4o28UybilARVd7ZyeG/SrBH50o3dTzT2Jepnm1lPJIFMktXC5xmtI5yeD+NI4YjG2qUmQ4IxjbyYztOKaYyvUVuLEWyNoqCW2U5yoGPSrUzB0kZO2lWNmOAKtNb88UqxlOhwaq5n7MFs1SLfI2PQVEHA6dKdKsjnc7lzTDE45xSuUlYUydsUCQdxUZFGDnoaB3ZZSVVUEnNTo6N3qjjA571Nb7VY560rAmWcc8GngHFM6sAO9WIoWc0DuMCEngVahtC56VatrMkjg8+1bNrYdMrRYlyKVtYjA4P5VqW9hnBFX4LMDA28VqQWoAAwKdjJyP/9k=" alt="第 2 組把磁鐵放在水面上"><img src="data:image/jpeg;base64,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" alt="第 3 組把磁鐵放在水面上"><img src="data:image/jpeg;base64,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" alt="第 4 組把磁鐵放在水面上"></div>
+      <p class="note" style="text-align:center">分組實驗：讓磁鐵浮在水面</p>
+      <button class="guess" data-o="北方,南方,東方,西方">N 極會停在哪裡？我猜：<b>？</b></button>
+      <div class="msg" id="freeMsg">先猜，再按「轉一下再放手」。</div>
+      <p style="margin-top:.6rem">停下來後，比一比：</p>
+      <p class="big">磁鐵的 <span class="n">N 極</span> 停在哪裡？<br>跟指北針的指北端一樣嗎？</p>
+      <p class="note" style="margin-top:.6rem">老師示範：強力磁鐵豎立在桌面，再看一次。磁鐵會夾手，也要遠離手機和卡片。</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="g2">
+  <h2>看指北針，判斷磁鐵的 N&nbsp;極、S&nbsp;極</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.6">
+      <div class="stage"><svg id="judgeSvg" viewBox="0 0 760 420" aria-label="判斷磁鐵的磁極"></svg></div>
+      <div style="display:flex; gap:.6rem; align-items:center; justify-content:center">
+        <span class="note">點磁鐵的一端：這端是 N 極</span>
+        <button class="btn ghost" id="nextQ">換一題</button>
+      </div>
+    </div>
+    <div class="panel grow col" style="justify-content:center">
+      <p class="tag2" style="align-self:flex-start">判斷方法</p>
+      <p class="big" style="margin-top:.3rem">1 先看指北針：北在哪一邊？</p>
+      <p class="big">2 磁鐵靠北的那端是 <span class="n">N 極</span></p>
+      <p class="big">3 另一端是 <span class="s">S 極</span></p>
+      <div class="msg" id="judgeMsg" style="margin-top:.6rem">指北針轉了方向，看清楚「北」在哪裡。</div>
+      <p class="note">答對 <span class="score" id="score">0</span> 題</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="g3">
+  <h2>看不見的磁鐵，也能用指北針推論出來</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.6">
+      <div class="stage"><svg id="hideSvg" viewBox="0 0 760 420" aria-label="紙下藏著磁鐵，點紙放指北針"></svg></div>
+      <div style="display:flex; gap:.5rem; align-items:center; justify-content:center; flex-wrap:wrap">
+        <button class="btn" id="revealBtn">掀開紙</button>
+        <button class="btn ghost" id="newHide">再藏一次</button>
+        <span class="note">點紙上任何地方，放一個指北針</span>
+      </div>
+    </div>
+    <div class="panel grow col" style="justify-content:center">
+      <p class="big">紙下面藏了一根磁鐵。</p>
+      <p style="margin-top:.4rem">在紙上放幾個指北針，看紅色指北端都朝哪裡轉。</p>
+      <p style="margin-top:.4rem">推論：<span class="n">N 極</span>在哪一邊？<span class="s">S 極</span>在哪一邊？說出理由再掀開。</p>
+      <p class="note" style="margin-top:.6rem">提示：指北端是 N 極，會被 S 極吸過去、被 N 極推開。</p>
+      <p class="note" style="margin-top:.6rem; color:var(--key); font-weight:800">科學家也是這樣，從指北針推論出地球的磁性。</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="g4">
+  <h2>地球本身就像一個大磁鐵，稱為「地磁」</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.3">
+      <div class="stage"><svg id="earthSvg" viewBox="0 0 640 460" aria-label="地球與地磁，點地球周圍放指北針"></svg></div>
+      <div style="display:flex; gap:.5rem; align-items:center; justify-content:center; flex-wrap:wrap">
+        <button class="btn" id="magToggle">顯示假想的磁鐵</button>
+        <button class="btn ghost" id="lineToggle">顯示磁力線</button>
+        <button class="btn ghost" id="clearEarth">清掉指北針</button>
+      </div>
+    </div>
+    <div class="panel grow col" style="justify-content:center">
+      <p class="note">點地球周圍，在那裡的地面放一個指北針：它們都指向哪裡？</p>
+      <p class="big" style="margin-top:.4rem">地磁的 <span class="n">N 極</span>靠近地球的<b>南極</b>，<br><span class="s">S 極</span>靠近地球的<b>北極</b>。</p>
+      <p style="margin-top:.5rem">指針 <span class="n">N 極</span>被地磁的 <span class="s">S 極</span>吸引而指向北方；<br>指針 <span class="s">S 極</span>被地磁的 <span class="n">N 極</span>吸引而指向南方。</p>
+      <p class="note" style="margin-top:.5rem">「地球裡有一根大磁鐵」是科學家用來解釋現象的比喻。</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="e1">
+  <h2>通電後，指針的 N 極往東偏還是往西偏？</h2>
+  <div class="row">
+    <div class="panel grow col" style="flex:1.35">
+      <div class="stage">
+        <svg id="top" viewBox="0 0 600 440" role="img" aria-label="俯視圖：指北針與電線">
+          <g id="wireBelow"></g>
+          <g id="compass" transform="translate(230 220)">
+            <circle r="132" fill="#D9D4C7" stroke="#46525E" stroke-width="3"/>
+            <circle r="120" fill="#fff" stroke="#46525E" stroke-width="2"/>
+            <text x="34" y="-82" font-size="30" font-weight="800" fill="#46525E" text-anchor="middle">北</text>
+            <text x="34" y="104" font-size="30" font-weight="800" fill="#46525E" text-anchor="middle">南</text>
+            <text x="90" y="11" font-size="30" font-weight="800" fill="#46525E" text-anchor="middle">東</text>
+            <text x="-90" y="11" font-size="30" font-weight="800" fill="#46525E" text-anchor="middle">西</text>
+            <g id="needle">
+              <polygon points="0,-82 13,0 -13,0" fill="#C8372D" stroke="#46525E" stroke-width="1.5"/>
+              <polygon points="0,82 13,0 -13,0" fill="#fff" stroke="#46525E" stroke-width="1.5"/>
+              <circle r="7" fill="#46525E"/>
+            </g>
+          </g>
+          <g id="wireAbove"></g>
+          <g id="battery"></g>
+          <g id="curArrow"></g>
+        </svg>
+      </div>
+      <p class="note" id="legend">黑線＝電線（虛線表示在指北針底下）　綠色箭頭＝電流方向　上方是北</p>
+    </div>
+    <div class="panel col" style="flex:1; min-width:0">
+      <div class="inl"><div class="lbl">電線位置</div>
+        <div class="seg" id="posSeg"><button class="on" data-v="上">上方</button><button data-v="下">下方</button></div>
+      </div>
+      <div class="inl"><div class="lbl">電流方向</div>
+        <div class="seg" id="curSeg"><button class="on" data-v="甲">正極朝北</button><button data-v="乙">正極朝南</button></div>
+      </div>
+      <svg class="side" id="side" viewBox="0 0 300 90" role="img" aria-label="側面看"></svg>
+      <button class="power" id="power">通電 3 秒</button>
+      <div class="msg" id="msg">先預測，再按「通電 3 秒」。</div>
+      <table class="rec" id="recE">
+        <tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+        <tr><th>位置</th><td>上</td><td>上</td><td>下</td><td>下</td></tr>
+        <tr><th>正極</th><td>朝北</td><td>朝南</td><td>朝北</td><td>朝南</td></tr>
+        <tr><th>預測</th><td class="pred" role="button" tabindex="0">？</td><td class="pred" role="button" tabindex="0">？</td><td class="pred" role="button" tabindex="0">？</td><td class="pred" role="button" tabindex="0">？</td></tr>
+        <tr><th>觀察</th><td class="obs"></td><td class="obs"></td><td class="obs"></td><td class="obs"></td></tr>
+      </table>
+      <p class="note">點「預測」格選東、西。只通電 3&nbsp;秒，電線會發燙。<br><b>做完說說看：改了什麼，偏轉方向就相反？</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="c1">
+  <h2>通電的電線繞成很多圈，也有磁性嗎？</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <h3>每組材料</h3>
+      <ul class="list lg">
+        <li>吸管 2&nbsp;段（每段約&nbsp;8&nbsp;公分）</li>
+        <li>紅色、黑色奇異筆（標示吸管兩端）</li>
+        <li>漆包線 2&nbsp;段、砂紙 1&nbsp;小張</li>
+        <li>電池盒（附紅、黑導線）和電池</li>
+        <li>透明膠帶、剪刀</li>
+        <li>指北針 1&nbsp;個、迴紋針一把</li>
+        <li>收納袋 1&nbsp;個（寫班級和組別）</li>
+      </ul>
+    </div>
+    <div class="panel grow col">
+      <h3>要繞兩個線圈</h3>
+      <ul class="list lg">
+        <li><b class="key">80&nbsp;圈</b>先繞，後面每個實驗都用到</li>
+        <li><b class="key">40&nbsp;圈</b>一起繞好，比圈數時才用</li>
+        <li>兩個都朝<b class="key">同一個方向</b>繞，不可以反繞</li>
+      </ul>
+      <h3 style="margin-top:.4rem">漆包線是什麼？</h3>
+      <p class="mid">裡面是會導電的金屬，外面包一層<b class="key">不導電的漆</b>。要接電池的地方，先把漆<b class="key">磨掉</b>。</p>
+      <p class="warn" style="margin-top:auto">電池最後才裝。通電 3&nbsp;秒就拿出來，線圈會發燙，不要握著。</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="c2">
+  <div class="stepnav" style="margin-bottom:.4rem">
+    <h2 style="margin:0 .6rem 0 0">繞線圈</h2>
+    <div class="seg" id="stepSeg" data-ink-sub>
+      <button class="on" data-s="0">1</button><button data-s="1">2</button><button data-s="2">3</button><button data-s="3">4</button><button data-s="4">5</button><button data-s="5">6</button><button data-s="6">7</button>
+    </div>
+    <span class="zhint">滾輪或兩指縮放圖</span><button class="btn ghost" id="zReset" hidden>還原大小</button>
+  </div>
+  <div class="row">
+    <div class="panel grow stage" id="stepFig"></div>
+    <div class="panel col steptext" style="flex:0 0 38%" id="stepText"></div>
+  </div>
+</section>
+
+<section class="page" id="c3">
+  <h2>通電試試看</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <div class="lbl">試驗 1</div>
+      <p class="q">把線圈放在指北針旁邊，裝上電池通電。指針會偏轉嗎？</p><button class="guess" data-o="會,不會">我猜：<b>？</b></button>
+      <div class="lbl" style="margin-top:.4rem">試驗 2</div>
+      <p class="q">通電的線圈靠近迴紋針，吸得起來嗎？</p><button class="guess" data-o="吸得起,吸不起">我猜：<b>？</b></button>
+      <div style="display:flex; gap:.6rem; align-items:center; margin-top:auto; flex-wrap:wrap">
+        <button class="timer" data-x>通電計時 3&nbsp;秒</button>
+        <span class="note" data-y>時間到就把電池拿出來。</span>
+      </div>
+    </div>
+    <div class="panel grow col ans">
+      <div class="lbl">看到什麼？（點底線看答案）</div>
+      <p>指針<span class="blank">會偏轉</span>。</p>
+      <p>迴紋針<span class="blank">吸不起來</span>。</p>
+      <p>通電的線圈有<span class="blank">磁性</span>，但是磁力<span class="blank">很弱</span>。</p>
+      <div class="tip" style="margin-top:auto; font-size:1.1rem"><b>想一想：</b>要怎麼做，才能讓線圈吸起迴紋針？</div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="k2">
+  <h2>線圈的磁力很弱，放進棒子會變強嗎？</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <div class="seg" id="rodSeg"><button class="on" data-r="wood">木棒</button><button data-r="al">鋁棒</button><button data-r="fe">鐵棒</button>
+        <button class="btn ghost" id="rodShow" style="margin-left:auto">看參考結果</button></div>
+      <div class="stage" id="rodFig"></div>
+      <div class="msg" id="rodMsg">先預測，再動手試。</div>
+    </div>
+    <div class="panel col" style="flex:0 0 46%">
+      <ol class="list"><li>先預測：三種棒子，哪一種吸得起迴紋針？</li><li>棒子放進線圈，靠近迴紋針堆，通電</li><li>數一數吸起幾個，拿出電池，再換下一支</li></ol>
+      <table class="rec" id="recK">
+        <tr><th></th><th>預測</th><th>吸起幾個</th></tr>
+        <tr><td>木棒</td><td><button class="pre">？</button></td><td class="cnt"><button aria-label="木棒減一">−</button><b>0</b><button aria-label="木棒加一">＋</button></td></tr>
+        <tr><td>鋁棒</td><td><button class="pre">？</button></td><td class="cnt"><button aria-label="鋁棒減一">−</button><b>0</b><button aria-label="鋁棒加一">＋</button></td></tr>
+        <tr><td>鐵棒</td><td><button class="pre">？</button></td><td class="cnt"><button aria-label="鐵棒減一">−</button><b>0</b><button aria-label="鐵棒加一">＋</button></td></tr>
+      </table>
+      <div class="tbar"><button class="timer">通電計時 3&nbsp;秒</button><span class="note">時間到就拿出電池。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="k3">
+  <h2>拿出電池，還吸得住嗎？</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <p class="q"><span class="k">1</span>放進鐵棒，通電，吸起迴紋針。</p>
+      <p class="q"><span class="k">2</span>拿出電池，看迴紋針有沒有掉下來。</p><button class="guess" data-o="會掉下來,還吸得住">我猜：<b>？</b></button>
+      <p class="q"><span class="k">3</span>等一段時間，不裝電池，再靠近迴紋針一次。</p>
+      <div class="tip" style="margin-top:auto">剛拿出電池時，可能還有一兩個迴紋針沒掉，等一下再試一次。</div>
+    </div>
+    <div class="panel grow col ans">
+      <div class="lbl">發現了什麼？（點底線看答案）</div>
+      <p>放進<span class="blank">鐵棒</span>，吸起的迴紋針最多，<span class="nw">表示磁力<span class="blank">比較強</span>。</span></p>
+      <p>通電線圈裡放進鐵棒，就是一種<span class="blank">電磁鐵</span>。</p>
+      <p>不通電一段時間後，磁性會<span class="blank">消失</span>。</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="k4">
+  <h2>電磁鐵也有 N 極、S 極嗎？</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <div class="seg" id="dirSeg"><button class="on" data-d="0"><span class="nw">第一次：紅端接＋</span></button><button data-d="1"><span class="nw">第二次：兩端互換</span></button>
+        <button class="btn ghost" id="polShow" style="margin-left:auto">看參考結果</button></div>
+      <div class="stage" id="polFig"></div>
+      <div class="msg" id="polMsg">先畫出你看到的指針方向，再看參考結果。</div>
+    </div>
+    <div class="panel col" style="flex:0 0 38%">
+      <ol class="list">
+        <li>線圈兩端朝東、西，鐵棒留在裡面，<span class="nw">兩端各放一個指北針</span></li>
+        <li>通電，看兩個指針的紅色端（N&nbsp;極）指向哪裡</li>
+        <li>拿出電池，把接線圈兩端的電線<b class="key">互換</b>，再看一次</li>
+      </ol>
+      <p class="tip">指針的 N&nbsp;極，會被電磁鐵的<span class="blank">S 極</span>吸引。</p>
+      <p class="warn">換線之前，先拿出電池！</p>
+      <div class="tbar"><button class="timer">通電計時 3&nbsp;秒</button><span class="note">時間到就拿出電池。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="k5">
+  <h2>各組的紅端是什麼極？</h2>
+  <div class="row" style="flex-direction:column">
+    <div class="panel col">
+      <div class="gpw"><table class="rec gp" id="gp"></table></div>
+      <div class="tbar"><span class="note">點「？」填 N 或 S，再點一次可以改。</span><span class="seg" style="margin-left:auto"><button id="gMinus">少一組</button><button id="gPlus">多一組</button></span></div>
+    </div>
+    <div class="panel grow col ans">
+      <p>電線兩端互換，<span class="blank">電流方向</span>就改變了。</p>
+      <p>電流方向改變，<span class="nw">N&nbsp;極和 S&nbsp;極會<span class="blank">互換</span>。</span></p>
+      <p class="tip" style="font-size:1rem">第一次的結果和別組不一樣？看看線圈繞的方向是不是相同。</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="k6">
+  <h2>電磁鐵和磁鐵，比一比</h2>
+  <div class="row">
+    <div class="panel grow col ans">
+      <h3>一樣的地方</h3>
+      <p>都有<span class="blank">N 極</span>和<span class="blank">S 極</span>。</p>
+      <p>同極<span class="blank">相斥</span>，異極<span class="blank">相吸</span>。</p>
+      <p>都可以吸引<span class="blank">迴紋針</span>。</p>
+    </div>
+    <div class="panel grow col ans">
+      <h3>不一樣的地方</h3>
+      <p>電磁鐵要<span class="blank">通電</span>才有磁性。</p>
+      <p>電流方向改變，電磁鐵的<span class="blank">N 極和 S 極</span>會跟著改變。</p>
+    </div>
+  </div>
+  <p class="note" style="margin:.5rem 0 0">先說說看，再點底線看答案，然後寫習作&nbsp;45～46&nbsp;頁。</p>
+</section>
+
+<section class="page" id="r1">
+  <h2>先複習：線圈和電磁鐵</h2>
+  <div class="row">
+    <div class="panel grow col ans"><div class="stage" id="r1a"></div><p>通電的線圈有<b class="key">磁性</b>，<span class="nw">但是磁力<b class="key">很弱</b>。</span></p></div>
+    <div class="panel grow col ans"><div class="stage" id="r1b"></div><p>放進<b class="key">鐵棒</b>，磁力變<b class="key">強</b>了，<span class="nw">這就是<b class="key">電磁鐵</b>。</span></p></div>
+  </div>
+  <div class="tip" style="margin-top:.6rem; font-size:1.3rem"><b>今天要找：</b>想讓電磁鐵吸起<b class="key">更多</b>迴紋針，<span class="nw">可以改哪裡？</span></div>
+</section>
+
+<section class="page xp" id="x1"><span class="sub" data-ink-sub><i class="on"></i></span>
+  <h2 id="x1h"></h2>
+  <div class="row">
+    <div class="panel grow col"><div class="lbl" id="x1l"></div><div class="stage" id="x1f"></div></div>
+    <div class="panel col ans" style="flex:0 0 52%" id="x1t"></div>
+  </div>
+</section>
+
+<section class="page xp" id="x2"><span class="sub" data-ink-sub><i class="on"></i></span>
+  <h2 id="x2h">只改一項，其他都要一樣</h2>
+  <div class="seg" id="vSeg" data-ink-sub style="margin-bottom:.5rem"><button class="on" data-v="0">分一分</button><button data-v="1">A、B 對照表</button><button data-v="2">這樣比，公平嗎？</button></div>
+  <div class="row" data-w="0">
+    <div class="panel grow col">
+      <div class="vars" id="vars"></div>
+      <div class="tbar"><button class="btn" id="vChk">檢查</button><button class="btn ghost" id="vClr">重來</button></div>
+      <div class="msg" id="vMsg"></div>
+    </div>
+    <div class="col" style="flex:0 0 42%; justify-content:space-between">
+      <div class="box2 chg"><h3>操作變因：要改變的</h3><p>想知道它有沒有影響，所以<b class="key">故意改變</b>它。<br>一次只能有<span class="blank">一</span>個。</p></div>
+      <div class="box2 same"><h3>控制變因：要一樣的</h3><p>其他會影響結果的，A 和 B 都要<span class="blank">保持相同</span>。</p></div>
+      <div class="tip"><b>要看的結果：</b>吸起幾個迴紋針。</div>
+    </div>
+  </div>
+  <div class="row" data-w="1">
+    <div class="panel grow col"><table class="cmp" id="cmpT"></table>
+      <div class="tbar"><button class="btn" id="cmpBtn">看 A、B 要怎麼設定</button></div></div>
+    <div class="col" style="flex:0 0 30%">
+      <div class="box2 chg"><h3>操作變因</h3><p>A 和 B 不一樣</p></div>
+      <div class="box2 same"><h3>控制變因</h3><p>A 和 B 都一樣</p></div>
+    </div>
+  </div>
+  <div class="row" data-w="2">
+    <div class="panel grow col" id="fair"></div>
+  </div>
+</section>
+
+<section class="page xp" id="x4"><span class="sub" data-ink-sub><i class="on"></i></span>
+  <h2 id="x4h">動手前，先看注意事項</h2>
+  <div class="row">
+    <div class="panel col" style="flex:0 0 40%"><h3 style="color:var(--bad)">安全</h3><ol class="list" id="safe"></ol></div>
+    <div class="panel grow col"><h3>遇到狀況怎麼辦？</h3><table class="fix sm" id="fixT"></table></div>
+  </div>
+</section>
+
+<section class="page xp" id="x3"><span class="sub" data-ink-sub><i class="on"></i></span>
+  <h2 id="x3h"></h2>
+  <div class="row">
+    <div class="panel grow col">
+      <div class="seg" id="stSeg" data-ink-sub></div>
+      <div class="stage" id="stFig"></div>
+    </div>
+    <div class="panel col" style="flex:0 0 45%">
+      <div id="stTxt"></div>
+      <div class="tbar"><button class="timer">通電計時 3&nbsp;秒</button><span class="note">時間到就拿出電池。</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page xp" id="x5"><span class="sub" data-ink-sub><i class="on"></i></span>
+  <h2 id="x5h">怎麼記錄？</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <div class="seg" id="hwSeg" data-ink-sub><button class="on" data-h="0">1 六件事</button><button data-h="1">2 記三次</button><button data-h="2">3 算平均</button><button data-h="3">4 長條圖</button><button data-h="4">5 讀圖表</button></div>
+      <div class="note" id="hwB">課本 112 頁的例子：改變線圈的圈數</div>
+      <div id="hwL" class="col" style="flex:1"></div>
+    </div>
+    <div class="panel col" style="flex:0 0 42%"><div id="hwR"></div><p class="tip" style="margin-top:auto" id="hwN"></p></div>
+  </div>
+</section>
+
+<section class="page xp" id="x6"><span class="sub" data-ink-sub><i class="on"></i></span>
+  <h2 id="x6h">記錄，看長條圖</h2>
+  <div class="row">
+    <div class="panel col" style="flex:0 0 52%">
+      <table class="rec" id="dat"></table>
+      <div class="pad" id="pad"></div>
+      <div class="tbar"><button class="btn" id="avgBtn">算出平均</button><button class="btn ghost" id="exBtn">看課本的例子</button></div>
+    </div>
+    <div class="panel grow col">
+      <div class="lbl" id="chT"></div>
+      <div class="stage" id="chart"></div>
+      <div class="msg" id="cMsg"></div>
+    </div>
+  </div>
+</section>
+
+<section class="page xp" id="x7"><span class="sub" data-ink-sub><i class="on"></i></span>
+  <h2 id="x7h"></h2>
+  <div class="row">
+    <div class="panel grow col">
+      <div class="lbl">各組的平均（用筆寫）</div>
+      <table class="gt" id="gt"></table>
+      <p class="q" style="margin-top:.5rem">每一組的數字都一樣嗎？</p>
+      <p class="q">A、B 哪一個多，各組的結果一樣嗎？</p>
+    </div>
+    <div class="panel col ans" style="flex:0 0 52%" id="x7t"></div>
+  </div>
+</section>
+
+<section class="page" id="fix"><span class="sub" data-ink-sub><i class="on"></i></span>
+  <h2>卡住了？先查這裡</h2>
+  <div class="row">
+    <div class="panel grow" style="overflow:auto">
+      <table class="fix">
+        <tr><th>狀況</th><th>怎麼辦</th></tr>
+        <tr><td>指針不動、吸不起來</td><td>線頭再磨亮；接頭扭緊；換一個電池</td></tr>
+        <tr><td>指針只動一點點</td><td>有一段繞反了，照同一個方向重繞；圈數不夠就補足</td></tr>
+        <tr><td>指針一直指向線圈</td><td>線圈轉成橫的，讓兩端朝東、西，再通電</td></tr>
+        <tr><td>N、S 極和別組相反</td><td>看紅端是不是接＋，繞的方向是不是一樣</td></tr>
+        <tr><td>拿出電池還吸得住</td><td>等一段時間再試，鐵棒可能留有一點磁性</td></tr>
+        <tr><td>棒子放不進去</td><td>吸管壓扁了，用手指輕輕捏圓，不要硬塞</td></tr>
+        <tr><td>線圈散開、線斷了</td><td>用膠帶纏住兩端；斷口磨掉漆，扭緊再包膠帶</td></tr>
+      </table>
+    </div>
+    <div class="panel col" style="flex:0 0 31%">
+      <h3 style="color:var(--bad)">安全</h3>
+      <ul class="list lg">
+        <li>通電 3&nbsp;秒就拿出電池</li>
+        <li>線圈很燙，先拿出電池，放涼再碰</li>
+        <li>換棒子、換線，都先拿出電池</li>
+        <li>線頭很尖，不要對著人</li>
+        <li>磨下來的漆屑不要用嘴吹</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="tidy"><span class="sub" data-ink-sub><i class="on"></i></span>
+  <h2>收拾</h2>
+  <div class="row">
+    <div class="panel grow col">
+      <ol class="list xl">
+        <li>先<b class="key">拿出電池</b>，電池和電池盒分開收</li>
+        <li>線圈裡有鐵棒的，抽出來放回盒子</li>
+        <li>線圈放回收納袋，<b class="key">不要拆</b></li>
+        <li>迴紋針、線頭撿乾淨，桌面擦一擦</li>
+        <li>洗手</li>
+      </ol>
+    </div>
+    <div class="panel col" style="flex:0 0 42%">
+      <h3>線圈下次還要用</h3>
+      <p class="mid">黑端旁貼紙膠帶，寫上組別和圈數，例如<span class="nw">「第 1 組 80」。</span></p>
+      <p class="mid">吸管兩端的紅、黑記號不要擦掉，判斷 N&nbsp;極、S&nbsp;極會用到。</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="note"><span class="sub" data-ink-sub><i class="on"></i></span>
+  <div class="bar2"><h2 id="nT">筆記</h2><div class="seg" id="nSeg"></div>
+    <div class="seg" style="margin-left:auto"><button id="hideAll">全部遮住</button><button id="showAll">全部顯示</button></div></div>
+  <div class="notes" id="nBox"></div>
+</section>
+
+<section class="page" id="teach">
+  <div class="bar2"><h2>給老師</h2><div class="seg" id="tSeg" data-ink-sub><button class="on" data-v="0">怎麼安排</button><button data-v="1">節數與器材</button><button data-v="2">操作與列印</button></div></div>
+  <div class="panel grow" data-t="0" style="overflow:auto">
+    <table class="fix">
+      <tr><th></th><th>老師做什麼</th><th>這份教材用得到的地方</th></tr>
+      <tr><td>實驗前</td><td>先試做、備好器材；說明步驟和安全；請學生先預測，確認只改變哪一項</td><td>「我猜」按鈕、變因分類、注意事項</td></tr>
+      <tr><td>實驗中</td><td>學生自己操作，先估再量，寫下單位；三次差太多就重做</td><td>步驟圖、通電計時、紀錄表的「我估計」</td></tr>
+      <tr><td>實驗後</td><td>比較預測和結果，用數據說明原因；最後收拾、洗手</td><td>平均和長條圖、讀圖表、結論、收拾</td></tr>
+    </table>
+    <h3 style="margin-top:.7rem">學生容易弄混的地方</h3>
+    <table class="fix">
+      <tr><td>操作變因和控制變因</td><td>實驗一改電池，實驗二改圈數。同一樣東西換了實驗，角色也跟著換，可以請學生說說看。</td></tr>
+      <tr><td>以為取平均就沒有誤差</td><td>「怎麼記錄」第 3 步：平均比較可靠，三次的差異仍然存在。</td></tr>
+      <tr><td>以為線圈吸不起東西就沒有磁性</td><td>「繞線圈」的通電試試看：指針會偏轉，表示有磁性。</td></tr>
+    </table>
+  </div>
+  <div class="panel grow" data-t="1" style="overflow:auto">
+    <table class="fix">
+      <tr><th>活動</th><th>節數</th><th>每組器材</th></tr>
+      <tr><td>指北針的指針</td><td>1</td><td>指北針、長條磁鐵</td></tr>
+      <tr><td>認識地磁</td><td>2</td><td>長條磁鐵、水盆、塑膠圓盤、指北針；強力磁鐵由老師示範</td></tr>
+      <tr><td>通電的電線</td><td>1</td><td>電線、電池盒、電池、指北針</td></tr>
+      <tr><td>繞線圈</td><td>1</td><td>吸管、漆包線、砂紙、奇異筆、膠帶、電池盒、電池</td></tr>
+      <tr><td>做電磁鐵</td><td>2</td><td>80 圈線圈、木棒、鋁棒、鐵棒、迴紋針、指北針 2 個</td></tr>
+      <tr><td>實驗一　電池</td><td>1</td><td>80 圈線圈、鐵棒、同樣新的電池 2 個、可串聯的電池盒、迴紋針、空盤</td></tr>
+      <tr><td>實驗二　圈數</td><td>1</td><td>40 圈和 80 圈線圈、鐵棒、電池 1 個、迴紋針、空盤</td></tr>
+    </table>
+    <p class="mid" style="margin-top:.5rem">節數是實際上課的安排，可以依班級調整。40 圈和 80 圈要繞在同樣長度的吸管上。</p>
+    <p class="mid">漆包線長度＝吸管一圈的長度×圈數，再加兩端各 10 公分；先用自己的吸管試繞一個。</p>
+    <p class="mid">線圈直接接電池等於短路，會發燙、很耗電，所以每次只通電 3 秒。</p>
+  </div>
+  <div class="panel grow" data-t="2" style="overflow:auto">
+    <ul class="list lg">
+      <li>電腦、平板、手機都能開，不用安裝、不用登入。</li>
+      <li>下方工具列可以在畫面上寫字，每一頁、每一步分開保存；重新整理或關掉網頁就清空。</li>
+      <li>要按畫面上的按鈕，用筆輕點也可以，不必切回「點選」。</li>
+      <li>手機畫面小，沒有寫字工具列，適合學生自己看步驟。</li>
+      <li>點橘色底線會出現答案。上課先讓學生說，再點開。</li>
+      <li>實驗一可以在「步驟 1」改成比 2 個和 3 個電池。</li>
+    </ul>
+    <div class="prt"><b>可以列印的圖</b><span>通電的電線，四種組合</span><a class="btn ghost" href="images/ec42_q.png" target="_blank" rel="noopener">題目</a><a class="btn ghost" href="images/ec42_a.png" target="_blank" rel="noopener">答案</a></div>
+    <p class="mid"><b>範圍：</b>4-1、4-2（課本 100～113 頁），不包含 4-3。</p>
+    <p class="mid"><b>來源：</b>依翰林版六上自然編寫，課本和習作內容的著作權屬原出版社。圖是自己畫的，照片是上課時拍的。</p>
+  </div>
+</section>
+
+</main>
+<script>
+document.querySelectorAll('.fix').forEach(t=>{const h=[...t.querySelectorAll('th')].map(x=>x.textContent);t.querySelectorAll('tr').forEach(r=>{if(r.querySelector('th'))r.classList.add('hd');else r.querySelectorAll('td').forEach((c,i)=>{if(i>0&&h[i])c.dataset.label=h[i]})})});
+/* ===== 指北針的指針、磁力線 ===== */
+(()=>{
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,s,attrs){const t=el('text',Object.assign({x,y,'text-anchor':'middle','dominant-baseline':'central'},attrs||{}),parent);t.textContent=s;return t}
+const loops=[];
+const C_N=getComputedStyle(document.documentElement).getPropertyValue('--npole').trim();
+const C_S=getComputedStyle(document.documentElement).getPropertyValue('--spole').trim();
+
+/* 畫指北針：回傳指針群組 */
+function drawCompass(svg,cx,cy,r){
+  el('circle',{cx,cy,r:r+10,fill:'#E9E4D6',stroke:'#8C8472','stroke-width':3},svg);
+  el('circle',{cx,cy,r,fill:'#fff',stroke:'#B9B19E','stroke-width':2},svg);
+  for(let a=0;a<360;a+=30){const t=a*Math.PI/180,l=a%90?8:14;
+    el('line',{x1:cx+Math.sin(t)*(r-l),y1:cy-Math.cos(t)*(r-l),x2:cx+Math.sin(t)*r,y2:cy-Math.cos(t)*r,stroke:'#8C8472','stroke-width':a%90?2:3},svg)}
+  const f=r*.22;
+  [['北',0],['東',90],['南',180],['西',270]].forEach(([s,a])=>{const t=a*Math.PI/180;
+    txt(svg,cx+Math.sin(t)*(r-30),cy-Math.cos(t)*(r-30),s,{'font-size':f,'font-weight':800,fill:'#46525E'})});
+  const g=el('g',{},svg), L=r*.78, W=r*.11;
+  el('polygon',{points:`${cx},${cy-L} ${cx+W},${cy} ${cx-W},${cy}`,fill:C_N},g);
+  el('polygon',{points:`${cx},${cy+L} ${cx+W},${cy} ${cx-W},${cy}`,fill:'#C9CED6',stroke:'#8D96A3','stroke-width':1.5},g);
+  el('circle',{cx,cy,r:W*.75,fill:'#46525E'},g);
+  return g;
+}
+/* 指針轉動（阻尼彈簧），angle 以「北」為 0、順時針為正 */
+function Needle(g,cx,cy){this.g=g;this.cx=cx;this.cy=cy;this.a=0;this.w=0;this.target=()=>0;this.k=38;this.c=3.2}
+Needle.prototype.step=function(dt){
+  const t=this.target(); let d=Math.sin(t-this.a);
+  this.w+=(this.k*d-this.c*this.w)*dt; this.a+=this.w*dt;
+  this.g.setAttribute('transform',`rotate(${this.a*180/Math.PI} ${this.cx} ${this.cy})`);
+};
+
+/* ① 轉一轉 */
+(function(){
+  const svg=$('#spinSvg'); const g=drawCompass(svg,200,200,165);
+  const nd=new Needle(g,200,200); nd.k=14; nd.c=1.1; nd.a=0;
+  $('#spinBtn').onclick=()=>{nd.w=(Math.random()<.5?-1:1)*(16+Math.random()*8); $('#spinMsg').textContent='看它停在哪裡……'; setTimeout(()=>$('#spinMsg').textContent='又停回南北方向了',3800)};
+  loops.push(dt=>nd.step(dt));
+})();
+
+/* ② 同極異極 */
+(function(){
+  const svg=$('#poleSvg');
+  function magnet(parent,left,right){const g=el('g',{class:'mag'},parent);
+    el('rect',{x:-130,y:-40,width:130,height:80,fill:left==='N'?C_N:C_S,rx:6},g);
+    el('rect',{x:0,y:-40,width:130,height:80,fill:right==='N'?C_N:C_S,rx:6},g);
+    txt(g,-65,0,left,{'font-size':44,'font-weight':900,fill:'#fff'});
+    txt(g,65,0,right,{'font-size':44,'font-weight':900,fill:'#fff'});return g}
+  const A=el('g',{transform:'translate(0,120)'},svg), B=el('g',{transform:'translate(0,120)'},svg);
+  const mA=magnet(A,'S','N'); let flipped=false, mB;
+  const arrow=el('g',{},svg);
+  function draw(){
+    if(mB)mB.remove(); mB=magnet(B,flipped?'S':'N',flipped?'N':'S');
+    const same=!flipped; // 左磁鐵右端 N，右磁鐵左端 N → 同極
+    // 同極：分開；異極：貼近
+    requestAnimationFrame(()=>{
+      mA.style.transform=`translate(${same?235:268}px,0)`;
+      mB.style.transform=`translate(${same?565:532}px,0)`;
+    });
+    arrow.innerHTML='';
+    const s=same?'←  推開      推開  →':'→  吸過來  ←';
+    txt(arrow,400,215,s,{'font-size':30,'font-weight':900,fill:same?'#A3231B':'#1E6B3A'});
+    $('#poleVerdict').innerHTML=same?'<span class="n">N</span> 對 <span class="n">N</span>：同極相斥，會互相推開'
+      :'<span class="n">N</span> 對 <span class="s">S</span>：異極相吸，會互相吸引';
+  }
+  mA.style.transform='translate(235px,0)';
+  draw();
+  $('#flipBtn').onclick=()=>{flipped=!flipped; mB.style.transform=`translate(${flipped?532:565}px,0)`; draw()};
+})();
+
+/* ③ 實驗：磁鐵＋指北針模擬（地磁＋磁鐵兩極的點磁極場） */
+const rows=[
+  {t:'① N 極靠近指北端',near:'N',side:-1,ans:'推開'},
+  {t:'② S 極靠近指北端',near:'S',side:-1,ans:'吸過來'},
+  {t:'③ N 極靠近指南端',near:'N',side:1,ans:'吸過來'},
+  {t:'④ S 極靠近指南端',near:'S',side:1,ans:'推開'},
+];
+(function(){
+  const svg=$('#expSvg'), CX=300, CY=300, R=118;
+  const g=drawCompass(svg,CX,CY,R); const nd=new Needle(g,CX,CY);
+  const HALF=95, POLE=78, MIND=232, E=0.9e-5;
+  let near="N", M={x:555,y:555};
+  const mg=el('g',{class:'magG',tabindex:0},svg);
+  function place(){
+    let dx=M.x-CX, dy=M.y-CY, d=Math.hypot(dx,dy)||1;
+    if(d<MIND){M.x=CX+dx/d*MIND; M.y=CY+dy/d*MIND; d=MIND}
+    const ang=Math.atan2(dy,dx)*180/Math.PI;
+    mg.innerHTML='';
+    const body=el('g',{transform:`translate(${M.x},${M.y}) rotate(${ang})`},mg);
+    const far=near==='N'?'S':'N';
+    el('rect',{x:-HALF,y:-26,width:HALF,height:52,fill:near==='N'?C_N:C_S,rx:5},body);
+    el('rect',{x:0,y:-26,width:HALF,height:52,fill:far==='N'?C_N:C_S,rx:5},body);
+    const lab=(x,s)=>{const gg=el('g',{transform:`translate(${x},0) rotate(${-ang})`},body);txt(gg,0,0,s,{'font-size':34,'font-weight':900,fill:'#fff'})};
+    lab(-HALF/2,near); lab(HALF/2,far);
+  }
+  function field(px,py){
+    let dx=M.x-CX, dy=M.y-CY, d=Math.hypot(dx,dy)||1, ux=dx/d, uy=dy/d;
+    const poles=[[M.x-ux*POLE,M.y-uy*POLE,near==='N'?1:-1],[M.x+ux*POLE,M.y+uy*POLE,near==='N'?-1:1]];
+    let bx=0,by=0;
+    for(const [qx,qy,q] of poles){const rx=px-qx,ry=py-qy,r=Math.hypot(rx,ry);bx+=q*rx/r**3;by+=q*ry/r**3}
+    // 磁鐵拿遠時影響很快變小（課堂上的指北針只在靠近時才明顯偏轉）
+    const fall=1/(1+Math.pow(d/250,8));
+    return [bx*fall,by*fall-E];
+  }
+  nd.target=()=>{const [bx,by]=field(CX,CY);return Math.atan2(bx,-by)};
+  place();
+  loops.push(dt=>{nd.w+=(Math.random()-.5)*.15; nd.step(dt)});
+
+  // 拖曳
+  function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+  let drag=null;
+  mg.addEventListener('pointerdown',e=>{anim=null;const p=pt(e);drag={dx:M.x-p.x,dy:M.y-p.y};mg.classList.add('dragging');mg.setPointerCapture(e.pointerId)});
+  mg.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);M.x=Math.max(40,Math.min(560,p.x+drag.dx));M.y=Math.max(40,Math.min(560,p.y+drag.dy));place()});
+  ['pointerup','pointercancel'].forEach(n=>mg.addEventListener(n,()=>{drag=null;mg.classList.remove('dragging')}));
+  mg.addEventListener('keydown',e=>{const s=12,k={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(k){e.preventDefault();anim=null;M.x+=k[0];M.y+=k[1];place()}});
+
+  // 慢慢靠近的動畫
+  let anim=null;
+  loops.push(dt=>{if(!anim)return;anim.t=Math.min(1,anim.t+dt/1.6);const s=1-Math.pow(1-anim.t,3);
+    M.x=anim.x0+(anim.x1-anim.x0)*s; M.y=anim.y0+(anim.y1-anim.y0)*s; place(); if(anim.t>=1)anim=null});
+  function setNear(v){near=v;$$('#nearSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));place()}
+  $$('#nearSeg button').forEach(b=>b.onclick=()=>setNear(b.dataset.v));
+  function moveTo(x,y,fx,fy){M.x=fx;M.y=fy;place();anim={t:0,x0:fx,y0:fy,x1:x,y1:y}}
+  $('#awayBtn').onclick=()=>moveTo(555,555,M.x,M.y);
+
+  // 記錄表
+  const tb=$('#recM tbody');
+  rows.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${r.t.replace(/N 極/,'<span class="n">N 極</span>').replace(/S 極/,'<span class="s">S 極</span>')}</td>
+      <td><button class="guess" data-o="吸過來,推開"><b>？</b></button></td>
+      <td><button class="go">靠近</button></td>
+      <td><div class="pick"><button>吸過來</button><button>推開</button></div></td>`;
+    tb.appendChild(tr);
+    tr.querySelector('.go').onclick=()=>{
+      $$('#recM tr').forEach(x=>x.classList.remove('now'));tr.classList.add('now');
+      nd.a=0; nd.w=0; setNear(r.near);
+      // 先回到遠處讓指針指北，再從斜上方／斜下方慢慢靠近（從旁邊靠近，吸、推都看得出來）
+      const sx=Math.sin(.7),cy=Math.cos(.7); moveTo(CX+sx*MIND,CY+r.side*cy*MIND,CX+sx*(MIND+90),CY+r.side*cy*(MIND+90));
+      $('#recMsg').className='msg';$('#recMsg').textContent=`看指針的${r.side<0?'指北端（紅色）':'指南端（灰色）'}：被吸過來，還是被推開？`;
+    };
+    tr.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{
+      tr.querySelectorAll('.pick button').forEach(x=>x.classList.remove('right','wrong'));
+      const ok=b.textContent===r.ans; b.classList.add(ok?'right':'wrong');
+      const m=$('#recMsg'); m.className='msg '+(ok?'ok':'bad');
+      m.textContent=ok?`對！${r.t}，那一端被${r.ans}。`:'再按一次「靠近」，盯著那一端看。';
+    });
+  });
+})();
+
+/* ④ 結論 */
+$('#conclBtn').onclick=()=>{$('#concl').classList.remove('hid');$('#conclBtn').style.display='none'};
+
+/* ⑤ 磁力線與鐵粉 */
+(function(){
+  const svg=$('#fieldSvg'), W=640, H=400, cx=320, cy=200, HALF=110, POLE=92;
+  const P=[[cx+POLE,cy,1],[cx-POLE,cy,-1]]; // 右 N、左 S
+  const B=(x,y)=>{let bx=0,by=0;for(const [qx,qy,q] of P){const rx=x-qx,ry=y-qy,r=Math.max(Math.hypot(rx,ry),6);bx+=q*rx/r**3;by+=q*ry/r**3}return [bx,by]};
+  const layer=el('g',{},svg), cmpL=el('g',{},svg);
+  function drawMagnet(){
+    const g=el('g',{},svg);
+    el('rect',{x:cx-HALF,y:cy-24,width:HALF,height:48,fill:C_S,rx:5},g);
+    el('rect',{x:cx,y:cy-24,width:HALF,height:48,fill:C_N,rx:5},g);
+    txt(g,cx-HALF/2,cy,'S',{'font-size':30,'font-weight':900,fill:'#fff'});
+    txt(g,cx+HALF/2,cy,'N',{'font-size':30,'font-weight':900,fill:'#fff'});
+  }
+  function inMag(x,y){return Math.abs(x-cx)<HALF+2&&Math.abs(y-cy)<26}
+  function iron(){
+    layer.innerHTML='';
+    // 固定亂數，畫面每次一樣
+    let s=7; const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+    for(let i=0;i<2600;i++){
+      const x=rnd()*W, y=rnd()*H; if(inMag(x,y)||Math.hypot(x-cx,y-cy)<0)continue;
+      const [bx,by]=B(x,y), m=Math.hypot(bx,by), a=Math.atan2(by,bx);
+      const str=Math.min(1,m*9000); if(rnd()>str*1.6+.08)continue;
+      const l=5+rnd()*4;
+      el('line',{x1:x-Math.cos(a)*l/2,y1:y-Math.sin(a)*l/2,x2:x+Math.cos(a)*l/2,y2:y+Math.sin(a)*l/2,stroke:'#3A3F46','stroke-width':1.6,'stroke-linecap':'round',opacity:.35+.55*str},layer);
+    }
+  }
+  function trace(x,y,dir){ // dir=1 順磁場（往 S），-1 逆磁場（往 N）
+    const pts=[[x,y]];
+    for(let k=0;k<3000;k++){
+      const [bx,by]=B(x,y), m=Math.hypot(bx,by); x+=dir*bx/m*2.5; y+=dir*by/m*2.5; pts.push([x,y]);
+      if(inMag(x,y)||x<-300||x>W+300||y<-300||y>H+300)break;
+    }
+    return pts;
+  }
+  function lines(){
+    layer.innerHTML='';
+    const path=pts=>el('path',{d:'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),fill:'none',stroke:'#1D4F91','stroke-width':2.2},layer);
+    const arrow=(x,y,a)=>el('polygon',{points:'-8,-6.5 8,0 -8,6.5',fill:'#1D4F91',transform:`translate(${x},${y}) rotate(${a})`},layer);
+    // 從磁鐵中線上下各取幾點，往兩邊描線，左右對稱
+    for(const off of [42,62,88,122,168]) for(const sg of [-1,1]){
+      const y=cy+sg*off, f=trace(cx,y,1), r=trace(cx,y,-1);
+      path(r.reverse().concat(f.slice(1)));
+      const [bx,by]=B(cx,y); arrow(cx,y,Math.atan2(by,bx)*180/Math.PI);
+    }
+    // 兩端軸線
+    path([[cx+HALF,cy],[W+5,cy]]); arrow(cx+HALF+60,cy,0);
+    path([[-5,cy],[cx-HALF,cy]]); arrow(cx-HALF-60,cy,0);
+  }
+  let mode='iron'; iron(); drawMagnet(); svg.appendChild(cmpL);
+  $$('#fieldSeg button').forEach(b=>b.onclick=()=>{mode=b.dataset.v;$$('#fieldSeg button').forEach(x=>x.classList.toggle('on',x===b));mode==='iron'?iron():lines()});
+  svg.addEventListener('click',e=>{
+    const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+    if(inMag(q.x,q.y))return;
+    if(cmpL.childNodes.length>=8)cmpL.firstChild.remove();
+    const [bx,by]=B(q.x,q.y), a=Math.atan2(by,bx)*180/Math.PI, g=el('g',{transform:`translate(${q.x},${q.y})`},cmpL);
+    el('circle',{r:17,fill:'#fff',stroke:'#46525E','stroke-width':2},g);
+    const n=el('g',{transform:`rotate(${a})`},g);
+    el('polygon',{points:'13,0 0,-4 0,4',fill:C_N},n); el('polygon',{points:'-13,0 0,-4 0,4',fill:'#C9CED6',stroke:'#8D96A3'},n);
+  });
+  $('#clearCmp').onclick=()=>cmpL.innerHTML='';
+})();
+
+/* ⑥ 吊起來的磁鐵 */
+(function(){
+  const svg=$('#hangSvg');
+  el('rect',{x:60,y:20,width:280,height:14,fill:'#8C8472',rx:4},svg);
+  el('line',{x1:200,y1:34,x2:200,y2:170,stroke:'#46525E','stroke-width':2},svg);
+  el('ellipse',{cx:200,cy:290,rx:150,ry:34,fill:'none',stroke:'#D9D4C7','stroke-width':2,'stroke-dasharray':'6 6'},svg);
+  const g=el('g',{},svg);
+  // 俯視轉動以水平縮放模擬
+  const m=el('g',{},g);
+  el('rect',{x:80,y:170,width:120,height:40,fill:C_S,rx:5},m); el('rect',{x:200,y:170,width:120,height:40,fill:C_N,rx:5},m);
+  txt(m,140,190,'S',{'font-size':28,'font-weight':900,fill:'#fff'}); txt(m,260,190,'N',{'font-size':28,'font-weight':900,fill:'#fff'});
+  txt(svg,200,275,'？',{'font-size':54,'font-weight':900,fill:'#9A4A0B'});
+  let t=0; loops.push(dt=>{t+=dt; const u=t%12, ang=Math.PI*1.2*Math.exp(-u/2.6)*Math.cos(u*2.2), sc=Math.cos(ang); m.setAttribute('transform',`translate(200 0) scale(${(Math.abs(sc)<.06?.06*Math.sign(sc||1):sc).toFixed(3)} 1) translate(-200 0)`);
+    /* 轉到背面時，字母轉回來，不要變成鏡像 */
+    m.querySelectorAll('text').forEach(t=>t.setAttribute('transform',sc<0?`translate(${2*t.getAttribute('x')} 0) scale(-1 1)`:''))});
+})();
+
+let last=performance.now();
+function frame(now){const dt=Math.min(.04,(now-last)/1000);last=now;if('12'.includes(document.body.dataset.g||'x'))loops.forEach(f=>f(dt));requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+/* ===== 地磁 ===== */
+(()=>{
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,s,attrs){const t=el('text',Object.assign({x,y,'text-anchor':'middle','dominant-baseline':'central'},attrs||{}),parent);t.textContent=s;return t}
+const loops=[];
+const C_N=getComputedStyle(document.documentElement).getPropertyValue('--npole').trim();
+const C_S=getComputedStyle(document.documentElement).getPropertyValue('--spole').trim();
+const D=Math.PI/180;
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+
+/* 長條磁鐵（水平，中心在 0,0）；a 左半、b 右半 */
+function bar(parent,w,h,a,b,fs){
+  const g=el('g',{},parent);
+  const fill=p=>p==='N'?C_N:p==='S'?C_S:'#fff';
+  el('rect',{x:-w/2,y:-h/2,width:w/2,height:h,fill:fill(a),stroke:'#1F2933','stroke-width':2},g);
+  el('rect',{x:0,y:-h/2,width:w/2,height:h,fill:fill(b),stroke:'#1F2933','stroke-width':2},g);
+  if(a)txt(g,-w/4,0,a,{'font-size':fs,'font-weight':900,fill:a==='N'||a==='S'?'#fff':'#1F2933'});
+  if(b)txt(g,w/4,0,b,{'font-size':fs,'font-weight':900,fill:b==='N'||b==='S'?'#fff':'#1F2933'});
+  return g;
+}
+/* 俯視指北針；dialRot：方位盤轉幾度（北的方向）；回傳指針群組 */
+function compass(parent,cx,cy,r,dialRot,labels=true){
+  const g=el('g',{transform:`translate(${cx},${cy})`},parent);
+  el('circle',{r:r+8,fill:'#E9E4D6',stroke:'#8C8472','stroke-width':3},g);
+  el('circle',{r,fill:'#fff',stroke:'#B9B19E','stroke-width':2},g);
+  if(labels)[['北',0],['東',90],['南',180],['西',270]].forEach(([s,a])=>{const t=(a+dialRot)*D;
+    txt(g,Math.sin(t)*(r-r*.3),-Math.cos(t)*(r-r*.3),s,{'font-size':r*.26,'font-weight':800,fill:s==='北'?'#A3231B':'#46525E'})});
+  const n=el('g',{},g), L=r*.72, W=r*.12;
+  el('polygon',{points:`0,${-L} ${W},0 ${-W},0`,fill:C_N},n);
+  el('polygon',{points:`0,${L} ${W},0 ${-W},0`,fill:'#C9CED6',stroke:'#8D96A3','stroke-width':1.5},n);
+  el('circle',{r:W*.7,fill:'#46525E'},n);
+  return n;
+}
+function spring(o,target,dt,k=10,c=1.1){o.w+=(k*Math.sin(target-o.a)-c*o.w)*dt;o.a+=o.w*dt}
+
+/* ① 上次的實驗 */
+(function(){
+  const svg=$('#freeSvg');
+  // 左：側視示意
+  const side=el('g',{},svg);
+  // 右：俯視
+  const top=el('g',{transform:'translate(540,215)'},svg);
+  el('circle',{r:170,fill:'#FFFDF6',stroke:'#D9D4C7','stroke-width':2,'stroke-dasharray':'6 6'},top);
+  txt(top,0,-188,'北',{'font-size':26,'font-weight':900,fill:'#A3231B'});
+  txt(top,0,190,'南',{'font-size':22,'font-weight':800,fill:'#46525E'});
+  const mg=el('g',{},top); bar(mg,230,46,'S','N',30);
+  const cn=compass(top,205,-160,34,0,false); txt(top,205,-104,'放遠一點',{'font-size':18,fill:'#46525E'});
+  const st={a:2.2,w:0};
+  function drawSide(m){
+    side.innerHTML='';
+    txt(side,180,30,{float:'浮在水面',stand:'豎立在桌面'}[m],{'font-size':26,'font-weight':900,fill:'#1D4F91'});
+    if(m==='float'){
+      el('path',{d:'M40 200 L320 200 L290 320 L70 320 Z',fill:'#D6E8F5',stroke:'#46525E','stroke-width':2},side);
+      el('ellipse',{cx:180,cy:205,rx:95,ry:12,fill:'#fff',stroke:'#46525E','stroke-width':1.5},side);
+      const g=el('g',{transform:'translate(180,185)'},side); bar(g,160,32,'S','N',22);
+      txt(side,180,350,'放在塑膠圓盤上，浮在水面',{'font-size':18,fill:'#46525E'});
+    }else{
+      el('line',{x1:40,y1:270,x2:320,y2:270,stroke:'#46525E','stroke-width':3},side);
+      const g=el('g',{transform:'translate(180,215)'},side); bar(g,90,110,'S','N',30);
+      txt(side,180,310,'強力磁鐵豎立在平整的桌面',{'font-size':18,fill:'#46525E'});
+    }
+  }
+  let mode='float'; drawSide(mode);
+  $$('#mSeg button').forEach(b=>b.onclick=()=>{mode=b.dataset.v;$$('#mSeg button').forEach(x=>x.classList.toggle('on',x===b));drawSide(mode);st.w=(Math.random()<.5?-1:1)*7;$('#freeMsg').className='msg';$('#freeMsg').textContent='轉起來了……等它停下來。'});
+  let settled=0;
+  $('#releaseBtn').onclick=()=>{st.w=(Math.random()<.5?-1:1)*(8+Math.random()*5);settled=0;$('#freeMsg').className='msg';$('#freeMsg').textContent='轉起來了……等它停下來。'};
+  const cs={a:0,w:0};
+  let go=false;['releaseBtn','mSeg'].forEach(i=>document.getElementById(i).addEventListener('click',()=>{go=true}));
+  mg.setAttribute('transform',`rotate(${st.a/D})`);
+  loops.push(dt=>{
+    if(!go)return; // 按了才開始轉，不會先洩漏答案
+    // 磁鐵 N 極（右端，局部 +x）要指向北（-y）：目標角度使右端朝上 → 旋轉 -90°
+    spring(st,-Math.PI/2,dt,9,2.2);
+    mg.setAttribute('transform',`rotate(${st.a/D})`);
+    spring(cs,0,dt,14,1.3); cn.setAttribute('transform',`rotate(${cs.a/D})`);
+    if(Math.abs(st.w)<.12&&Math.abs(Math.sin(st.a+Math.PI/2))<.06){if(!settled){settled=1;const m=$('#freeMsg');m.className='msg ok';m.textContent='停下來了：N 極指向北方，跟指北針的指北端一樣。'}}
+  });
+})();
+
+/* ② 判斷 N／S 極 */
+(function(){
+  const svg=$('#judgeSvg'); let score=0, q=null, answered=false;
+  function newQ(){
+    svg.innerHTML=''; answered=false;
+    const dirs=[0,45,90,135,180,225,270,315]; let north=dirs[Math.floor(Math.random()*8)];
+    if(q&&north===q.north)north=(north+90)%360;
+    q={north};
+    const cn=compass(svg,150,210,120,north); cn.setAttribute('transform',`rotate(${north})`);
+    txt(svg,150,370,'指北針',{'font-size':20,fill:'#46525E'});
+    // 磁鐵沿南北方向擺，兩端不標
+    const g=el('g',{transform:`translate(500,210) rotate(${north-90})`},svg);
+    // 局部 +x 端（右半）朝北
+    const ends=[['N',60],['S',-60]];
+    ends.forEach(([p,x])=>{
+      const b=el('g',{class:'endbtn',tabindex:0},g);
+      el('rect',{x:x>0?0:-120,y:-28,width:120,height:56,fill:'#fff',stroke:'#1F2933','stroke-width':2},b);
+      const t=txt(b,x,0,'',{'font-size':30,'font-weight':900,fill:'#fff',transform:`rotate(${-(north-90)} ${x} 0)`});
+      const go=()=>{
+        if(answered)return; answered=true;
+        g.querySelectorAll('g.endbtn').forEach((bb,i)=>{const pp=ends[i][0];bb.querySelector('rect').setAttribute('fill',pp==='N'?C_N:C_S);bb.querySelector('text').textContent=pp});
+        const m=$('#judgeMsg');
+        if(p==='N'){score++;$('#score').textContent=score;m.className='msg ok';m.textContent='對！靠北的那端是 N 極。按「換一題」再試。'}
+        else{m.className='msg bad';m.textContent='這端靠南，是 S 極。先找指北針的「北」在哪邊。'}
+      };
+      b.addEventListener('click',go); b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+    });
+    txt(svg,500,370,'停下來的磁鐵（點一端）',{'font-size':20,fill:'#46525E'});
+    $('#judgeMsg').className='msg'; $('#judgeMsg').textContent='指北針轉了方向，看清楚「北」在哪裡。';
+  }
+  $('#nextQ').onclick=newQ; newQ();
+})();
+
+/* 兩極磁鐵的磁場（點磁極模型） */
+function poleField(x,y,poles){let bx=0,by=0;for(const [qx,qy,q] of poles){const rx=x-qx,ry=y-qy,r=Math.max(Math.hypot(rx,ry),8);bx+=q*rx/r**3;by+=q*ry/r**3}return [bx,by]}
+function miniCompass(parent,x,y,ang){
+  const g=el('g',{transform:`translate(${x},${y})`},parent);
+  el('circle',{r:19,fill:'#fff',stroke:'#46525E','stroke-width':2},g);
+  const n=el('g',{transform:`rotate(${ang/D})`},g);
+  el('polygon',{points:'15,0 0,-4.5 0,4.5',fill:C_N},n); el('polygon',{points:'-15,0 0,-4.5 0,4.5',fill:'#C9CED6',stroke:'#8D96A3'},n);
+  el('circle',{r:2.5,fill:'#46525E'},g);
+  return g;
+}
+
+/* ③ 看不見也能推論 */
+(function(){
+  const svg=$('#hideSvg'); let mag, poles, shown=false;
+  const magL=el('g',{},svg);
+  const paper=el('rect',{x:40,y:30,width:680,height:360,rx:10,fill:'#FFFDF6',stroke:'#D9D4C7','stroke-width':2},svg);
+  const hint=txt(svg,380,60,'紙的下面藏了一根磁鐵',{'font-size':20,fill:'#8C8472'});
+  const cmp=el('g',{},svg);
+  function hide(){
+    shown=false; magL.innerHTML=''; cmp.innerHTML=''; paper.setAttribute('opacity',1); hint.setAttribute('opacity',1);
+    const cx=260+Math.random()*240, cy=170+Math.random()*80, ang=[0,90,180,270,45,135,225,315][Math.floor(Math.random()*8)]*D;
+    const ux=Math.cos(ang), uy=Math.sin(ang);
+    poles=[[cx+ux*80,cy+uy*80,1],[cx-ux*80,cy-uy*80,-1]]; // +x 端是 N
+    const g=el('g',{transform:`translate(${cx},${cy}) rotate(${ang/D})`},magL); bar(g,200,44,'S','N',28);
+    g.querySelectorAll('text').forEach(t=>t.setAttribute('transform',`rotate(${-ang/D} ${t.getAttribute('x')} 0)`));
+    $('#revealBtn').textContent='掀開紙';
+  }
+  svg.addEventListener('click',e=>{
+    const p=svgPt(svg,e); if(p.x<50||p.x>710||p.y<40||p.y>380)return;
+    if(cmp.childNodes.length>=10)cmp.firstChild.remove();
+    const [bx,by]=poleField(p.x,p.y,poles); miniCompass(cmp,p.x,p.y,Math.atan2(by,bx));
+  });
+  $('#revealBtn').onclick=()=>{shown=!shown; paper.setAttribute('opacity',shown?.35:1); hint.setAttribute('opacity',shown?0:1); svg.appendChild(magL); svg.appendChild(cmp); if(!shown){svg.insertBefore(magL,paper)} $('#revealBtn').textContent=shown?'蓋回去':'掀開紙'};
+  $('#newHide').onclick=()=>{svg.insertBefore(magL,paper);hide()};
+  svg.insertBefore(magL,paper); hide();
+})();
+
+/* ④ 地磁：地球內部假想磁鐵（略為傾斜），磁偶極場 */
+(function(){
+  const svg=$('#earthSvg'), cx=320, cy=230, R=150, tilt=11*D;
+  // 磁矩方向：由 S 指向 N；S 在上（靠北極），N 在下 → 朝下並略傾斜
+  const m=[-Math.sin(tilt), Math.cos(tilt)]; // 單位向量，與下方畫的磁鐵同方向
+  function B(x,y){const rx=x-cx,ry=y-cy,r=Math.hypot(rx,ry),ux=rx/r,uy=ry/r,d=m[0]*ux+m[1]*uy;return [(3*d*ux-m[0])/r**3,(3*d*uy-m[1])/r**3]}
+  const lineL=el('g',{},svg);
+  el('circle',{cx,cy,r:R,fill:'#DCEBF7',stroke:'#0A2F8F','stroke-width':3},svg);
+  // 陸地示意（簡單色塊，不畫真實地圖）
+  el('line',{x1:cx,y1:cy-R-16,x2:cx,y2:cy+R+16,stroke:'#0A2F8F','stroke-width':1.5,'stroke-dasharray':'5 5'},svg);
+  el('circle',{cx,cy:cy-R,r:6,fill:'#0A2F8F'},svg); el('circle',{cx,cy:cy+R,r:6,fill:'#0A2F8F'},svg);
+  txt(svg,cx,cy-R-34,'地理北極',{'font-size':22,'font-weight':900,fill:'#0A2F8F'});
+  txt(svg,cx,cy+R+34,'地理南極',{'font-size':22,'font-weight':900,fill:'#0A2F8F'});
+  const magG=el('g',{transform:`translate(${cx},${cy}) rotate(${tilt/D+90})`,opacity:0},svg);
+  bar(magG,190,54,'S','N',30);
+  magG.querySelectorAll('text').forEach(t=>t.setAttribute('transform',`rotate(${-(tilt/D+90)} ${t.getAttribute('x')} 0)`));
+  const cmp=el('g',{},svg);
+  function drawLines(){
+    lineL.innerHTML='';
+    for(const r0 of [1.08,1.3,1.65,2.2]) for(const sd of [-1,1]){ // 從赤道兩側出發，往兩個方向描到地表
+      for(const dir of [1,-1]){
+        let x=cx+sd*R*r0,y=cy; const pts=[[x,y]];
+        for(let k=0;k<4000;k++){const [bx,by]=B(x,y),mm=Math.hypot(bx,by);x+=dir*bx/mm*2;y+=dir*by/mm*2;pts.push([x,y]);if(Math.hypot(x-cx,y-cy)<R*.98||x<-80||x>720||y<-80||y>540)break}
+        el('path',{d:'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'),fill:'none',stroke:'#1D4F91','stroke-width':1.8,opacity:.75},lineL);
+      }
+    }
+  }
+  let magOn=false, lineOn=false;
+  $('#magToggle').onclick=()=>{magOn=!magOn;magG.setAttribute('opacity',magOn?1:0);$('#magToggle').textContent=magOn?'藏起假想的磁鐵':'顯示假想的磁鐵'};
+  $('#lineToggle').onclick=()=>{lineOn=!lineOn;if(lineOn)drawLines();else lineL.innerHTML='';$('#lineToggle').textContent=lineOn?'藏起磁力線':'顯示磁力線'};
+  function place(x,y){
+    const r=Math.hypot(x-cx,y-cy); if(r<R+8){const k=(R+24)/r;x=cx+(x-cx)*k;y=cy+(y-cy)*k}
+    if(cmp.childNodes.length>=12)cmp.firstChild.remove();
+    // 地表上的指北針只能水平轉動：取地表那一點磁場沿地面（切線）的分量
+    const rr=Math.hypot(x-cx,y-cy), ux=(x-cx)/rr, uy=(y-cy)/rr, sx=cx+ux*R, sy=cy+uy*R;
+    let [bx,by]=B(sx,sy); const d=bx*ux+by*uy; bx-=d*ux; by-=d*uy;
+    miniCompass(cmp,x,y,Math.atan2(by,bx));
+  }
+  svg.addEventListener('click',e=>{const p=svgPt(svg,e);place(p.x,p.y)});
+  $('#clearEarth').onclick=()=>cmp.innerHTML='';
+  // 先放三個示範
+  [180,0,215,325,145,35].forEach(a=>place(cx+Math.cos(a*D)*(R+24),cy+Math.sin(a*D)*(R+24)));
+})();
+
+let last=performance.now();
+function frame(now){let t=Math.min(.5,(now-last)/1000);last=now;while(t>0){const dt=Math.min(.016,t);if(document.body.dataset.g==='2')loops.forEach(f=>f(dt));t-=dt}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();
+/* ===== 通電的電線 ===== */
+(()=>{
+const NS='http://www.w3.org/2000/svg';
+const st={pos:'上',cur:'甲',on:false};
+const $=id=>document.getElementById(id);
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function defl(pos,cur){return ((pos==='上'?1:-1)*(cur==='甲'?1:-1))>0?'東':'西'}
+function caseIdx(){return (st.pos==='上'?0:2)+(st.cur==='甲'?0:1)}
+const CX=230,TOP=50,BOT=390,BX=470;
+function draw(){
+  const below=$('wireBelow'),above=$('wireAbove'),bat=$('battery'),arr=$('curArrow');
+  [below,above,bat,arr].forEach(g=>g.innerHTML='');
+  const w={stroke:'#333','stroke-width':7,fill:'none','stroke-linejoin':'round'};
+  el('path',Object.assign({d:`M${CX} ${TOP} H${BX} V160 M${BX} 280 V${BOT} H${CX}`},w),below);
+  if(st.pos==='上'){
+    el('line',Object.assign({x1:CX,y1:TOP,x2:CX,y2:BOT},w),above);
+  }else{
+    el('line',Object.assign({x1:CX,y1:TOP,x2:CX,y2:BOT},w),below);
+    el('line',{x1:CX,y1:86,x2:CX,y2:354,stroke:'#333','stroke-width':4,'stroke-dasharray':'12 9'},above);
+  }
+  // 電池
+  el('rect',{x:BX-22,y:160,width:44,height:120,fill:'#3B6EB5',stroke:'#1F2933','stroke-width':2},bat);
+  const plusTop=st.cur==='甲';
+  [[160,plusTop?'+':'−'],[250,plusTop?'−':'+']].forEach(([y,t])=>{
+    el('rect',{x:BX-22,y,width:44,height:30,fill:'#F2EE45',stroke:'#1F2933','stroke-width':2},bat);
+    const tx=el('text',{x:BX,y:y+25,'font-size':30,'font-weight':900,'text-anchor':'middle',fill:'#1F2933'},bat);tx.textContent=t;
+  });
+  const lb=el('text',{x:BX+34,y:225,'font-size':22,'font-weight':800,fill:'#46525E'},bat);lb.textContent='電池';
+  // 電流箭頭（通電時）
+  if(st.on){
+    const dn=st.cur==='甲';
+    const segs=st.pos==='上'?[[TOP,BOT]]:[[TOP,86],[354,BOT]];
+    segs.forEach(([a,b])=>el('line',{x1:CX,y1:a,x2:CX,y2:b,stroke:'#2F8A3C','stroke-width':4,class:'flow',style:dn?'':'animation-direction:reverse',opacity:.9},arr));
+    const y0=dn?62:128,y1=dn?128:62;
+    el('line',{x1:CX-34,y1:y0,x2:CX-34,y2:y1,stroke:'#2F8A3C','stroke-width':8},arr);
+    el('polygon',{points:dn?`${CX-48},${y1-6} ${CX-20},${y1-6} ${CX-34},${y1+14}`:`${CX-48},${y1+6} ${CX-20},${y1+6} ${CX-34},${y1-14}`,fill:'#2F8A3C'},arr);
+    const t=el('text',{x:CX-60,y:100,'font-size':24,'font-weight':900,fill:'#2F8A3C','text-anchor':'end'},arr);t.textContent='電流';
+  }
+  $('needle').style.transform=`rotate(${st.on?(defl(st.pos,st.cur)==='東'?50:-50):0}deg)`;
+  // 側面
+  const sd=$('side');sd.innerHTML='';
+  el('rect',{x:10,y:70,width:280,height:12,fill:'#D9D4C7'},sd);
+  const tb=el('text',{x:4,y:20,'font-size':17,fill:'#46525E'},sd);tb.textContent='側面看';
+  el('rect',{x:110,y:st.pos==='上'?42:30,width:80,height:st.pos==='上'?28:28,rx:6,fill:'#fff',stroke:'#46525E','stroke-width':2},sd);
+  const ct=el('text',{x:150,y:(st.pos==='上'?42:30)+20,'font-size':17,'text-anchor':'middle',fill:'#46525E'},sd);ct.textContent='指北針';
+  if(st.pos==='上'){
+    el('line',{x1:40,y1:36,x2:260,y2:36,stroke:'#333','stroke-width':6},sd);
+    el('rect',{x:110,y:42,width:80,height:28,rx:6,fill:'none'},sd);
+  }else{
+    el('line',{x1:40,y1:64,x2:260,y2:64,stroke:'#333','stroke-width':6},sd);
+    el('rect',{x:110,y:30,width:80,height:28,rx:6,fill:'#fff',stroke:'#46525E','stroke-width':2},sd);
+    const c2=el('text',{x:150,y:50,'font-size':17,'text-anchor':'middle',fill:'#46525E'},sd);c2.textContent='指北針';
+  }
+  const wl=el('text',{x:268,y:st.pos==='上'?30:58,'font-size':17,fill:'#333','text-anchor':'end'},sd);wl.textContent='電線';
+  // 表格目前狀況
+  const k=caseIdx();
+  document.querySelectorAll('#recE tr').forEach((tr,r)=>{if(r===0)return;[...tr.children].forEach((td,c)=>td.classList.toggle('now',c===k+1))});
+}
+function seg(id,key){
+  $(id).addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||st.on)return;
+    $(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    st[key]=b.dataset.v;$('msg').className='msg';$('msg').textContent='先預測，再按「通電 3 秒」。';draw();
+  });
+}
+seg('posSeg','pos');seg('curSeg','cur');
+let timer=null;
+$('power').addEventListener('click',()=>{
+  if(st.on)return;
+  st.on=true;draw();
+  const d=defl(st.pos,st.cur),k=caseIdx();
+  let n=3;$('power').disabled=true;$('power').textContent='通電中… 3';
+  $('msg').className='msg';$('msg').textContent='看指針的 N 極（紅色）往哪邊轉。';
+  timer=setInterval(()=>{
+    n--;
+    if(n>0){$('power').textContent='通電中… '+n;return}
+    clearInterval(timer);st.on=false;draw();
+    $('power').disabled=false;$('power').textContent='通電 3 秒';
+    $('recE').rows[4].cells[k+1].textContent=d;
+    const pred=$('recE').rows[3].cells[k+1].textContent;
+    const side=d==='東'?'往右':'往左';
+    if(pred==='東'||pred==='西'){
+      $('msg').className='msg '+(pred===d?'ok':'bad');
+      $('msg').textContent=`剛才 N 極往${d}偏（${side}）。`+(pred===d?'預測對了！':'跟預測不一樣。')+'斷電後回到北。';
+    }else{$('msg').textContent=`剛才 N 極往${d}偏（${side}），斷電後回到北。`}
+  },1000);
+});
+document.querySelectorAll('#recE td.pred').forEach(td=>td.addEventListener('click',()=>{
+  td.textContent=td.textContent==='？'?'東':td.textContent==='東'?'西':'？';
+}));
+draw();
+})();
+/* ===== 繞線圈 ===== */
+(()=>{
+const $=id=>document.getElementById(id);
+const C={wire:'#B5651D',bright:'#E8A25A',ink:'#1F2933',y:'#F2C230',b:'#2B5FA8',red:'#C8372D'};
+function straw(x1,x2,y){return `<rect x="${x1}" y="${y-18}" width="${x2-x1}" height="36" rx="6" fill="#fff" stroke="${C.ink}" stroke-width="3"/>
+<rect x="${x1}" y="${y-18}" width="50" height="36" rx="6" fill="${C.red}" stroke="${C.ink}" stroke-width="3"/>
+<rect x="${x2-50}" y="${y-18}" width="50" height="36" rx="6" fill="${C.ink}" stroke="${C.ink}" stroke-width="3"/>`}
+function coilS(x1,x2,y,g){let s='';for(let x=x1;x<=x2;x+=g)s+=`<line x1="${x}" y1="${y-22}" x2="${x+5}" y2="${y+22}" stroke="${C.wire}" stroke-width="4" stroke-linecap="round"/>`;return `<rect x="${x1-12}" y="${y-18}" width="${x2-x1+30}" height="36" rx="6" fill="#fff" stroke="${C.ink}" stroke-width="3"/>`+s}
+function coil(x1,x2,y){let s='';for(let x=x1;x<=x2;x+=9)s+=`<line x1="${x}" y1="${y-22}" x2="${x+5}" y2="${y+22}" stroke="${C.wire}" stroke-width="4" stroke-linecap="round"/>`;return s}
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="26" font-weight="800" fill="${C.ink}" text-anchor="middle" ${o}>${t}</text>`;
+const STEPS=[
+ {svg:`${straw(80,520,170)}
+   <line x1="80" y1="105" x2="520" y2="105" stroke="${C.ink}" stroke-width="2"/><line x1="80" y1="95" x2="80" y2="115" stroke="${C.ink}" stroke-width="2"/><line x1="520" y1="95" x2="520" y2="115" stroke="${C.ink}" stroke-width="2"/>
+   ${T(300,92,'約&nbsp;8&nbsp;公分')}${T(105,240,'紅')}${T(495,240,'黑')}`,
+  t:`<div class="lbl">步驟 1</div><p class="big">剪一段約&nbsp;8&nbsp;公分的吸管，兩端用奇異筆各塗一圈：一端紅色、一端黑色。</p>
+   <p class="tip">各組都一樣：從紅色端開始繞，紅端接紅線、黑端接黑線。</p>`},
+ {svg:`${straw(80,520,200)}${coil(150,172,200)}
+   <path d="M150 178 L104 196 L40 196 Q18 196 18 168" stroke="${C.wire}" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <rect x="82" y="174" width="44" height="52" rx="4" fill="#EDE7D3" opacity=".85" stroke="${C.ink}" stroke-width="2" stroke-dasharray="5 3"/>
+   ${T(104,268,'膠帶貼住')}${T(100,150,'線頭留&nbsp;10&nbsp;公分')}
+   <path d="M290 115 L172 170" stroke="${C.red}" stroke-width="4" marker-end="url(#ar)"/>${T(300,95,'第一圈從這裡開始',`fill="${C.red}"`)}
+   ${T(300,320,'左手拿吸管，紅端朝左')}`,
+  t:`<div class="lbl">步驟 2　起點</div><p class="big">紅端朝左拿好，<span class="nw">線頭留&nbsp;10&nbsp;公分。</span></p>
+   <p>線頭沿著吸管放，用膠帶貼在紅色那一段上，再從膠帶右邊開始繞第一圈。</p>
+   <p class="tip">線頭先貼好，繞到一半才不會鬆掉。</p>`},
+ {svg:`${straw(60,540,200)}${coil(150,262,200)}
+   <line x1="285" y1="176" x2="292" y2="224" stroke="${C.red}" stroke-width="7" stroke-linecap="round" marker-end="url(#ar)"/>
+   <line x1="294" y1="224" x2="300" y2="176" stroke="${C.red}" stroke-width="4" stroke-dasharray="6 5"/>
+   <path d="M215 105 Q270 110 282 160" fill="none" stroke="${C.red}" stroke-width="4" marker-end="url(#ar)"/>
+   ${T(200,90,'從上面',`fill="${C.red}"`)}${T(410,160,'往自己這邊繞下來',`fill="${C.red}"`)}${T(300,268,'再從下面繞回後面（虛線）')}
+   <line x1="200" y1="330" x2="470" y2="330" stroke="${C.ink}" stroke-width="5" marker-end="url(#ak)"/>${T(335,315,'一直往黑端前進')}`,
+  t:`<div class="lbl">步驟 3　方向</div><p class="big">線從吸管上面，往自己這邊繞下來，再從下面繞回後面。</p>
+   <p class="tip"><b>全班都照這個方向</b>，一圈接一圈往黑端前進。</p>
+   <p class="warn">中途不可以換方向反繞！</p>`},
+ {svg:`${straw(60,540,140)}${coil(120,300,140)}
+   <line x1="120" y1="190" x2="210" y2="190" stroke="${C.ink}" stroke-width="2"/><line x1="120" y1="182" x2="120" y2="198" stroke="${C.ink}" stroke-width="2"/><line x1="210" y1="182" x2="210" y2="198" stroke="${C.ink}" stroke-width="2"/><line x1="300" y1="182" x2="300" y2="198" stroke="${C.ink}" stroke-width="2"/><line x1="210" y1="190" x2="300" y2="190" stroke="${C.ink}" stroke-width="2"/>
+   ${T(165,222,'10&nbsp;圈')}${T(255,222,'20&nbsp;圈')}
+   <path d="M400 70 Q340 75 316 112" fill="none" stroke="${C.red}" stroke-width="4" marker-end="url(#ar)"/>${T(450,62,'手指往左推緊',`fill="${C.red}"`)}
+   <g transform="translate(70,265)">${coilS(0,90,0,9)}</g>${T(115,335,'○ 一圈貼一圈')}
+   <g transform="translate(250,265)">${coilS(0,90,0,20)}</g>${T(295,335,'✕ 留縫')}
+   <g transform="translate(430,265)">${coilS(0,40,0,9)}${coilS(10,50,0,9)}</g>${T(470,335,'✕ 重疊')}`,
+  t:`<div class="lbl">步驟 4　怎麼繞</div><p class="big">一圈貼著一圈，不重疊、不留縫。</p>
+   <p>邊繞邊數，一人繞、一人數。</p>
+   <p class="tip">每繞&nbsp;10&nbsp;圈，用手指把線圈往左推緊，在紙上畫一筆。</p>`},
+ {svg:`${straw(60,540,95)}${coil(120,440,95)}
+   <path d="M446 117 L500 98 L560 98 Q585 98 585 70" stroke="${C.wire}" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <rect x="474" y="69" width="44" height="52" rx="4" fill="#EDE7D3" opacity=".85" stroke="${C.ink}" stroke-width="2" stroke-dasharray="5 3"/>
+   ${T(250,155,'80&nbsp;圈：數到&nbsp;80&nbsp;就停')}${T(470,45,'線尾留&nbsp;10&nbsp;公分')}
+   ${straw(60,540,245)}${coil(120,280,245)}
+   <path d="M286 267 L500 250 L560 250 Q585 250 585 222" stroke="${C.wire}" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <rect x="474" y="219" width="44" height="52" rx="4" fill="#EDE7D3" opacity=".85" stroke="${C.ink}" stroke-width="2" stroke-dasharray="5 3"/>
+   ${T(250,305,'40&nbsp;圈（另一根吸管）：數到&nbsp;40&nbsp;就停')}`,
+  t:`<div class="lbl">步驟 5　收尾</div><p class="big">數到&nbsp;80&nbsp;就停，<span class="nw">線尾也留&nbsp;10&nbsp;公分，</span>用膠帶貼在黑色那一段上。</p>
+   <p>40&nbsp;圈那一根：做法一樣，數到&nbsp;40&nbsp;就停。</p>
+   <p class="tip">停在哪裡要看線的粗細，不一定剛好到黑端。到了黑端還不到&nbsp;80&nbsp;圈，就照同一個方向繞第二層回來。</p>`},
+ {svg:`<path d="M40 190 L360 190" stroke="${C.wire}" stroke-width="8" stroke-linecap="round"/>
+   <path d="M360 190 L540 190" stroke="${C.bright}" stroke-width="8" stroke-linecap="round"/>
+   <rect x="380" y="140" width="110" height="100" rx="6" fill="#D9B98C" stroke="${C.ink}" stroke-width="3" opacity=".85"/>
+   <line x1="360" y1="270" x2="540" y2="270" stroke="${C.ink}" stroke-width="2"/><line x1="360" y1="260" x2="360" y2="280" stroke="${C.ink}" stroke-width="2"/><line x1="540" y1="260" x2="540" y2="280" stroke="${C.ink}" stroke-width="2"/>
+   ${T(450,310,'約&nbsp;2&nbsp;公分')}${T(200,160,'有漆（暗）')}${T(435,120,'砂紙')}`,
+  t:`<div class="lbl">步驟 6</div><p class="big">用砂紙把兩端線頭的漆，<span class="nw">磨掉約&nbsp;2&nbsp;公分。</span></p>
+   <p>砂紙對折夾住線頭，邊轉邊拉，四周都要磨到。</p>
+   <p class="tip">磨好的樣子：整段變成發亮的銅色。</p>`},
+ {svg:`<rect x="190" y="40" width="220" height="70" rx="8" fill="#333" stroke="${C.ink}" stroke-width="3"/>
+   <text x="225" y="88" font-size="40" font-weight="900" fill="#fff" text-anchor="middle">+</text><rect x="362" y="71" width="26" height="7" fill="#fff"/>
+   <path d="M190 75 Q120 80 115 175" stroke="${C.red}" stroke-width="5" fill="none"/>
+   <path d="M410 75 Q480 80 485 175" stroke="${C.ink}" stroke-width="5" fill="none"/>
+   <path d="M115 175 L118 215" stroke="${C.wire}" stroke-width="4"/><path d="M485 175 L482 215" stroke="${C.wire}" stroke-width="4"/>
+   <circle cx="116" cy="180" r="10" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="484" cy="180" r="10" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="4 3"/>
+   ${straw(60,540,240)}${coil(120,475,240)}
+   ${T(70,165,'扭緊')}${T(530,165,'扭緊')}${T(300,140,'電池最後才裝',`fill="${C.red}"`)}`,
+  t:`<div class="lbl">步驟 7</div><p class="big"><span class="nw">紅色端接紅色導線<span class="po">（</span>正極<span class="pc">）</span></span><br><span class="nw">黑色端接黑色導線<span class="po">（</span>負極<span class="pc">）</span></span></p>
+   <p>扭緊後用膠帶包住，線圈就完成了。</p>
+   <p class="warn">先不要放電池，等老師說「通電」再裝。</p>`}
+];
+const DEFS=`<defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.red}"/></marker><marker id="ak" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${C.ink}"/></marker></defs>`;
+function showStep(i){
+  $('stepFig').innerHTML=`<svg viewBox="0 0 600 350" role="img" aria-label="步驟${i+1}示意圖">${DEFS}${STEPS[i].svg}</svg>`;
+  $('stepText').innerHTML=STEPS[i].t;
+  Z.s=1;Z.x=0;Z.y=0;applyZ();
+  $('stepSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.s===i));
+}
+const Z={s:1,x:0,y:0};const fig=$('stepFig');
+function applyZ(){const g=fig.querySelector('svg');if(g){g.style.transformOrigin='0 0';g.style.transform=`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`}fig.classList.toggle('zoomed',Z.s>1.001);$('zReset').hidden=Z.s<=1.001}
+function zoomAt(cx,cy,f){const g=fig.querySelector('svg');if(!g)return;const r=g.getBoundingClientRect();const px=cx-(r.left-Z.x),py=cy-(r.top-Z.y);const ns=Math.min(5,Math.max(1,Z.s*f));const k=ns/Z.s;Z.x=px-(px-Z.x)*k;Z.y=py-(py-Z.y)*k;Z.s=ns;if(ns<=1.001){Z.s=1;Z.x=0;Z.y=0}applyZ()}
+const PT=new Map();
+fig.addEventListener('pointerdown',e=>{PT.set(e.pointerId,{x:e.clientX,y:e.clientY});if(PT.size===2||Z.s>1)fig.setPointerCapture(e.pointerId)});
+fig.addEventListener('pointermove',e=>{const prev=PT.get(e.pointerId);if(!prev)return;
+  if(PT.size===2){const oid=[...PT.keys()].find(k=>k!==e.pointerId);const o=PT.get(oid);const d0=Math.hypot(prev.x-o.x,prev.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);if(d0>0)zoomAt((e.clientX+o.x)/2,(e.clientY+o.y)/2,d1/d0);e.preventDefault()}
+  else if(Z.s>1){Z.x+=e.clientX-prev.x;Z.y+=e.clientY-prev.y;applyZ();e.preventDefault()}
+  PT.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+['pointerup','pointercancel'].forEach(t=>fig.addEventListener(t,e=>PT.delete(e.pointerId)));
+fig.addEventListener('touchmove',e=>{if(e.touches.length>1||Z.s>1)e.preventDefault()},{passive:false});
+fig.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.15:1/1.15)},{passive:false});
+fig.addEventListener('dblclick',()=>{Z.s=1;Z.x=0;Z.y=0;applyZ()});
+$('zReset').addEventListener('click',()=>{Z.s=1;Z.x=0;Z.y=0;applyZ()});
+$('stepSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showStep(+b.dataset.s)});
+showStep(0);
+})();
+/* ===== 做電磁鐵、磁力強弱兩個實驗 ===== */
+(()=>{
+const $=id=>document.getElementById(id);
+const C={wire:'#B5651D',ink:'#1F2933',n:'#C8372D',s:'#2B5FA8',red:'#C8372D'};
+const ROD={wood:['木棒','#D9A766'],al:['鋁棒','#C9D1D8'],fe:['鐵棒','#5B6570']};
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="26" font-weight="800" fill="${C.ink}" text-anchor="middle" ${o}>${t}</text>`;
+function clip(x,y,a){return `<g transform="translate(${x},${y}) rotate(${a})"><path d="M-6 -14 V12 a6 6 0 0 0 12 0 V-16 a4.5 4.5 0 0 0 -9 0 V8" fill="none" stroke="#6B7680" stroke-width="2.6" stroke-linecap="round"/></g>`}
+/* 電磁鐵：紅端在左；swap=true 時電線互換（＋在右） */
+function rig(rod,swap,x1,x2,y){
+  let s=(rod?`<rect x="${x1-28}" y="${y-9}" width="${x2-x1+56}" height="18" rx="3" fill="${ROD[rod][1]}" stroke="${C.ink}" stroke-width="2.5"/>`:'')+`
+  <rect x="${x1}" y="${y-17}" width="${x2-x1}" height="34" rx="5" fill="#fff" stroke="${C.ink}" stroke-width="3"/>
+  <rect x="${x1}" y="${y-17}" width="36" height="34" rx="5" fill="${C.red}" stroke="${C.ink}" stroke-width="3"/>
+  <rect x="${x2-36}" y="${y-17}" width="36" height="34" rx="5" fill="${C.ink}" stroke="${C.ink}" stroke-width="3"/>`;
+  for(let x=x1+42;x<=x2-48;x+=8)s+=`<line x1="${x}" y1="${y-21}" x2="${x+5}" y2="${y+21}" stroke="${C.wire}" stroke-width="4" stroke-linecap="round"/>`;
+  const m=(x1+x2)/2,l=swap?C.ink:C.red,r=swap?C.red:C.ink;
+  const g=(x,plus)=>`<rect x="${x-13}" y="55" width="26" height="6" fill="#1F2933"/>`+(plus?`<rect x="${x-3}" y="45" width="6" height="26" fill="#1F2933"/>`:'');
+  s+=`<rect x="${m-95}" y="30" width="190" height="56" rx="7" fill="#333"/><rect x="${m-84}" y="38" width="168" height="40" rx="5" fill="#E9E4D6"/>${g(m-58,!swap)}${g(m+58,swap)}
+  <path d="M${m-95} 58 Q${x1+44} 62 ${x1+44} 110" fill="none" stroke="${l}" stroke-width="5"/><path d="M${x1+44} 110 L${x1+44} ${y-19}" stroke="${C.wire}" stroke-width="4"/>
+  <path d="M${m+95} 58 Q${x2-44} 62 ${x2-44} 110" fill="none" stroke="${r}" stroke-width="5"/><path d="M${x2-44} 110 L${x2-44} ${y-19}" stroke="${C.wire}" stroke-width="4"/>`;
+  return s}
+let rod='wood',rshow=false;
+function drawRod(){
+  const x1=130,x2=470,y=185,up=rshow&&rod==='fe';let c='';
+  [[150,325,80],[190,335,20],[230,322,100],[270,336,60],[310,325,-30],[350,336,85],[390,323,15],[430,335,110],[460,322,50]].forEach(a=>c+=clip(...a));
+  if(up)[[106,212,5],[104,240,-8],[110,268,6],[120,216,-15],[494,212,-5],[496,240,8],[490,268,-6],[480,216,15]].forEach(a=>c+=clip(...a));
+  $('rodFig').innerHTML=`<svg viewBox="0 0 600 360" role="img" aria-label="線圈裡放入${ROD[rod][0]}">${rig(rod,false,x1,x2,y)}${c}${T(300,240,ROD[rod][0])}</svg>`;
+  $('rodMsg').className='msg'+(rshow?(up?' ok':' bad'):'');
+  $('rodMsg').textContent=!rshow?'先預測，再動手試。':up?'鐵棒：吸起比較多迴紋針。':ROD[rod][0]+'：吸不起迴紋針。';
+  $('rodShow').textContent=rshow?'蓋住結果':'看參考結果';
+}
+$('rodSeg').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;rod=b.dataset.r;rshow=false;$('rodSeg').querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b));drawRod()});
+$('rodShow').addEventListener('click',()=>{rshow=!rshow;drawRod()});
+drawRod();
+/* 指北針：a=0 指北（上）；a=90 紅色端朝右；a=-90 紅色端朝左 */
+function compass(x,y,a){return `<circle cx="${x}" cy="${y}" r="50" fill="#fff" stroke="${C.ink}" stroke-width="4"/>${T(x,y-60,'北','style="font-size:19px"')}
+ <g transform="rotate(${a} ${x} ${y})"><path d="M${x} ${y-40} L${x+9} ${y} L${x-9} ${y}Z" fill="${C.red}"/><path d="M${x} ${y+40} L${x+9} ${y} L${x-9} ${y}Z" fill="#9AA5AF"/></g><circle cx="${x}" cy="${y}" r="4" fill="${C.ink}"/>`}
+let swap=false,pshow=false;
+function drawPol(){
+  const x1=150,x2=450,y=215,a=pshow?(swap?-90:90):0;
+  const L=swap?'N':'S',R=swap?'S':'N',col=p=>`style="font-size:40px;fill:${p==='N'?C.n:C.s}"`;
+  $('polFig').innerHTML=`<svg viewBox="0 0 600 330" role="img" aria-label="電磁鐵兩端各放一個指北針">${rig('fe',swap,x1,x2,y)}${compass(58,y,a)}${compass(542,y,a)}
+   ${pshow?T(160,288,L,col(L))+T(440,288,R,col(R)):T(160,286,'？')+T(440,286,'？')}${T(300,275,pshow?'通電':'還沒通電')}</svg>`;
+  $('polMsg').className='msg'+(pshow?' ok':'');
+  $('polMsg').textContent=!pshow?'先畫出你看到的指針方向，再看參考結果。':swap?'兩端互換：紅端變成 N 極，黑端變成 S 極。':'紅端是 S 極，黑端是 N 極。';
+  $('polShow').textContent=pshow?'蓋住結果':'看參考結果';
+}
+$('dirSeg').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;swap=b.dataset.d==='1';pshow=false;$('dirSeg').querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b));drawPol()});
+$('polShow').addEventListener('click',()=>{pshow=!pshow;drawPol()});
+drawPol();
+$('recK').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('pre')){const o=['？','吸得起','吸不起'];b.textContent=o[(o.indexOf(b.textContent)+1)%3];return}
+  const n=b.parentNode.querySelector('b');n.textContent=Math.max(0,+n.textContent+(b.textContent==='＋'?1:-1))});
+/* 上次發現 */
+function reSvg(v){let c='';const y=185;[[150,325,80],[190,335,20],[230,322,100],[270,336,60],[310,325,-30],[350,336,85],[390,323,15],[430,335,110],[460,322,50]].forEach(a=>c+=clip(...a));
+  if(v)[[106,212,5],[104,240,-8],[110,268,6],[120,216,-15],[494,212,-5],[496,240,8],[490,268,-6],[480,216,15]].forEach(a=>c+=clip(...a));
+  return `<svg viewBox="0 0 600 360" role="img" aria-label="${v?'線圈放進鐵棒，吸起迴紋針':'只有線圈，吸不起迴紋針'}">${rig(v?'fe':'',false,130,470,y)}${c}${T(300,245,v?'吸起迴紋針':'吸不起迴紋針')}</svg>`}
+$('r1a').innerHTML=reSvg(0);$('r1b').innerHTML=reSvg(1);
+/* 各組磁極 */
+let gn=6;const gv={};
+function drawGp(){let h='<tr><th></th>';for(let i=1;i<=gn;i++)h+=`<th>第${i}組</th>`;h+='</tr>';
+  ['紅端接＋','兩端互換'].forEach((t,r)=>{h+=`<tr><td>${t}</td>`;for(let i=1;i<=gn;i++){const v=gv[r+'-'+i]||'？';h+=`<td><button data-k="${r}-${i}" class="v${v}" aria-label="第${i}組${t}">${v}</button></td>`}h+='</tr>'});
+  $('gp').innerHTML=h;$('gMinus').disabled=gn<=2;$('gPlus').disabled=gn>=8}
+$('gp').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const o=['？','N','S'],k=b.dataset.k,v=gv[k]=o[(o.indexOf(gv[k]||'？')+1)%3];b.textContent=v;b.className='v'+v});
+$('gMinus').addEventListener('click',()=>{gn--;drawGp()});$('gPlus').addEventListener('click',()=>{gn++;drawGp()});drawGp();
+/* 兩個實驗共用 x1～x7 頁；ex='bat' 是實驗一（電池串聯的數量），'turn' 是實驗二（線圈的圈數） */
+const N=t=>`<span class="nw">${t}</span>`,K=t=>`<span class="blank">${t}</span>`;
+const SET={2:[['','','',''],['','','','']]},SAV={1:false,2:false}; /* 比 1、2 個和比 2、3 個電池的紀錄各存一份 */
+let bp=1; /* 實驗一 A 組的電池數，B 組多 1 個 */
+const EXP={turn:{n:'線圈的圈數（圈）',a:'40',b:'80',u:' 圈',chg:'線圈的圈數',ch:'線圈圈數與吸引迴紋針數量關係圖'},
+  bat:{n:'電池串聯的數量（個）',a:'1',b:'2',u:' 個',chg:'電池串聯的數量',ch:'電池串聯數量與吸引迴紋針數量關係圖'}};
+const VARS=['線圈的圈數','電池串聯的數量','電池的規格','鐵棒','迴紋針的規格','通電的時間'];
+let ex='bat',vs={},sel=[0,0],book=false,st=0,vw=0,hw=0;
+const D={turn:[['','','',''],['','','','']],bat:[['','','',''],['','','','']]},avgOn={turn:false,bat:false},BOOK=[['－','6','5','4'],['－','11','9','8']];
+const L=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="26" font-weight="900" fill="${C.ink}" text-anchor="middle" ${o}>${t}</text>`;
+const svg=(w,h,l,b)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${b}</svg>`;
+/* 一個電池：＋在左 */
+const cell=(x,y,w=70)=>`<rect x="${x}" y="${y+9}" width="6" height="16" fill="${C.ink}"/><rect x="${x+6}" y="${y}" width="${w-8}" height="34" rx="4" fill="#F2C14E" stroke="${C.ink}" stroke-width="2.5"/><text x="${x+20}" y="${y+25}" font-size="24" font-weight="900" text-anchor="middle" fill="${C.ink}">＋</text><text x="${x+w-15}" y="${y+25}" font-size="24" font-weight="900" text-anchor="middle" fill="${C.ink}">－</text>`;
+/* 電池盒：on=有沒有裝電池；回傳寬度用 bw() */
+const bw=n=>n*70+16;
+function box(x,y,n,on){let q=`<rect x="${x}" y="${y}" width="${bw(n)}" height="50" rx="7" fill="#46525E"/>`;for(let i=0;i<n;i++)q+=on?cell(x+8+i*70,y+8):`<rect x="${x+12+i*70}" y="${y+9}" width="62" height="32" rx="4" fill="#fff" stroke="#9AA5AF" stroke-width="2" stroke-dasharray="6 5"/>`;return q}
+/* 橫放的電磁鐵；red 端在左 */
+function hcoil(x1,x2,y,step,rod=true){let q=(rod?`<rect x="${x1-26}" y="${y-8}" width="${x2-x1+52}" height="16" rx="3" fill="${ROD.fe[1]}" stroke="${C.ink}" stroke-width="2.5"/>`:'')+`<rect x="${x1}" y="${y-16}" width="${x2-x1}" height="32" rx="5" fill="#fff" stroke="${C.ink}" stroke-width="3"/><rect x="${x1}" y="${y-16}" width="20" height="32" rx="4" fill="${C.red}" stroke="${C.ink}" stroke-width="3"/><rect x="${x2-20}" y="${y-16}" width="20" height="32" rx="4" fill="${C.ink}"/>`;
+  for(let x=x1+26;x<=x2-30;x+=step)q+=`<line x1="${x}" y1="${y-20}" x2="${x+4}" y2="${y+20}" stroke="${C.wire}" stroke-width="3.5" stroke-linecap="round"/>`;return q}
+function rigH(x1,x2,y,step,n,on,gap=125){const m=(x1+x2)/2,w=bw(n),by=y-gap;return hcoil(x1,x2,y,step)+box(m-w/2,by,n,on)+
+  `<path d="M${m-w/2} ${by+25} H${Math.min(m-w/2-14,x1+30)} V${y-55} H${x1+30} V${y-18}" fill="none" stroke="${C.red}" stroke-width="4"/><path d="M${m+w/2} ${by+25} H${Math.max(m+w/2+14,x2-30)} V${y-55} H${x2-30} V${y-18}" fill="none" stroke="${C.ink}" stroke-width="4"/>`}
+/* 直立的電磁鐵，下端朝迴紋針；(cx,cy) 是線圈中心 */
+function rigV(cx,cy,step,n,on,up){const bx=cx+95,by=cy-75,w=bw(n);let c='';
+  if(up)[[0,96,0],[-13,108,20],[13,110,-20],[-6,130,8],[9,136,-12],[0,158,4]].forEach(a=>c+=clip(cx+a[0],cy+a[1]+8,a[2]));
+  return `<g transform="rotate(90 ${cx} ${cy})">${hcoil(cx-68,cx+68,cy,step)}</g>`+box(bx,by-25,n,on)+
+  `<path d="M${bx} ${by} H${cx+50} V${cy-38} H${cx+18}" fill="none" stroke="${C.red}" stroke-width="4"/><path d="M${bx+w} ${by} h18 V${cy+38} H${cx+18}" fill="none" stroke="${C.ink}" stroke-width="4"/>${c}`}
+const pile=(x,y)=>[[-70,14,80],[-48,2,20],[-30,16,100],[-10,4,60],[8,16,-30],[26,2,85],[44,14,15],[64,6,110],[-20,-8,45],[14,-8,-60]].map(a=>clip(x+a[0],y+a[1],a[2])).join('');
+const tray=(x,y,w=190)=>`<path d="M${x-w/2} ${y} L${x-w/2+16} ${y+34} H${x+w/2-16} L${x+w/2} ${y}" fill="#DCE7F3" stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"/>`;
+const arrow=(x1,y1,x2,y2,c='#9A4A0B')=>{const a=Math.atan2(y2-y1,x2-x1)*180/Math.PI;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="6"/><path d="M8 0 L-14 -12 L-14 12Z" fill="${c}" transform="translate(${x2},${y2}) rotate(${a})"/>`};
+const chip=(x,y,t,k,w)=>{w=w||t.length*25+24;return `<rect x="${x-w/2}" y="${y-25}" width="${w}" height="36" rx="8" fill="${k==='chg'?'#FBF0E1':'#E6EEF8'}" stroke="${k==='chg'?'#9A4A0B':'#1D4F91'}" stroke-width="3"/><text x="${x}" y="${y+2}" font-size="24" font-weight="900" text-anchor="middle" fill="${k==='chg'?'#9A4A0B':'#1D4F91'}">${t}</text>`};
+const nA=()=>ex==='bat'?bp:1,nB=()=>ex==='bat'?bp+1:1,sA=()=>ex==='bat'?7:14;
+const bulb=(x,y,r)=>`${r?[0,45,90,135,180,225,270,315].map(a=>`<line x1="${x+32*Math.cos(a*Math.PI/180)}" y1="${y+32*Math.sin(a*Math.PI/180)}" x2="${x+(32+r)*Math.cos(a*Math.PI/180)}" y2="${y+(32+r)*Math.sin(a*Math.PI/180)}" stroke="#E0A526" stroke-width="5" stroke-linecap="round"/>`).join(''):''}<circle cx="${x}" cy="${y}" r="25" fill="${r>14?'#FFD84D':'#FFF3C4'}" stroke="${C.ink}" stroke-width="3"/><rect x="${x-11}" y="${y+23}" width="22" height="18" fill="#9AA5AF" stroke="${C.ink}" stroke-width="2.5"/>`;
+/* 步驟 */
+function steps(){const t=ex==='turn',E=EXP[ex],a=E.a+E.u,b=E.b+E.u;return [
+ {h:'準備器材',li:['照圖點一次，少了就先說','線頭要發亮，沒有就再磨一次','分工：拿線圈、裝電池、計時、記錄'],k:['same','鐵棒、迴紋針，A 和 B 都用同一組'],
+  f:()=>{const c=(i,q,l)=>`<g transform="translate(${(i%3)*214},${(i/3|0)*178})"><rect x="6" y="6" width="202" height="166" rx="12" fill="#FBFAF6" stroke="#D9D4C7" stroke-width="2"/>${q}${L(107,156,l,'style="font-size:22px"')}</g>`;
+   return svg(642,356,'器材圖',c(0,t?hcoil(40,174,50,14,false)+hcoil(40,174,104,7,false):hcoil(40,174,78,7,false),t?'40 圈、80 圈線圈':'80 圈線圈 1 個')+c(1,`<rect x="22" y="70" width="170" height="16" rx="3" fill="${ROD.fe[1]}" stroke="${C.ink}" stroke-width="2.5"/>`,'鐵棒 1 支')
+   +c(2,(t?[[72,62]]:bp===1?[[72,36],[72,84]]:[[72,16],[72,56],[72,96]]).map(p=>cell(...p)).join(''),`電池 ${nB()} 個`)+c(3,box(107-bw(nB())/2,50,nB(),false)+`<path d="M${107-bw(nB())/2} 75 h-10 V116 h40" fill="none" stroke="${C.red}" stroke-width="4"/><path d="M${107+bw(nB())/2} 75 h10 V116 h-40" fill="none" stroke="${C.ink}" stroke-width="4"/>`,'電池盒')
+   +c(4,pile(107,80),'迴紋針一堆')+c(5,tray(107,66,150),'空盤 1 個'))}},
+ {h:'接電線，電池先不裝',li:['鐵棒放進線圈，兩端都要露出來','紅端接＋的電線，黑端接－的電線','電線和線頭扭緊'],k:['same',t?'40 圈和 80 圈，接的方向要一樣':'A 和 B 都用這個 80 圈的線圈'],
+  f:()=>svg(642,356,'接線圖',rigH(170,470,250,t?14:9,nA(),false,170)+L(78,196,'紅端接＋',`style="fill:${C.red}"`)+L(562,196,'黑端接－')+L(320,58,'電池先不裝')+L(320,318,t?'先接 A：40 圈的線圈':'80 圈的線圈，放進鐵棒'))},
+ {h:'鐵棒碰到迴紋針',li:['迴紋針堆成一小堆','鐵棒的一端輕輕碰到迴紋針堆','手拿最上面的吸管，不要握住線圈'],k:['same','每次都用同一端，碰同一堆迴紋針'],
+  f:()=>svg(642,356,'鐵棒下端碰到迴紋針堆',pile(190,300)+rigV(190,180,sA(),nA(),false)+arrow(330,322,232,290)+L(470,330,'每次都用這一端'))},
+ {h:'通電 3 秒，提起來',li:['裝上電池，開始數 3 秒','慢慢提起來，移到空盤上方','時間到就拿出電池'],k:['same','每次都通電 3 秒，提起的速度差不多'],
+  f:()=>svg(642,356,'通電後提起迴紋針，移到空盤上方',pile(100,318)+rigV(230,140,sA(),nA(),true,true)+arrow(95,280,95,170)+arrow(310,312,410,312)+tray(520,290)+L(95,150,'提起來')+L(505,72,'電池裝上了'))},
+ {h:'拿出電池，數一數',li:['在空盤上方拿出電池，迴紋針會掉下來','還黏著的，輕輕撥進空盤一起數','馬上寫下數量，再把迴紋針倒回去'],k:['same','每次都用一樣的方法數'],
+  f:()=>svg(642,356,'拿出電池後，迴紋針掉進空盤',rigV(190,125,sA(),nA(),false)+tray(190,300,240)+[[130,304,80],[160,312,100],[190,304,70],[220,312,95],[250,304,85]].map(a=>clip(...a)).join('')+arrow(190,238,190,282)+(nA()>1?cell(360,185)+cell(434,185):cell(395,185))+L(435,250,'電池拿出來')+L(465,325,'一個一個數'))},
+ {h:'A 做三次，換 B 再做三次',li:[`A（${a}${t?'':'電池'}）重複步驟 3～5，做滿三次`,t?`換 B：鐵棒移到 <b class="key">80&nbsp;圈</b>的線圈，電線重新接好`:`換 B：電池改成 <b class="key">${bp+1}&nbsp;個串聯</b>，其他都不動`,'B 也做滿三次'],k:['chg',`只改「${E.chg}」`],
+  f:()=>svg(642,356,'A 和 B 各做三次',[0,1].map(g=>{const x=g*330,n=g?nB():nA();return rigH(x+55,x+257,205,g||!t?6.5:13,n,true,130)+chip(x+156,38,`${'AB'[g]}　${g?b:a}`,'chg',160)+[0,1,2].map(i=>`<rect x="${x+66+i*64}" y="250" width="50" height="50" rx="8" fill="#fff" stroke="${C.ink}" stroke-width="3"/>`+L(x+91+i*64,332,`${i+1}`)).join('')}).join(''))}]}
+const TX={bat:{
+ x1h:'電流變大，電磁鐵的磁力會變強嗎？',x1l:'以前學過：電池串聯，小燈泡更亮',
+ x1f:()=>svg(560,330,'一個電池的小燈泡比較暗，兩個電池串聯的小燈泡比較亮',[[140,1,8],[420,2,24]].map(([x,n,r])=>{const w=bw(n);return bulb(x,95,r)+box(x-w/2,215,n,true)+`<path d="M${x-w/2} 240 H${x-100} V128 H${x-11}" fill="none" stroke="${C.red}" stroke-width="4"/><path d="M${x+w/2} 240 H${x+100} V128 H${x+11}" fill="none" stroke="${C.ink}" stroke-width="4"/>`+L(x,305,`${n} 個電池`)}).join('')),
+ x1t:()=>`<p>電池串聯愈多，小燈泡愈亮，因為${N('電流<b class="key">愈大</b>。')}</p><p>${N(`換成電磁鐵，怎麼看磁力強不強？`)}<br>看吸起的迴紋針${K('多不多')}。</p>`,
+ fair:`<p class="q" style="font-size:1.35rem">有一組這樣做：</p><table class="cmp"><tr><th></th><th>A</th><th>B</th></tr><tr><td>電池串聯的數量</td><td>1 個</td><td>2 個</td></tr><tr><td>迴紋針</td><td>大支的</td><td>小支的</td></tr></table>
+  <p class="big" style="margin-top:.6rem">B 吸起的數量比較多，一定是因為電池多嗎？</p><div class="ans"><p>${K('不一定')}，因為${K('迴紋針的大小')}也改變了。</p><p>要怎麼改，才公平？${N(`A 和 B 都用${K('同一種迴紋針')}。`)}</p></div>`,
+ safe:['通電 <b class="key">3 秒</b>就拿出電池','電池愈多，電流愈大，線圈<b class="key">更燙</b>，不要握住線圈','電池最後才裝，換 B 之前先拿出來','串聯時，前一個的－接下一個的＋','線頭很尖，不要對著人'],
+ fix:[['完全吸不起來','線頭再磨亮，接頭扭緊；看電池的＋、－有沒有放對'],['A、B 吸起的一樣多','兩個電池是不是串聯？其中一個可能沒電，換新的'],['三次的數量差很多','每次的位置、秒數都要一樣，再多做一次'],['愈後面吸得愈少','電池快沒電了，A、B 都換成新的再做'],['拿出電池還吸得住','輕輕撥下來，等一下再做下一次']],
+ hwN:'實驗一的結果，寫在<b>習作 47 頁</b>，操作變因勾「電池的數量」。',
+ x7h:'結論：電流和磁力有什麼關係？',
+ x7t:()=>`<p>串聯的電池愈多，電流${K('愈大')}，${N(`電磁鐵的磁力${K('愈強')}。`)}</p><p>這次的操作變因是${K('電池串聯的數量')}。</p><p>這次的控制變因有${K('線圈的圈數、鐵棒、迴紋針')}等。</p><p class="tip" style="font-size:1.05rem">和你的假設一樣嗎？不一樣，先找原因：${N('數錯了、')}${N('電池沒電，')}${N('還是位置不同？')}</p><div class="tbar"><button class="btn" data-go="7">接著做實驗二</button></div>`},
+turn:{
+ x1h:'線圈的圈數變多，磁力會變強嗎？',x1l:'同樣長的吸管，繞 40 圈和 80 圈',
+ x1f:()=>svg(560,330,'40 圈的線圈比較疏，80 圈的線圈比較密',hcoil(130,430,95,16)+L(280,155,'40 圈')+hcoil(130,430,225,8)+L(280,285,'80 圈')),
+ x1t:()=>`<p>先複習：串聯的電池愈多，${N('磁力<b class="key">愈強</b>。')}</p><p>實驗二要改變<b class="key">線圈的圈數</b>。</p><p>那電池的數量呢？${N(`這次要${K('保持一樣')}。`)}</p>`,
+ fair:`<p class="q" style="font-size:1.35rem">有一組這樣做：</p><table class="cmp"><tr><th></th><th>A</th><th>B</th></tr><tr><td>線圈的圈數</td><td>40 圈</td><td>80 圈</td></tr><tr><td>電池</td><td>新的 1 個</td><td>用很久的 1 個</td></tr></table>
+  <p class="big" style="margin-top:.6rem">B 吸起的數量比較少，可以說圈數多，磁力比較弱嗎？</p><div class="ans"><p>${K('不可以')}，因為${K('電池')}也不一樣。</p><p>要怎麼改，才公平？${N(`A 和 B 都用${K('同一個電池')}。`)}</p></div>`,
+ safe:['通電 <b class="key">3 秒</b>就拿出電池','線圈會發燙，不要握住線圈','換線圈、換接線，都要<b class="key">先拿出電池</b>','兩個線圈都是紅端接＋、黑端接－','線頭很尖，不要對著人'],
+ fix:[['其中一個線圈吸不起來','那個線圈的線頭再磨亮，接頭扭緊'],['A、B 吸起的一樣多','再數一次圈數；看看有沒有繞錯方向'],['三次的數量差很多','每次的位置、秒數都要一樣，再多做一次'],['愈後面吸得愈少','電池快沒電了，換新的，A、B 重新做'],['鐵棒很緊，抽不出來','慢慢轉著抽，不要硬拉線圈']],
+ hwN:'實驗二照同樣的表格和長條圖，畫在<b>筆記本</b>，操作變因寫「線圈的圈數」。',
+ x7h:'結論：圈數和磁力有什麼關係？',
+ x7t:()=>`<p>線圈的圈數愈多，${N(`電磁鐵的磁力${K('愈強')}。`)}</p><p>這次的操作變因是${K('線圈的圈數')}。</p><p>這次的控制變因有${K('電池的數量、鐵棒、迴紋針')}等。</p><p>兩個實驗合起來，影響磁力強弱的因素有${K('電池串聯的數量')}和${K('線圈的圈數')}。</p><p class="tip" style="font-size:1.05rem">和你的假設一樣嗎？還有哪些因素可能影響磁力？</p>`}};
+const HYP=`<div class="tip" style="margin-top:auto; font-size:1.15rem"><b>我們的假設</b>（用筆寫在格子裡）<br>${N('改變<span class="wr"></span>的<span class="wr"></span>，')}<br>可以改變電磁鐵的磁力強弱。</div>`;
+/* 筆跡分開存：每頁的隱藏標記寫上實驗與步驟 */
+const mark=()=>document.querySelectorAll('.xp').forEach(p=>{p.querySelector('.sub .on').textContent=ex+'-'+({x2:vw,x3:st,x5:hw}[p.id]||0)});
+const glue=()=>document.querySelectorAll('.blank').forEach(b=>{const n=b.nextSibling;if(!n||n.nodeType!==3||!/^[，。、？]/.test(n.data))return;const w=document.createElement('span');w.className='nw';n.splitText(1);b.before(w);w.append(b,n)});
+function drawExp(){const X=TX[ex];
+  $('x1h').textContent=X.x1h;$('x1l').textContent=X.x1l;$('x1f').innerHTML=X.x1f();$('x1t').innerHTML=X.x1t()+HYP;
+  $('x7h').textContent=X.x7h;$('x7t').innerHTML=X.x7t();$('fair').innerHTML=X.fair;
+  $('safe').innerHTML=X.safe.map(x=>`<li>${x}</li>`).join('');$('fixT').innerHTML=X.fix.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');$('hwN').innerHTML=X.hwN;
+  drawVw();drawVars();drawCmp(false);drawSt();drawHw();drawDat();drawGt();glue()}
+function drawGt(){const E=EXP[ex];$('gt').innerHTML='<tr><th>組別</th>'+[1,2,3,4,5,6].map(i=>`<th>${i}</th>`).join('')+'</tr>'+[E.a,E.b].map((v,g)=>`<tr><th>${'AB'[g]}　${v}${E.u}${ex==='bat'?'電池':''}</th>${'<td></td>'.repeat(6)}</tr>`).join('')}
+function drawVw(){document.querySelectorAll('#x2 [data-w]').forEach(r=>r.style.display=+r.dataset.w===vw?'':'none');$('vSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===vw));mark()}
+$('vSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;vw=+b.dataset.v;drawVw()});
+function drawCmp(show){const E=EXP[ex],t=ex==='turn',o=(x)=>[x,x];
+  const rows=[['線圈的圈數',...(t?['40 圈','80 圈']:o('80 圈'))],['電池串聯的數量',...(t?o('1 個'):[E.a+' 個',E.b+' 個'])],['電池的規格',...o('同一種，一樣新')],['鐵棒',...o('同一支')],['迴紋針的規格',...o('同一種')],['通電的時間',...o('3 秒')]];
+  $('cmpT').innerHTML='<tr><th></th><th>A</th><th>B</th></tr>'+rows.map(r=>`<tr class="${show?(r[0]===E.chg?'chg':'same'):'hide'}">${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');$('cmpBtn').textContent=show?'蓋住':'看 A、B 要怎麼設定';$('cmpBtn').dataset.s=show?1:''}
+$('cmpBtn').addEventListener('click',()=>drawCmp(!$('cmpBtn').dataset.s));
+function drawVars(m){$('vars').innerHTML=VARS.map((v,i)=>{const k=vs[ex+i];return `<button data-i="${i}" class="${k||''}">${v}<i>${k==='chg'?'要改變':k==='same'?'要一樣':'？'}</i></button>`}).join('');
+  $('vMsg').className='msg';$('vMsg').textContent=m||`想知道「${EXP[ex].chg}」有沒有影響。點一下「要改變」，再點一下「要一樣」。`}
+$('vars').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const k=ex+b.dataset.i;vs[k]=vs[k]==='chg'?'same':'chg';drawVars()});
+$('vClr').addEventListener('click',()=>{VARS.forEach((_,i)=>delete vs[ex+i]);drawVars()});
+$('vChk').addEventListener('click',()=>{const bad=VARS.map((v,i)=>i).filter(i=>vs[ex+i]!==(VARS[i]===EXP[ex].chg?'chg':'same')),emp=bad.filter(i=>!vs[ex+i]);
+  bad.forEach(i=>{if(vs[ex+i])$('vars').children[i].classList.add('no')});const M=$('vMsg');M.className='msg '+(bad.length?'bad':'ok');
+  M.textContent=!bad.length?`操作變因是「${EXP[ex].chg}」，其他五項都是控制變因。`:bad.length>emp.length?'紅框的再想一想。':'還有 '+emp.length+' 項沒選。'});
+function drawSt(){const S=steps(),q=S[st];$('x3h').textContent=`步驟 ${st+1}　${q.h}`;
+  /* 按鈕只換樣式、不重建：重建會讓寫字工具收不到換步驟的通知，筆跡不會分開 */
+  const sb=$('stSeg');if(!sb.children.length)sb.innerHTML=S.map((_,i)=>`<button data-s="${i}" aria-label="步驟 ${i+1}">${i+1}</button>`).join('')+'<button data-s="n" style="margin-left:auto"></button>';
+  [...sb.children].forEach((b,i)=>{if(i<6)b.classList.toggle('on',i===st);else b.textContent=st<5?'下一步':'回第 1 步'});
+  $('stFig').innerHTML=q.f();
+  $('stTxt').innerHTML=`<ol class="list">${q.li.map(x=>`<li>${x}</li>`).join('')}</ol><div class="box2 ${q.k[0]}"><h3>${q.k[0]==='chg'?'操作變因':'控制變因'}</h3><p>${q.k[1]}</p></div>`+(ex==='bat'&&st===0?`<button class="btn ghost" id="bpBtn" style="margin-top:.5rem">${bp===1?'改成比 2 個和 3 個電池':'改回比 1 個和 2 個電池'}</button>`:'');mark()}
+$('stSeg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;st=b.dataset.s==='n'?(st+1)%6:+b.dataset.s;drawSt()});
+$('stTxt').addEventListener('click',e=>{if(!e.target.closest('#bpBtn'))return;bp=3-bp;EXP.bat.a=String(bp);EXP.bat.b=String(bp+1);SET[3-bp]=D.bat;SAV[3-bp]=avgOn.bat;D.bat=SET[bp];avgOn.bat=SAV[bp];drawExp()});
+/* 怎麼記錄 */
+const bars=(v,o)=>{const E=o||EXP[ex],mx=Math.max(0,...v.map(x=>x||0)),top=mx<=20?20:mx<=50?50:100,k=top/(top===20?4:5),Y=q=>270-q/top*230;let c='';
+  for(let q=0;q<=top;q+=k)c+=`<line x1="80" y1="${Y(q)}" x2="480" y2="${Y(q)}" stroke="${q?'#D9D4C7':C.ink}" stroke-width="${q?2:3}"/><text x="68" y="${Y(q)+8}" font-size="24" font-weight="700" text-anchor="end" fill="${C.ink}">${q}</text>`;
+  v.forEach((x,g)=>{const X=150+g*160;if(x!==null)c+=`<rect x="${X}" y="${Y(x)}" width="100" height="${270-Y(x)}" fill="${g?'#1D4F91':'#7FA3CF'}"/>`+L(X+50,Y(x)-10,x);c+=L(X+50,304,'AB'[g]+'　'+(g?E.b:E.a)+E.u)});
+  return svg(500,316,E.ch,`<line x1="80" y1="30" x2="80" y2="270" stroke="${C.ink}" stroke-width="3"/>${c}`)};
+function drawHw(){const f=i=>hw===i?' class="f"':'',v=(g,i)=>hw>=1?BOOK[g][i+1]:'';
+  $('hwSeg').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===hw));
+  $('hwB').style.display=hw?'':'none';$('hwL').innerHTML=hw===0?`<table class="cmp six">${[['改變什麼',`電池串聯的數量：${EXP.bat.a} 個、${EXP.bat.b} 個`],['保持相同','線圈、鐵棒、迴紋針、通電時間'],['觀察什麼','吸起迴紋針的數量'],['我估計','動手前先估計，A、B 各寫一個數字'],['我量到','三次的數量和平均'],['單位','個']].map((r,i)=>`<tr class="${i===0?'chg':i===1?'same':''}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`:hw>=3?`<div class="stage">${bars([5,9],EXP.turn)}</div>`:`<table class="rec hw"><tr><th${f(0)}>線圈的圈數（圈）</th><th${f(0)}>A　40</th><th${f(0)}>B　80</th></tr>${['第一次','第二次','第三次'].map((t,i)=>`<tr><td>${t}</td><td${f(1)}>${v(0,i)}&nbsp;</td><td${f(1)}>${v(1,i)}&nbsp;</td></tr>`).join('')}<tr><td>平均</td><td${f(2)}>${hw>1?5:''}&nbsp;</td><td${f(2)}>${hw>1?9:''}&nbsp;</td></tr></table>`;
+  $('hwR').innerHTML=[['動手前先寫',['改變的只能有一項','先估計，再動手量','寫數字，也要寫單位']],['每次數完，馬上寫',['A、B 各寫三次','數到幾個就寫幾個，不要猜，也不要改','先看清楚是 A 還是 B，再寫']],['算平均',['A：（6＋5＋4）÷3＝5','B：（11＋9＋8）÷3＝9.33…，寫 9','四捨五入到整數','平均比較可靠，但三次還是有差異']],['畫長條圖',['直的寫「吸引迴紋針數量（個）」，標上刻度','橫的寫 A、B','照平均的數量畫，兩條一樣寬']],['看圖說說看',[`直的軸，一格是${K('5 個')}`,`B 比 A 多${K('4 個')}`,`A 的平均是 5 個，${N('每次都剛好 5 個嗎？')}<br>${K('不是，三次有多有少')}`,`B 的長條比較高，表示${N(`吸起的迴紋針${K('比較多')}`)}`]]][hw].map((x,i)=>i?`<ul class="list" style="font-size:1.15rem">${x.map(y=>`<li>${y}</li>`).join('')}</ul>`:`<h3 style="font-size:1.4rem">${x}</h3>`).join('');mark()}
+$('hwSeg').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;hw=+b.dataset.h;drawHw()});
+/* 填紀錄 */
+/* 每組四格：第 0 格是「我估計」，後三格是量到的 */
+const full=r=>r.slice(1).every(x=>x!==''),avg=r=>Math.round(r.slice(1).reduce((a,x)=>a+ +x,0)/3);
+function drawDat(){if(ex!=='turn')book=false;const E=EXP[ex],d=book?BOOK:D[ex],on=avgOn[ex]||book;
+  $('dat').innerHTML=`<tr><th>${E.n}</th><th>A　${E.a}</th><th>B　${E.b}</th></tr>`+['我估計','第一次','第二次','第三次'].map((t,i)=>`<tr${i?'':' class="est"'}><td>${t}</td>${[0,1].map(g=>`<td><button class="cell${!book&&sel[0]===g&&sel[1]===i?' sel':''}" data-g="${g}" data-i="${i}" aria-label="${'AB'[g]} ${t}">${d[g][i]===''?'？':d[g][i]}</button></td>`).join('')}</tr>`).join('')
+   +`<tr><td>平均</td>${[0,1].map(g=>`<td>${on&&full(d[g])?`<b class="key" style="font-size:1.25rem">${avg(d[g])}</b>`:'？'}</td>`).join('')}</tr>`;
+  $('pad').querySelectorAll('button').forEach(b=>b.disabled=book);$('exBtn').style.display=ex==='turn'?'':'none';$('exBtn').textContent=book?'回到我們的紀錄':'看課本的例子';$('avgBtn').disabled=book;
+  const v=[0,1].map(g=>on&&full(d[g])?avg(d[g]):null);$('chart').innerHTML=bars(v);
+  $('chT').textContent=E.ch+'（單位：個）'+(book?'　課本 112 頁的例子':'');
+  const M=$('cMsg'),both=v[0]!==null&&v[1]!==null;M.className='msg'+(both?' ok':'');
+  M.textContent=both?(v[0]===v[1]?'A 和 B 的平均一樣多。':(v[0]>v[1]?'A':'B')+' 的平均比較多，磁力比較強。'+(!book&&d[0][0]!==''&&d[1][0]!==''?`你估計 A ${d[0][0]} 個、B ${d[1][0]} 個，和量到的差多少？`:'')):full(d[0])&&full(d[1])?'三次加起來除以 3，四捨五入到整數。':d[0][0]===''||d[1][0]===''?(ex==='turn'?'看實驗一吸起幾個，再填「我估計」。':'先填「我估計」，再動手做。'):'點格子，再按數字填進去。'}
+$('pad').innerHTML=['1','2','3','4','5','清除','6','7','8','9','0','下一格'].map(x=>`<button data-n="${x}">${x}</button>`).join('');
+$('pad').querySelectorAll('[data-n=清除],[data-n=下一格]').forEach(b=>b.style.fontSize='.95rem');
+$('dat').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b||book)return;sel=[+b.dataset.g,+b.dataset.i];drawDat()});
+$('pad').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b||book)return;const n=b.dataset.n,r=D[ex][sel[0]];
+  if(n==='下一格'){const k=(sel[0]*4+sel[1]+1)%8;sel=[k/4|0,k%4]}else if(n==='清除')r[sel[1]]='';else r[sel[1]]=r[sel[1]].length>1?n:String(+(r[sel[1]]+n));
+  if(n!=='下一格')avgOn[ex]=false;drawDat()});
+$('avgBtn').addEventListener('click',()=>{const d=D[ex];if(!full(d[0])||!full(d[1])){$('cMsg').className='msg bad';$('cMsg').textContent='還有格子沒填。';return}avgOn[ex]=true;drawDat()});
+$('exBtn').addEventListener('click',()=>{book=!book;drawDat()});
+drawExp();
+window.U4={setEx(x){if(x===ex)return;ex=x;st=vw=hw=0;sel=[0,0];drawExp()}};
+})();
+/* ===== 筆記、分頁、首頁 ===== */
+/* 單元筆記：[[ ]] 裡是答案 */
+(()=>{
+const $=id=>document.getElementById(id),A=(q,r=document)=>[...r.querySelectorAll(q)];
+const n='<span class="n">N&nbsp;極</span>',s='<span class="s">S&nbsp;極</span>';
+const NOTES={
+1:['指北針',[['指針',`指北針的指針靜止時，會指向[[南北]]方位。`,`磁鐵 N&nbsp;極靠近指北端，指北端被[[推開]]；S&nbsp;極靠近指北端，指北端被[[吸過來]]。`,`指北端是[[N 極]]，指南端是[[S 極]]，所以指針也是[[磁鐵]]。`],
+  ['磁鐵的兩極','同極[[相斥]]，異極[[相吸]]。'],['磁力線','用[[鐵粉]]可以看出磁力線的分布。']]],
+2:['地磁',[['地磁','地球本身就像一個大磁鐵，具有磁性，稱為[[地磁]]。',`地磁的 N&nbsp;極靠近地球的[[南極]]，S&nbsp;極靠近地球的[[北極]]。`,`指針 N&nbsp;極被地磁的[[S 極]]吸引，指向北方；指針 S&nbsp;極被地磁的[[N 極]]吸引，指向南方。`],
+  ['自由轉動的磁鐵',`停下來時，N&nbsp;極指向[[北方]]，S&nbsp;極指向[[南方]]。`],['判斷磁極',`先看指北針的北在哪邊，磁鐵靠北的那端是[[N 極]]。`]]],
+3:['通電的電線',[['結論','通電的電線具有[[磁性]]。','改變[[電線位置]]或[[電流方向]]，會影響指針的偏轉方向。'],
+  ['改變電線位置','電線從上面改到下面，偏轉方向[[相反]]。'],['改變電流方向','電池反過來接，偏轉方向也會[[相反]]。']]],
+5:['電磁鐵',[['電磁鐵','通電的線圈有[[磁性]]，但是磁力[[很弱]]。','放進[[鐵棒]]，磁力變強，這樣的裝置就是一種[[電磁鐵]]。','不通電一段時間後，磁性會[[消失]]。'],
+  ['和磁鐵一樣',`有 N&nbsp;極和 S&nbsp;極，同極[[相斥]]，異極[[相吸]]。`],['和磁鐵不一樣',`要[[通電]]才有磁性；電流方向不同，N&nbsp;極和 S&nbsp;極會[[改變]]。`]]],
+6:['磁力強弱',[['影響磁力強弱的因素','電池串聯的數量愈多，磁力[[愈強]]。','線圈的圈數愈多，磁力[[愈強]]。'],
+  ['操作變因','要[[改變]]的那一項，一次只改一項。'],['控制變因','其他會影響結果的，都要[[保持相同]]。']]]};
+/* 每個活動的頁面，依實驗前、中、後排列 */
+const X1=[['x1','想一想','前'],['x2','變因','前'],['x4','注意事項','前'],['x3','步驟','中'],['x5','怎麼記錄','中'],['x6','填紀錄','中'],['x7','結論','後']];
+const G={
+1:['指北針的指針',[['m1','猜一猜','前'],['m2','先回想','前'],['m3','實驗','中'],['m4','結論','後'],['m5','磁力線','後'],['note','筆記','後']]],
+2:['認識地磁',[['m6','想一想','前'],['g1','實驗','中'],['g2','判斷磁極','後'],['g3','看不見的磁鐵','後'],['g4','地磁','後'],['note','筆記','後']]],
+3:['通電的電線',[['e1','先預測，再通電','中'],['note','筆記','後']]],
+4:['繞線圈',[['c1','準備','前'],['c2','繞線圈','中'],['c3','通電試試看','中'],['fix','卡住了','中'],['tidy','收拾','後']]],
+5:['做電磁鐵',[['k2','放進棒子','中'],['k3','斷電再看','中'],['k4','找 N、S 極','中'],['k5','各組結果','中'],['fix','卡住了','中'],['k6','比一比','後'],['tidy','收拾','後']]],
+6:['實驗一　電池',[['r1','複習','前'],...X1,['tidy','收拾','後']]],
+7:['實驗二　圈數',[...X1.filter(x=>x[0]!=='x5'),['tidy','收拾','後']]],
+N:['單元筆記',[['note','單元筆記','']]],
+T:['給老師',[['teach','給老師','']]]};
+let grp='',nk=1;
+function drawNote(){const all=grp==='N',d=NOTES[nk];$('nT').textContent=all?'單元筆記':'筆記';
+  $('nSeg').innerHTML=all?Object.keys(NOTES).map(k=>`<button data-k="${k}" class="${+k===nk?'on':''}">${NOTES[k][0]}</button>`).join(''):'';
+  $('nBox').innerHTML=d[1].map((c,i)=>`<div class="panel${i?'':' wide'}"><h3>${c[0]}</h3>${c.slice(1).map(p=>`<p>${p.replace(/\[\[(.+?)\]\]([，。；、]?)/g,(_,a,b)=>`<span class="nw"><span class="blank${all?' show':''}">${a}</span>${b}</span>`)}</p>`).join('')}</div>`).join('');
+  $('note').querySelector('.sub .on').textContent=grp+nk}
+$('nSeg').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){nk=+b.dataset.k;drawNote();window.dispatchEvent(new Event('resize'))}});
+$('showAll').onclick=()=>A('#nBox .blank').forEach(b=>b.classList.add('show'));
+$('hideAll').onclick=()=>A('#nBox .blank').forEach(b=>b.classList.remove('show'));
+const tv=v=>{A('#teach [data-t]').forEach(p=>p.style.display=p.dataset.t===v?'':'none');A('#tSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
+$('tSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)tv(b.dataset.v)});tv('0');
+/* 分頁列；網址 # 後面記住目前頁，重新整理會回到同一頁 */
+function setG(g){grp=g;document.body.dataset.g=g;if(g==='6')U4.setEx('bat');if(g==='7')U4.setEx('turn');
+  if(g!=='N')nk=NOTES[g]?+g:1;drawNote();['fix','tidy'].forEach(p=>$(p).querySelector('.sub .on').textContent=g);
+  let ph='';$('tabs').innerHTML='<button class="home" data-p="home">回首頁</button>'+G[g][1].map(([p,t,h])=>{const l=h&&h!==ph?`<span class="ph">實驗${h}</span>`:'';ph=h;return `${l}<button data-p="${p}">${t}</button>`}).join('');
+  $('brand').textContent=G[g][0]}
+function show(p){A('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.p===p));A('.page').forEach(q=>q.classList.toggle('on',q.id===p));
+  document.body.classList.toggle('athome',p==='home');if(p==='home'){$('tabs').innerHTML='';$('brand').textContent='六上自然　第 4 單元'}
+  else{const b=document.querySelector('#tabs .on');if(b&&innerWidth<821)b.scrollIntoView({inline:'center',block:'nearest'})}
+  if(innerWidth<821)scrollTo(0,0);
+  if(p==='home')setTimeout(()=>window.dispatchEvent(new Event('resize')));
+  try{history.replaceState(null,'',p==='home'?location.pathname+location.search:'#'+grp+'-'+p)}catch(_){}}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.p)});
+const go=(g,p)=>{setG(g);const b=document.querySelector(`#tabs [data-p="${p||G[g][1][0][0]}"]`);b.click()};
+/* 從首頁進活動時多記一筆，瀏覽器的返回鍵會回到首頁 */
+A('.door').forEach(d=>d.addEventListener('click',()=>{try{history.pushState(null,'',location.href)}catch(_){}go(d.dataset.g)}));
+$('x7t').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+const route=()=>{const h=location.hash.slice(1).split('-');G[h[0]]&&G[h[0]][1].some(x=>x[0]===h[1])?go(h[0],h[1]):show('home')};
+route();window.addEventListener('popstate',route);
+document.addEventListener('keydown',e=>{const t=A('#tabs button:not(.home)'),i=t.findIndex(b=>b.classList.contains('on')),j=e.key==='PageDown'?i+1:e.key==='PageUp'?i-1:-1;if(t[j]){e.preventDefault();t[j].click()}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.blank,.pred')){e.preventDefault();e.target.click()}});
+document.addEventListener('click',e=>{const b=e.target.closest('.blank');if(b)b.classList.toggle('show');
+  const g=e.target.closest('.guess');if(g){const o=g.dataset.o.split(','),i=o.indexOf(g.dataset.v||'');g.dataset.v=o[i+1]||'';g.querySelector('b').textContent=g.dataset.v||'？'}});
+A('.timer').forEach(b=>{const m=b.nextElementSibling;b.addEventListener('click',()=>{let k=3;b.disabled=true;b.textContent='通電中… '+k;m.textContent='仔細看！';
+  const t=setInterval(()=>{k--;if(k>0){b.textContent='通電中… '+k;return}clearInterval(t);b.disabled=false;b.textContent='通電計時 3\u00a0秒';m.textContent='時間到！把電池拿出來。'},1000)})});
+})();
+</script>
+<script src="board.js"></script>
+</body>
+</html>
